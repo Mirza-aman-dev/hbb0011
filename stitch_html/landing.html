@@ -1,0 +1,391 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>HBB0011 REALTY - Vision. Trust. Excellence.</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-background": "#e2e2e2",
+                    "outline-variant": "#46464c",
+                    "on-tertiary-fixed-variant": "#3f4759",
+                    "on-surface-variant": "#c6c6cc",
+                    "surface-container-highest": "#333535",
+                    "error-container": "#93000a",
+                    "tertiary-fixed": "#dae2fa",
+                    "secondary-fixed-dim": "#ecc077",
+                    "surface-dim": "#121414",
+                    "background": "#121414",
+                    "on-error": "#690005",
+                    "on-tertiary": "#283042",
+                    "primary": "#c2c6d8",
+                    "on-error-container": "#ffdad6",
+                    "inverse-primary": "#595e6e",
+                    "tertiary": "#bec6dd",
+                    "on-primary-fixed": "#161b29",
+                    "on-primary": "#2b303e",
+                    "on-secondary": "#422c00",
+                    "surface-container": "#1e2020",
+                    "surface-container-high": "#282a2b",
+                    "surface-tint": "#c2c6d8",
+                    "on-secondary-container": "#dcb26b",
+                    "primary-fixed": "#dee2f5",
+                    "secondary-fixed": "#ffdeab",
+                    "on-tertiary-fixed": "#131b2c",
+                    "surface-container-lowest": "#0c0f0f",
+                    "on-surface": "#e2e2e2",
+                    "outline": "#909096",
+                    "surface-container-low": "#1a1c1c",
+                    "tertiary-fixed-dim": "#bec6dd",
+                    "on-primary-container": "#767a8b",
+                    "secondary": "#ecc077",
+                    "on-secondary-fixed-variant": "#5f4102",
+                    "inverse-surface": "#e2e2e2",
+                    "secondary-container": "#624304",
+                    "tertiary-container": "#050d1d",
+                    "on-secondary-fixed": "#281900",
+                    "primary-fixed-dim": "#c2c6d8",
+                    "primary-container": "#080d1a",
+                    "error": "#ffb4ab",
+                    "on-tertiary-container": "#737b8f",
+                    "surface": "#121414",
+                    "surface-variant": "#333535",
+                    "surface-bright": "#38393a",
+                    "inverse-on-surface": "#2f3131",
+                    "on-primary-fixed-variant": "#424656"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1440px",
+                    "margin-mobile": "20px",
+                    "unit": "8px",
+                    "gutter": "24px",
+                    "margin-desktop": "80px"
+            },
+            "fontFamily": {
+                    "label-caps": ["Montserrat"],
+                    "display-lg": ["Montserrat"],
+                    "headline-lg-mobile": ["Montserrat"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Montserrat"]
+            },
+            "fontSize": {
+                    "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.2em", "fontWeight": "600"}],
+                    "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "300"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { background-color: #080d1a; color: #e2e2e2; }
+        .glass-panel {
+            background: rgba(8, 13, 26, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(236, 192, 119, 0.15);
+        }
+        .btn-primary {
+            background-color: #080d1a;
+            border: 1px solid #ecc077;
+            color: #e2e2e2;
+            box-shadow: inset 0 1px 0 rgba(236, 192, 119, 0.2);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #ecc077;
+            color: #080d1a;
+        }
+        .text-accent { color: #ecc077; }
+        .border-accent { border-color: rgba(236, 192, 119, 0.3); }
+        
+        /* Smooth scrolling for anchor links */
+        html { scroll-behavior: smooth; }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-secondary selection:text-background font-body-md text-body-md min-h-screen">
+<!-- Top Navigation (Fixed) -->
+<nav class="fixed top-0 w-full z-50 px-6 md:px-8 py-4 transition-all duration-300 backdrop-blur-md bg-transparent dark:bg-transparent" id="main-nav">
+<div class="max-w-container-max mx-auto flex justify-between items-center h-16">
+<!-- Left: Logo & Brand -->
+<div class="flex items-center gap-4 cursor-pointer group">
+<div class="h-12 w-auto flex-shrink-0">
+<img alt="HBB0011 REALTY Logo" class="h-full w-auto object-contain brightness-0 invert opacity-90 group-hover:opacity-100 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqk3lR2DmPM2GDGbU1tVFs1Ra7kIaRwzLbmqtK_OvEhYEh0_MfgAX9BLT0XZzEo4dlDv-oXqdBvx156WeSNM1X3N8W4-ceTYl3VIvt_Yskk0OG_5P1zV1kJpwXEc1TR38DP-jc68IMJDU9XYwcB0MBlPIkA9Ew_Iwo89nY8L1noxgtMekWe2iqr9jRGlhTPs6ZylPUcfuNqsndAn13zzD6p-AWLyjyi3q6V12Fr6fdZTlGfLj6A9YVs17WUtDs2R-ekWN_N9BZ4Cg">
+</div>
+<div class="flex flex-col">
+<span class="font-headline-lg text-headline-lg-mobile md:text-headline-lg font-bold text-on-surface tracking-wider">HBB0011</span>
+<span class="font-label-caps text-[8px] md:text-[10px] text-on-surface-variant tracking-[0.3em] opacity-70">REALTY REALTORS PVT. LTD.</span>
+</div>
+</div>
+<!-- Center: Nav Links (Desktop) -->
+<div class="hidden lg:flex items-center gap-8"><a class="font-label-caps text-label-caps text-secondary border-b border-secondary pb-1 transition-all duration-300 hover:text-primary" href="#">HOME</a>
+<a class="font-label-caps text-label-caps text-on-surface hover:text-secondary transition-all duration-300" href="#about">ABOUT US</a>
+<a class="font-label-caps text-label-caps text-on-surface hover:text-secondary transition-all duration-300" href="#projects">PROJECTS</a>
+<a class="font-label-caps text-label-caps text-on-surface hover:text-secondary transition-all duration-300" href="#services">SERVICES</a>
+<a class="font-label-caps text-label-caps text-on-surface hover:text-secondary transition-all duration-300" href="#investors">INVESTORS</a>
+<a class="font-label-caps text-label-caps text-on-surface hover:text-secondary transition-all duration-300" href="#careers">CAREERS</a></div>
+<!-- Right: Contact Info (Desktop) -->
+<div class="hidden xl:flex items-center gap-6 glass-panel px-6 py-2 rounded-full">
+<a class="flex items-center gap-2 group" href="tel:+919916710011">
+<span class="material-symbols-outlined text-[18px] text-secondary group-hover:scale-110 transition-transform">phone</span>
+<span class="font-label-caps text-[10px] text-on-surface group-hover:text-secondary transition-colors">+91 99167 10011</span>
+</a>
+<div class="w-px h-4 bg-outline-variant"></div>
+<a class="flex items-center gap-2 group" href="mailto:info@hbb0011realty.com">
+<span class="material-symbols-outlined text-[18px] text-secondary group-hover:scale-110 transition-transform">mail</span>
+<span class="font-label-caps text-[10px] text-on-surface group-hover:text-secondary transition-colors">info@hbb0011realty.com</span>
+</a>
+</div>
+<!-- Mobile Menu Toggle -->
+<button class="lg:hidden text-on-surface p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<!-- Side NavBar (Fixed Floating Right) -->
+
+<!-- Hero Section -->
+<header class="relative min-h-screen flex items-center justify-start pt-20 overflow-hidden">
+<!-- Background Image with Overlay -->
+<div class="absolute inset-0 w-full h-full z-0">
+<img alt="Hero architectural building at dusk" class="w-full h-full object-cover object-center" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0mEFMsJGGkpZ_1MmEz6IsQ7Dv1hNpRxqPK0VYQZvuutCyxAyPTXK6IeyreERxFGcvfYbDb8vxljEKQiqV0SiFjqFT4OqUccZ843jgj_9yGnL3fsGHD_eVcKTKLcPBQTSzIr8JAxMXjONc7G_hlX4pYyFhUnRVPh76nZubS0KxpmVhMmwLoFZX9F-XVbMlzDB0b-MpHJ0Gg_Ug1iO0dx346d8EyUA50lFis8UFmVGFnYl-iZQkTSQXia67llkkXixY10BUm_myaiE">
+<div class="absolute inset-0 bg-gradient-to-r from-primary-container/90 via-primary-container/60 to-transparent"></div>
+</div>
+<div class="relative z-10 w-full max-w-container-max mx-auto px-6 md:px-margin-desktop pt-20 pb-32">
+<div class="max-w-3xl opacity-0 animate-fade-in">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-secondary text-[16px]">diamond</span>
+<span class="font-label-caps text-label-caps text-secondary tracking-[0.3em]">A LANDMARK THAT DEFINES</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-8 leading-tight">
+                    VISION.<br>TRUST.<br><span class="text-secondary font-medium">EXCELLENCE.</span>
+</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mb-12 max-w-xl opacity-0 animate-fade-in delay-100">
+                    HBB0011 Realty Realtors Pvt. Ltd. is committed to creating iconic spaces that blend architectural brilliance with sustainable living, setting new benchmarks in the ultra-luxury real estate sector.
+                </p>
+<div class="flex flex-wrap items-center gap-6 opacity-0 animate-fade-in delay-200">
+<a class="btn-primary font-label-caps text-label-caps px-8 py-4 flex items-center gap-2 group" href="#projects">
+                        EXPLORE PROJECTS
+                        <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+<a class="font-label-caps text-label-caps text-on-surface border border-outline-variant px-8 py-4 flex items-center gap-2 hover:border-secondary hover:text-secondary transition-colors group bg-transparent" href="#contact">
+                        GET IN TOUCH
+                        <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Floating Statistics Bar -->
+<div class="absolute bottom-0 left-0 w-full glass-panel z-20 border-t border-b-0 border-l-0 border-r-0">
+<div class="max-w-container-max mx-auto px-6 lg:px-8 py-6">
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 divide-x divide-outline-variant/30">
+<div class="flex flex-col items-center justify-center text-center px-4">
+<span class="font-headline-lg text-[28px] text-secondary font-light mb-1">10+</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant tracking-[0.2em]">YEARS</span>
+</div>
+<div class="flex flex-col items-center justify-center text-center px-4">
+<span class="font-headline-lg text-[28px] text-secondary font-light mb-1">25+</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant tracking-[0.2em]">PROJECTS</span>
+</div>
+<div class="flex flex-col items-center justify-center text-center px-4">
+<span class="font-headline-lg text-[28px] text-secondary font-light mb-1">5000+</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant tracking-[0.2em]">CUSTOMERS</span>
+</div>
+<div class="flex flex-col items-center justify-center text-center px-4">
+<span class="font-headline-lg text-[28px] text-secondary font-light mb-1">5+</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant tracking-[0.2em]">LOCATIONS</span>
+</div>
+<div class="flex flex-col items-center justify-center text-center px-4 col-span-2 md:col-span-1 lg:col-span-1">
+<span class="material-symbols-outlined text-secondary text-[28px] mb-2 font-light">verified</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant tracking-[0.2em]">QUALITY TRUST</span>
+</div>
+</div>
+</div>
+</div>
+<aside class="hidden xl:flex absolute right-8 top-1/2 -translate-y-1/2 rounded-xl bg-surface-container/40 backdrop-blur-md border border-outline-variant/30 shadow-xl z-40 flex-col items-center py-8 gap-6 w-20">
+<a class="group relative flex justify-center w-full py-4 text-on-surface-variant hover:bg-surface-container-highest transition-all duration-300 cursor-pointer" href="#residential">
+<span class="material-symbols-outlined group-hover:text-secondary transition-colors">apartment</span>
+<div class="absolute right-full mr-4 top-1/2 -translate-y-1/2 bg-surface-container border border-outline-variant px-4 py-2 rounded font-label-caps text-[10px] text-on-surface opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap shadow-lg">RESIDENTIAL</div>
+</a>
+<a class="group relative flex justify-center w-full py-4 text-on-surface-variant hover:bg-surface-container-highest transition-all duration-300 cursor-pointer" href="#commercial">
+<span class="material-symbols-outlined group-hover:text-secondary transition-colors">business_center</span>
+<div class="absolute right-full mr-4 top-1/2 -translate-y-1/2 bg-surface-container border border-outline-variant px-4 py-2 rounded font-label-caps text-[10px] text-on-surface opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap shadow-lg">COMMERCIAL</div>
+</a>
+<a class="group relative flex justify-center w-full py-4 text-on-surface-variant hover:bg-surface-container-highest transition-all duration-300 cursor-pointer" href="#investments">
+<span class="material-symbols-outlined group-hover:text-secondary transition-colors">payments</span>
+<div class="absolute right-full mr-4 top-1/2 -translate-y-1/2 bg-surface-container border border-outline-variant px-4 py-2 rounded font-label-caps text-[10px] text-on-surface opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap shadow-lg">INVESTMENTS</div>
+</a>
+<a class="group relative flex justify-center w-full py-4 text-on-surface-variant hover:bg-surface-container-highest transition-all duration-300 cursor-pointer mt-4 border-t border-outline-variant" href="#enquire">
+<span class="material-symbols-outlined text-secondary">headset_mic</span>
+<div class="absolute right-full mr-4 top-1/2 -translate-y-1/2 bg-secondary text-on-secondary px-4 py-2 rounded font-label-caps text-[10px] font-bold opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap shadow-lg">ENQUIRE NOW</div>
+</a>
+</aside></header>
+<!-- About Us & Projects Grid Section -->
+<section class="py-32 px-6 md:px-margin-desktop relative" id="about">
+<div class="max-w-container-max mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24">
+<!-- Left: About Content (1/3) -->
+<div class="lg:col-span-4 flex flex-col justify-center">
+<h3 class="font-label-caps text-label-caps text-secondary tracking-[0.3em] mb-6">ABOUT US</h3>
+<h2 class="font-headline-lg text-[36px] md:text-[42px] leading-tight text-on-surface font-light mb-8">
+                        BUILDING <span class="font-medium">TRUST.</span><br>
+                        CREATING <span class="font-medium">LANDMARKS.</span>
+</h2>
+<div class="w-12 h-px bg-secondary mb-8"></div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+                        At HBB0011 Realty, we don't just construct buildings; we engineer lifestyles. Our architectural philosophy centers on minimal intervention with maximum impact, ensuring every development harmonizes with its environment while providing unparalleled luxury.
+                    </p>
+<p class="font-body-md text-body-md text-on-surface-variant mb-10">
+                        With a decade of unwavering commitment to quality and transparency, our portfolio stands as a testament to visionary design and meticulous execution in the ultra-luxury segment.
+                    </p>
+<a class="group flex items-center gap-3 w-max" href="#about-detailed">
+<span class="font-label-caps text-label-caps text-secondary">READ OUR STORY</span>
+<div class="w-8 h-px bg-secondary group-hover:w-16 transition-all duration-300"></div>
+</a>
+</div>
+<!-- Right: Projects Bento Grid (2/3) -->
+<div class="lg:col-span-8">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 h-full">
+<!-- Grid Item 1 -->
+<a class="group relative overflow-hidden h-[300px] md:h-[400px] border border-outline-variant/30 flex items-end" href="#residential">
+<div class="absolute inset-0 bg-surface-container-low" data-alt="A striking digital installation art piece featuring glowing, generative geometric shapes suspended in a vast, minimalist gallery space. The room is illuminated by high-key, soft white lighting that creates a bright, modern light-mode aesthetic. The artwork relies on a sophisticated palette of deep blacks and pristine whites, punctuated by intense accents of vibrant red. The mood is serene yet technologically advanced." style="background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuADIu6Sp5KSEwvwXFwt7bpqqFbNEjABF5ZxVzBC3Vc3lLklhUpi2viiXLxkX2nrk1OhdE8A4Oub7sK1H_Uyke8ftRvwSGrzScvs7JYmWRKqWmJYujgHySr5aZVOGe7z6FZ2snvttPov0jA95EzzwvHawTvplz7dKmpwxjgj_mRg_Rhax3tK9DHg7dwtMRCN0mWcgAYBTXcaUorrTBHiru8180BoRRXaCT5L1gsiLAGH70mkyuDcnZCRC4Qt6WHyc3eQyqlOJtySjWM&quot;);">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A striking digital installation art piece featuring glowing, generative geometric shapes suspended in a vast, minimalist gallery space. The room is illuminated by high-key, soft white lighting that creates a bright, modern light-mode aesthetic. The artwork relies on a sophisticated palette of deep blacks and pristine whites, punctuated by intense accents of vibrant red. The mood is serene yet technologically advanced." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEuuR7QoSKhY4PN3inji1UL8fd7GruMAbnTpxxEB2FUA30oocwBRKC9FTImv9s_u7UKo7ZgR8-3pK4a7PrcD_g0Rhh6dOL_zcNEHaoRUnawQ-EquAJNEck_N77ECGy65btqoOhh50jFaY2UzN3ccSUQEjqpwHHLBVbFyGBeJ9tLYO7aq3k6SoO7oF2jy7kzH91Jn5bNIC6hz6xd7r1w1d1XJFDDDqFf3lMFCJkyv4ePUiaxiiR0OAL3pH60VgIGVtyVayQMPbhyPU">
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+<div class="relative z-10 p-8 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+<span class="material-symbols-outlined text-secondary mb-3">apartment</span>
+<h3 class="font-label-caps text-[14px] text-on-surface tracking-widest mb-2 flex items-center justify-between">
+                                    RESIDENTIAL PROJECTS
+                                    <span class="material-symbols-outlined text-[18px] opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-0 transition-all duration-300">arrow_forward</span>
+</h3>
+<div class="w-0 h-px bg-secondary group-hover:w-full transition-all duration-500 ease-in-out mt-4"></div>
+</div>
+</a>
+<!-- Grid Item 2 -->
+<a class="group relative overflow-hidden h-[300px] md:h-[400px] border border-outline-variant/30 flex items-end" href="#commercial">
+<div class="absolute inset-0 bg-surface-container-low" data-alt="A striking digital installation art piece featuring glowing, generative geometric shapes suspended in a vast, minimalist gallery space. The room is illuminated by high-key, soft white lighting that creates a bright, modern light-mode aesthetic. The artwork relies on a sophisticated palette of deep blacks and pristine whites, punctuated by intense accents of vibrant red. The mood is serene yet technologically advanced." style="background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuAAUV2Bq-kyVXpZUxEXkjX__Z9zrbuW2VvUI3uDyvasfPDxmPk6WC3QQYAvITdQLNCJPMMnRQD13ew_1k4XPjneKIdxcvX7URuRifsX0EPOeLxGBDaGCWSg9CNjUHBTidgWdJ8tI0c-LTCl7-XEHZW5TzXQLz2D1VqW4-yCNKwvbvCBMnBAs3w3pSVKEym0xXsVrV-B-wt4xY99NaHyHgeTFxrInA6eL_lPmWLqnFdpWkd_VC-lFr4LSC4ooDSdjsz5Vp0O9uRimnw&quot;);">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A striking digital installation art piece featuring glowing, generative geometric shapes suspended in a vast, minimalist gallery space. The room is illuminated by high-key, soft white lighting that creates a bright, modern light-mode aesthetic. The artwork relies on a sophisticated palette of deep blacks and pristine whites, punctuated by intense accents of vibrant red. The mood is serene yet technologically advanced." src="https://lh3.googleusercontent.com/aida-public/AB6AXuByd3nHdLV07J9eH6mZfaAVbqz-GnbyTt5uMyEgcyUPXXYPADaJXi2GpllcAaeH4HCvxYKcCXSYlw4GpMkoWKfwq3LP3agggmnPJZqhlVNBrRKwUzg2BB4CZV8sIBZPNJS6ybzKuueF_a-s7osVcUQWqNM6K81lfXoxYsAjDhmpg6RFlybktq5ONlBzMUbwb9uAPwMoe3I4m7l9fN8_Xem064qgzcotigqFd0OWvt4apKxgsnpdpSakhmhf-xuTbNe3QUKtTiXCLtI">
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+<div class="relative z-10 p-8 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+<span class="material-symbols-outlined text-secondary mb-3">business_center</span>
+<h3 class="font-label-caps text-[14px] text-on-surface tracking-widest mb-2 flex items-center justify-between">
+                                    COMMERCIAL SPACES
+                                    <span class="material-symbols-outlined text-[18px] opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-0 transition-all duration-300">arrow_forward</span>
+</h3>
+<div class="w-0 h-px bg-secondary group-hover:w-full transition-all duration-500 ease-in-out mt-4"></div>
+</div>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-outline-variant/30 w-full py-20 px-6 md:px-desktop relative overflow-hidden">
+<div class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-12 gap-16 md:gap-gutter">
+<!-- Left: Brand Statement -->
+<div class="md:col-span-5 flex flex-col justify-between">
+<div>
+<div class="h-16 w-auto mb-8">
+<img alt="HBB0011 REALTY Logo" class="h-full w-auto object-contain brightness-0 invert opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqk3lR2DmPM2GDGbU1tVFs1Ra7kIaRwzLbmqtK_OvEhYEh0_MfgAX9BLT0XZzEo4dlDv-oXqdBvx156WeSNM1X3N8W4-ceTYl3VIvt_Yskk0OG_5P1zV1kJpwXEc1TR38DP-jc68IMJDU9XYwcB0MBlPIkA9Ew_Iwo89nY8L1noxgtMekWe2iqr9jRGlhTPs6ZylPUcfuNqsndAn13zzD6p-AWLyjyi3q6V12Fr6fdZTlGfLj6A9YVs17WUtDs2R-ekWN_N9BZ4Cg">
+</div>
+<h4 class="font-headline-lg text-[24px] md:text-[32px] text-on-surface font-light leading-snug mb-8 max-w-md">
+                        BUILDING ICONIC SPACES THAT STAND THE TEST OF TIME.
+                    </h4>
+</div>
+<div class="w-full h-px bg-gradient-to-r from-secondary to-transparent opacity-50 my-8"></div>
+<p class="font-label-caps text-[10px] text-on-surface-variant tracking-widest">
+                    © 2024 HBB0011 REALTY. ALL RIGHTS RESERVED.
+                </p>
+</div>
+<!-- Spacer for Layout -->
+<div class="hidden md:block md:col-span-1"></div>
+<!-- Right: Core Values & Links -->
+<div class="md:col-span-6 flex flex-col">
+<h5 class="font-label-caps text-label-caps text-secondary tracking-[0.2em] mb-10">OUR CORE VALUES</h5>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-16">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-outline-variant font-light mt-1">gpp_good</span>
+<div>
+<h6 class="font-label-caps text-[12px] text-on-surface mb-2">INTEGRITY</h6>
+<p class="font-body-md text-[13px] text-on-surface-variant">Unwavering commitment to honesty and transparency in every transaction.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-outline-variant font-light mt-1">lightbulb</span>
+<div>
+<h6 class="font-label-caps text-[12px] text-on-surface mb-2">INNOVATION</h6>
+<p class="font-body-md text-[13px] text-on-surface-variant">Pioneering architectural solutions for modern living spaces.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-outline-variant font-light mt-1">architecture</span>
+<div>
+<h6 class="font-label-caps text-[12px] text-on-surface mb-2">QUALITY</h6>
+<p class="font-body-md text-[13px] text-on-surface-variant">Meticulous attention to detail in every material and finish.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-outline-variant font-light mt-1">eco</span>
+<div>
+<h6 class="font-label-caps text-[12px] text-on-surface mb-2">SUSTAINABILITY</h6>
+<p class="font-body-md text-[13px] text-on-surface-variant">Building with the future in mind, minimizing environmental impact.</p>
+</div>
+</div>
+</div>
+<!-- Footer Links -->
+<div class="flex flex-wrap gap-6 mt-auto">
+<a class="font-label-caps text-[10px] text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">PRIVACY POLICY</a>
+<a class="font-label-caps text-[10px] text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">TERMS OF SERVICE</a>
+<a class="font-label-caps text-[10px] text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">DISCLAIMER</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- Script for Navbar scroll effect -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const nav = document.getElementById('main-nav');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    nav.classList.add('bg-primary-container/90', 'border-b', 'border-outline-variant/20');
+                    nav.classList.remove('bg-transparent', 'dark:bg-transparent');
+                } else {
+                    nav.classList.remove('bg-primary-container/90', 'border-b', 'border-outline-variant/20');
+                    nav.classList.add('bg-transparent', 'dark:bg-transparent');
+                }
+            });
+        });
+    </script>
+
+
+
+
+</body></html>

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gallery | HBB0011 REALTY</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Montserrat:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#333535",
+                        "inverse-primary": "#595e6e",
+                        "tertiary": "#bec6dd",
+                        "surface-container-lowest": "#0c0f0f",
+                        "on-surface": "#e2e2e2",
+                        "on-surface-variant": "#c6c6cc",
+                        "surface-variant": "#333535",
+                        "background": "#121414",
+                        "surface": "#121414",
+                        "surface-tint": "#c2c6d8",
+                        "on-secondary-fixed": "#281900",
+                        "tertiary-fixed": "#dae2fa",
+                        "outline": "#909096",
+                        "on-background": "#e2e2e2",
+                        "on-tertiary": "#283042",
+                        "error-container": "#93000a",
+                        "surface-container": "#1e2020",
+                        "primary-fixed-dim": "#c2c6d8",
+                        "inverse-on-surface": "#2f3131",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary": "#422c00",
+                        "tertiary-fixed-dim": "#bec6dd",
+                        "error": "#ffb4ab",
+                        "primary": "#c2c6d8",
+                        "on-primary-container": "#767a8b",
+                        "surface-container-high": "#282a2b",
+                        "primary-container": "#080d1a",
+                        "on-secondary-container": "#dcb26b",
+                        "on-tertiary-fixed": "#131b2c",
+                        "surface-bright": "#38393a",
+                        "primary-fixed": "#dee2f5",
+                        "surface-dim": "#121414",
+                        "secondary": "#ecc077",
+                        "secondary-fixed": "#ffdeab",
+                        "on-primary": "#2b303e",
+                        "secondary-fixed-dim": "#ecc077",
+                        "outline-variant": "#46464c",
+                        "on-tertiary-fixed-variant": "#3f4759",
+                        "secondary-container": "#624304",
+                        "on-tertiary-container": "#737b8f",
+                        "surface-container-low": "#1a1c1c",
+                        "on-secondary-fixed-variant": "#5f4102",
+                        "on-primary-fixed": "#161b29",
+                        "inverse-surface": "#e2e2e2",
+                        "on-primary-fixed-variant": "#424656",
+                        "tertiary-container": "#050d1d",
+                        "on-error": "#690005"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "80px",
+                        "unit": "8px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Montserrat"],
+                        "headline-lg": ["Montserrat"],
+                        "label-caps": ["Montserrat"],
+                        "display-lg": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.2em", "fontWeight": "600" }],
+                        "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "300" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        .nav-scrolled {
+            background-color: rgba(18, 20, 20, 0.9);
+            backdrop-filter: blur(16px);
+        }
+        .btn-primary {
+            background-color: theme('colors.primary-container');
+            border: 1px solid theme('colors.secondary');
+            color: theme('colors.on-primary-container');
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: theme('colors.secondary');
+            color: theme('colors.primary-container');
+            box-shadow: inset 0 2px 10px rgba(255, 255, 255, 0.2);
+        }
+        .btn-ghost {
+            border: 1px solid theme('colors.secondary');
+            background-color: transparent;
+            color: theme('colors.secondary');
+            transition: all 0.3s ease;
+        }
+        .btn-ghost:hover {
+            background-color: rgba(236, 192, 119, 0.1);
+        }
+        .gallery-card {
+            border: 1px solid rgba(236, 192, 119, 0.3);
+            transition: all 0.4s ease;
+        }
+        .gallery-card:hover {
+            border-color: theme('colors.secondary');
+            transform: translateY(-4px);
+        }
+        .masonry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-gap: theme('spacing.gutter');
+            grid-auto-rows: 250px;
+        }
+        .masonry-item-large {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+        .filter-btn.active {
+            color: theme('colors.secondary');
+            border-bottom: 2px solid theme('colors.secondary');
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 px-8 py-6 backdrop-blur-md transition-all duration-300" id="mainNav">
+<div class="flex justify-between items-center max-w-container-max mx-auto">
+<div class="font-headline-lg text-headline-lg font-bold text-on-surface">
+                HBB0011 REALTY
+            </div>
+<nav class="hidden md:flex items-center gap-8 font-label-caps text-label-caps">
+<a class="text-on-surface hover:text-secondary transition-colors duration-300" href="#">HOME</a>
+<a class="text-on-surface hover:text-secondary transition-colors duration-300" href="#">ABOUT US</a>
+<a class="text-on-surface hover:text-secondary transition-colors duration-300" href="#">PROJECTS</a>
+<a class="text-on-surface hover:text-secondary transition-colors duration-300" href="#">SERVICES</a>
+<a class="text-on-surface hover:text-secondary transition-colors duration-300" href="#">INVESTORS</a>
+<a class="text-on-surface hover:text-secondary transition-colors duration-300" href="#">CAREERS</a>
+</nav>
+<button class="btn-primary font-label-caps text-label-caps px-6 py-3 scale-95 duration-200">
+                CONTACT US
+            </button>
+</div>
+</header>
+<!-- SideNavBar (Mobile Bottom Nav equivalent logic based on instructions, but keeping desktop side nav if needed. Hiding on desktop as TopNav is present, showing on mobile as bottom nav if required. Given instructions: On WEB hide BottomNavBar and use TopAppBar. We will stick to TopAppBar for desktop.) -->
+<main class="flex-grow pt-32">
+<!-- Hero Section -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-20 relative">
+<div class="absolute inset-0 -z-10 bg-gradient-to-b from-surface-container-low to-background opacity-50"></div>
+<div class="py-20 flex flex-col md:flex-row gap-10 items-end">
+<div class="flex-1">
+<div class="text-secondary font-label-caps text-label-caps mb-4 tracking-widest uppercase">Home &gt; Gallery</div>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-6 uppercase tracking-tight">GALLERY</h1>
+<h2 class="font-headline-lg text-headline-lg text-secondary mb-6 max-w-2xl">CRAFTING SPACES. INSPIRING LIVES.</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl">Take a visual journey through our iconic projects, landmarks, events, and milestones that reflect our commitment to excellence and innovation.</p>
+</div>
+<div class="w-full md:w-1/2 h-[400px] relative rounded-lg overflow-hidden gallery-card">
+<img alt="Signature Tower Night View" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC69C5YmLl1n6dM2I5sFLZ1eS2voCfw8hN-BJhTQ8B6EpSdoBZJN98pD-kYVNMc-Ny6PhlkDKwNjsgXh9yzo5OyST10MvZI_-YZYhsqGKeneVIpHR2Xq_UEwdVAyOb-UqQQSlOQsa9-rnSnya7JhZjlFK_Az4D5J-JYoSiFmEFcKqQjOSlHK5ICkQo4rxZerus6tWMmdzcZJKGACfXDynULOMQuZKR7HD2Wnj0qBsfMkNTu73eGYPkh_P2JqX5M04Z8jneSzRoEDgo"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-60"></div>
+<div class="absolute bottom-0 left-0 p-8 w-full backdrop-blur-md bg-surface/30 border-t border-outline-variant/30">
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">Signature Tower</h3>
+<p class="font-label-caps text-label-caps text-secondary">Flagship Development</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Filters -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-12">
+<div class="flex flex-wrap gap-8 border-b border-outline-variant/30 pb-4 font-label-caps text-label-caps">
+<button class="filter-btn active pb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">grid_view</span> ALL GALLERY
+                </button>
+<button class="filter-btn pb-2 text-on-surface-variant hover:text-secondary flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[18px]">domain</span> SIGNATURE TOWER
+                </button>
+<button class="filter-btn pb-2 text-on-surface-variant hover:text-secondary flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[18px]">home_work</span> RESIDENTIAL PROJECTS
+                </button>
+<button class="filter-btn pb-2 text-on-surface-variant hover:text-secondary flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[18px]">business</span> COMMERCIAL PROJECTS
+                </button>
+<button class="filter-btn pb-2 text-on-surface-variant hover:text-secondary flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[18px]">construction</span> SITE PROGRESS
+                </button>
+<button class="filter-btn pb-2 text-on-surface-variant hover:text-secondary flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[18px]">event</span> EVENTS
+                </button>
+</div>
+</section>
+<!-- Gallery Grid -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-32">
+<!-- Section: Signature Tower -->
+<div class="mb-20">
+<div class="flex justify-between items-end mb-8 border-b border-outline-variant/30 pb-4">
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-secondary uppercase tracking-wider">SIGNATURE TOWER</h3>
+<a class="font-label-caps text-label-caps text-on-surface hover:text-secondary flex items-center gap-2 transition-colors" href="#">VIEW ALL <span class="material-symbols-outlined">arrow_forward</span></a>
+</div>
+<div class="masonry-grid">
+<div class="gallery-card relative overflow-hidden rounded group masonry-item-large" data-alt="A striking digital installation art piece featuring glowing, generative geometric shapes suspended in a vast, minimalist gallery space. The room is illuminated by high-key, soft white lighting that creates a bright, modern light-mode aesthetic. The artwork relies on a sophisticated palette of deep blacks and pristine whites, punctuated by intense accents of vibrant red. The mood is serene yet technologically advanced.">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB6hoB23xh0nVEQ11fmr_yF2RkDKmRBxkSruETu9Q3fr7bmG2AQtk3y9LQB498Kz3qyR0rZnxNlFSF9gkb7wx6A2mr8j1xKvWwignlHHyE8rAMeN10_kHG2i6bZ15LXtVL5Na6fE7lCObd0-BJJ-RTFxkz4tuz1-kgXEvirvJDgQJjSJTolDhzuPJ22z2eZlZwgJP5sl15uWIgcr8BSeHImkfSqEj5Dah7xGFJ7f9Vyti9BYXrQSlRCeMGcH-qnMpmaBm7ACMvmY-M')"></div>
+<div class="absolute inset-0 bg-surface/20 group-hover:bg-transparent transition-colors duration-500"></div>
+</div>
+<div class="gallery-card relative overflow-hidden rounded group" data-alt="A striking digital installation art piece featuring glowing, generative geometric shapes suspended in a vast, minimalist gallery space. The room is illuminated by high-key, soft white lighting that creates a bright, modern light-mode aesthetic. The artwork relies on a sophisticated palette of deep blacks and pristine whites, punctuated by intense accents of vibrant red. The mood is serene yet technologically advanced.">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBz5HRKN5iW2w5sgc8TYeHxyTHcA4bC4oprNCcDcUH4PUEswf1gE04-qQdHI5mRDPjozbwu__jV6H-iICP6dA0YHCdHY8_IMH0N-0MZ6razvQ5A62CZOIDUyXycXi7J22c_3Qgq8LgF50bUE39BGagIxEy14wRkWZt_zVZ0B-b713zMQ3COFpR_npKUS-IRS49lXqrh6wKj4tg_4_qJNibLxg1yx4NqlgNHCtOYlg23q67NCM3MPH0u2F8RxxXbDAvhuU1tFLSCS3o')"></div>
+</div>
+<div class="gallery-card relative overflow-hidden rounded group" data-alt="A striking digital installation art piece featuring glowing, generative geometric shapes suspended in a vast, minimalist gallery space. The room is illuminated by high-key, soft white lighting that creates a bright, modern light-mode aesthetic. The artwork relies on a sophisticated palette of deep blacks and pristine whites, punctuated by intense accents of vibrant red. The mood is serene yet technologically advanced.">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDYzLSIYhKu8D1HM-bs8orV4lJIS-jC6J_PlHE2CloE2CPzSQmdcDYQlVhrDrGHBNPxdPMEZGlYgZlCDpaREekGw_PmGnaR8yEPpZMt7EzHLtbs3scxgjzaKGpMHwF0aS4Lwkq8y-dceU_bLTWk77oqSnbcVO12aPOi40silLxtMhruL7KKjGPcaKy7ieKNoUUago9WJYgQBvjVsvOj3vPDR0iqdHIT3QfDYZQfD0x0eJLYIhfL-_CqpIEftXaAN1f9AOYzjXPe8Aw')"></div>
+</div>
+</div>
+</div>
+<!-- Section: Residential -->
+<div class="mb-20">
+<div class="flex justify-between items-end mb-8 border-b border-outline-variant/30 pb-4">
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-secondary uppercase tracking-wider">RESIDENTIAL PROJECTS</h3>
+<a class="font-label-caps text-label-caps text-on-surface hover:text-secondary flex items-center gap-2 transition-colors" href="#">VIEW ALL <span class="material-symbols-outlined">arrow_forward</span></a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="gallery-card relative overflow-hidden rounded group h-[300px]" data-alt="A striking digital installation art piece featuring glowing, generative geometric shapes suspended in a vast, minimalist gallery space. The room is illuminated by high-key, soft white lighting that creates a bright, modern light-mode aesthetic. The artwork relies on a sophisticated palette of deep blacks and pristine whites, punctuated by intense accents of vibrant red. The mood is serene yet technologically advanced.">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A striking digital installation art piece featuring glowing, generative geometric shapes suspended in a vast, minimalist gallery space. The room is illuminated by high-key, soft white lighting that creates a bright, modern light-mode aesthetic. The artwork relies on a sophisticated palette of deep blacks and pristine whites, punctuated by intense accents of vibrant red. The mood is serene yet technologically advanced." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLtoQGjsydu1C46OvqAz3MHN2NVqjKzUcSvZqOj0jKvo4vFiP7sftZ9DVhGRPaGRBtYpPJu4U4vUxrNO21ig8tyAIsT-teyqgyCMj5cXOvbGD1DbXKS4q1GSspAj7JKxt2z4kvby62MvIRwvpcr92wtGCYiTqv3SeBclrG8_zVP655yK-4kEKFTpSoCeWhRlaHjYr6Ly0swaeuhpZXhJYqwQbnl7uIvrQ_6oSH3azX_Qoyl6gqZG6EiRgYEcivorxYVxC1i_RKk6k"/>
+</div>
+<div class="gallery-card relative overflow-hidden rounded group h-[300px]" data-alt="A striking digital installation art piece featuring glowing, generative geometric shapes suspended in a vast, minimalist gallery space. The room is illuminated by high-key, soft white lighting that creates a bright, modern light-mode aesthetic. The artwork relies on a sophisticated palette of deep blacks and pristine whites, punctuated by intense accents of vibrant red. The mood is serene yet technologically advanced.">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A striking digital installation art piece featuring glowing, generative geometric shapes suspended in a vast, minimalist gallery space. The room is illuminated by high-key, soft white lighting that creates a bright, modern light-mode aesthetic. The artwork relies on a sophisticated palette of deep blacks and pristine whites, punctuated by intense accents of vibrant red. The mood is serene yet technologically advanced." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrru02VyhSRQ8r1YGA6QTokB8WNkgbQzQdKFQPpCqlo5yUeRUOJrsxZAEJ4qJlHfAAcKkCbcezDktrKUY40m3xbm-FyMnodessg8dGfu_5MGCFGTH-hdmvlpJvYcJ8RpDJ81fxas-N3LRdY4PP9rDczppQvnTZVM0vtNhIOBr1APKZeEa38Y2V1ucybj6BybuiU0Cj6zc7mt0u19NUfVNmAQVyv5bw1SW6i91FCP2Cz7WDwqTIRRMT5GUFK6eXkf90GfYy-myJWZ8"/>
+</div>
+<div class="gallery-card relative overflow-hidden rounded group h-[300px]" data-alt="A striking digital installation art piece featuring glowing, generative geometric shapes suspended in a vast, minimalist gallery space. The room is illuminated by high-key, soft white lighting that creates a bright, modern light-mode aesthetic. The artwork relies on a sophisticated palette of deep blacks and pristine whites, punctuated by intense accents of vibrant red. The mood is serene yet technologically advanced.">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A striking digital installation art piece featuring glowing, generative geometric shapes suspended in a vast, minimalist gallery space. The room is illuminated by high-key, soft white lighting that creates a bright, modern light-mode aesthetic. The artwork relies on a sophisticated palette of deep blacks and pristine whites, punctuated by intense accents of vibrant red. The mood is serene yet technologically advanced." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCP8lbaw3ykKOYJt_L9Dlzk0sYBnkkL1wGOWMBBgNCRLNYwI1KeIfvvDZ-qA6NKPDgdBRLsxjqSMkiastftk2-Tr1yLPzfqlokJHPECNbyO0Newio8dbhLpBvNeQNEUApH9_QEcKT4W5XMs6Hrtg0MvdOh6Vn6exzS0pgathV71t9wo8BgUpoehX4nAen40gipW8Ga4Hsd659fYEYDhyzVJteAr1TrEITbs9ohDcDh7WluXo0NwFAqLgThmfEtAcYl1lOnGHBbog_M"/>
+</div>
+<div class="gallery-card relative overflow-hidden rounded group h-[300px]" data-alt="A striking digital installation art piece featuring glowing, generative geometric shapes suspended in a vast, minimalist gallery space. The room is illuminated by high-key, soft white lighting that creates a bright, modern light-mode aesthetic. The artwork relies on a sophisticated palette of deep blacks and pristine whites, punctuated by intense accents of vibrant red. The mood is serene yet technologically advanced.">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A striking digital installation art piece featuring glowing, generative geometric shapes suspended in a vast, minimalist gallery space. The room is illuminated by high-key, soft white lighting that creates a bright, modern light-mode aesthetic. The artwork relies on a sophisticated palette of deep blacks and pristine whites, punctuated by intense accents of vibrant red. The mood is serene yet technologically advanced." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIlo2MK0uDCRYl5OL4lu7DYcpIcEMdc3yN4NEWpyXm1WN-K3fQLEMybIAdjfgPZZYwuDIVFrVD0BteTlEkRXiTqiwK9efxV182UhFfFtIrLba0i0c76CgnHkuUuaD-zP39xxJTgHRfY0LQD1hNucULs1_xvoaXt-b-WTsmWGNhq5-daOTNpdlvIWYNg19kdmNIeC8kb4sjHJsriadBlKJlWDe5RVyfM9yoTv589cv4LmAOFsT7_Xu55hfTp_ff5Bi_tL9pIwUJMRs"/>
+</div>
+</div>
+</div>
+<!-- Call to Action Banner -->
+<div class="bg-surface-container-high border border-outline-variant/30 rounded-xl p-10 flex flex-col md:flex-row justify-between items-center gap-8 mt-20">
+<div class="flex items-center gap-6">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center border border-secondary/30">
+<span class="material-symbols-outlined text-secondary text-3xl">camera_alt</span>
+</div>
+<div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">Every Image Tells a Story of Excellence</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Explore our journey of creating iconic spaces and delivering unmatched value.</p>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="btn-ghost font-label-caps text-label-caps px-6 py-4 flex items-center gap-2">
+                        DOWNLOAD GALLERY BROCHURE <span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+<button class="btn-primary font-label-caps text-label-caps px-6 py-4 flex items-center gap-2">
+                        BOOK A SITE VISIT <span class="material-symbols-outlined text-[18px]">calendar_today</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant w-full py-20 px-margin-mobile md:px-margin-desktop mt-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter max-w-container-max mx-auto mb-16">
+<div class="col-span-1 md:col-span-4">
+<div class="text-headline-lg font-headline-lg text-on-surface mb-6">HBB0011 REALTY</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 pr-8">
+                    HBB0011 REALTY REALTORS PVT. LTD is a premier real estate company delivering excellence in residential, commercial, and investment properties across India.
+                </p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-secondary border border-outline-variant/30 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">link</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-secondary border border-outline-variant/30 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">link</span>
+</a>
+</div>
+</div>
+<div class="col-span-1 md:col-span-2">
+<h4 class="font-label-caps text-label-caps text-secondary mb-6 tracking-widest">QUICK LINKS</h4>
+<ul class="flex flex-col gap-4 font-body-md text-body-md text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Home</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">About Us</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Services</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Projects</a></li>
+</ul>
+</div>
+<div class="col-span-1 md:col-span-2">
+<h4 class="font-label-caps text-label-caps text-secondary mb-6 tracking-widest">MORE LINKS</h4>
+<ul class="flex flex-col gap-4 font-body-md text-body-md text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Disclaimer</a></li>
+</ul>
+</div>
+<div class="col-span-1 md:col-span-4">
+<h4 class="font-label-caps text-label-caps text-secondary mb-6 tracking-widest">CORPORATE OFFICE</h4>
+<div class="flex items-start gap-3 text-on-surface-variant font-body-md text-body-md mb-4">
+<span class="material-symbols-outlined text-secondary mt-1">location_on</span>
+<p>Door No. 11/1001, HBB Tower,<br/>Kakkanad, Kochi,<br/>Kerala - 682030, India</p>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant font-body-md text-body-md mb-2">
+<span class="material-symbols-outlined text-secondary">phone</span>
+<p>+91 99161 20011</p>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant font-body-md text-body-md">
+<span class="material-symbols-outlined text-secondary">mail</span>
+<p>info@hbb0011realty.com</p>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto border-t border-outline-variant/30 pt-8 flex flex-col md:flex-row justify-between items-center text-center">
+<p class="font-body-md text-body-md text-on-surface-variant opacity-80">
+                © 2024 HBB0011 REALTY. ALL RIGHTS RESERVED.
+            </p>
+</div>
+</footer>
+<script>
+        // Simple nav scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('mainNav');
+            if (window.scrollY > 50) {
+                nav.classList.add('nav-scrolled');
+                nav.classList.remove('bg-transparent');
+            } else {
+                nav.classList.remove('nav-scrolled');
+                nav.classList.add('bg-transparent');
+            }
+        });
+    </script>
+</body></html>

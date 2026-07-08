@@ -1,90 +1,350 @@
 import React from 'react';
-import Reveal from '../components/Reveal';
+import { Link } from 'react-router-dom';
+import buildingImg from '../assets/building.png';
 
 const Contact = () => {
   return (
-    <div className="pt-32 pb-20 px-6 md:px-margin-desktop min-h-screen">
-      <div className="max-w-container-max mx-auto">
-        <Reveal>
-          <div className="mb-16 text-center">
-            <h1 className="font-display-lg text-display-lg text-on-surface mb-6">
-              GET IN <span className="text-secondary font-medium">TOUCH</span>
+    <div className="bg-[#041424] min-h-screen w-full font-sans text-white">
+      
+      {/* 1. Hero Section */}
+      <header className="relative w-full pt-28 pb-16 md:pt-32 md:pb-24 lg:min-h-[60vh] flex items-center overflow-hidden">
+        {/* Background Image Blend */}
+        <div className="absolute inset-0 z-0 flex justify-end">
+          <div className="w-full lg:w-1/2 h-full relative">
+            <img 
+              src={buildingImg} 
+              alt="Luxury real estate" 
+              className="w-full h-full object-cover opacity-30 lg:opacity-50 mix-blend-luminosity"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#041424] via-[#041424]/90 lg:via-[#041424]/40 to-transparent"></div>
+            <div className="absolute inset-0 bg-gradient-to-t from-[#041424] via-transparent to-transparent"></div>
+          </div>
+        </div>
+
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="w-full lg:w-1/2 space-y-4 sm:space-y-6 text-center lg:text-left">
+            {/* Breadcrumb */}
+            <div className="flex items-center justify-center lg:justify-start gap-2 text-xs sm:text-sm font-bold tracking-widest mb-2 sm:mb-4">
+              <Link to="/" className="text-white hover:text-[#D4AF37] transition-colors uppercase">Home</Link>
+              <span className="text-gray-400">&gt;</span>
+              <span className="text-[#D4AF37] uppercase">Contact Us</span>
+            </div>
+            
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-2 tracking-tight uppercase">
+              Contact Us
             </h1>
-            <div className="w-12 h-px bg-secondary mb-8 mx-auto"></div>
-            <p className="font-body-md text-on-surface-variant max-w-2xl mx-auto">
-              We are here to assist you with any inquiries regarding our premium properties, investment opportunities, or general questions.
+            
+            <h2 className="text-xl sm:text-2xl md:text-3xl text-[#D4AF37] font-medium leading-tight mb-4 sm:mb-6 uppercase">
+              We're here to help <br className="hidden sm:block"/>
+              you build your <br className="hidden sm:block"/>
+              dreams.
+            </h2>
+            
+            <p className="text-gray-400 max-w-md mx-auto lg:mx-0 text-sm sm:text-base leading-relaxed">
+              Whether you have a question, need more information, or want to explore investment opportunities, our team is ready to assist you.
             </p>
           </div>
-        </Reveal>
+        </div>
+      </header>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 mt-16">
-          <Reveal delay={0.2}>
-            <div className="glass-panel p-10 h-full flex flex-col justify-center">
-              <h2 className="font-headline-lg text-[28px] text-on-surface font-light mb-8">CONTACT DETAILS</h2>
-              
-              <div className="flex flex-col gap-8">
-                <div className="flex items-start gap-4">
-                  <span className="material-symbols-outlined text-secondary text-[24px]">location_on</span>
-                  <div>
-                    <h6 className="font-label-caps text-[14px] text-on-surface mb-2 tracking-widest">OFFICE LOCATION</h6>
-                    <p className="font-body-md text-[14px] text-on-surface-variant">
-                      HBB0011 Realty Realtors Pvt. Ltd.<br />
-                      Level 42, The Horizon Tower<br />
-                      Cyber City, Sector 24<br />
-                      Mumbai, Maharashtra 400001<br />
-                      India
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <span className="material-symbols-outlined text-secondary text-[24px]">phone</span>
-                  <div>
-                    <h6 className="font-label-caps text-[14px] text-on-surface mb-2 tracking-widest">PHONE</h6>
-                    <a href="tel:+919916710011" className="font-body-md text-[14px] text-on-surface-variant hover:text-primary transition-colors">
-                      +91 99167 10011
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <span className="material-symbols-outlined text-secondary text-[24px]">mail</span>
-                  <div>
-                    <h6 className="font-label-caps text-[14px] text-on-surface mb-2 tracking-widest">EMAIL</h6>
-                    <a href="mailto:info@hbb0011realty.com" className="font-body-md text-[14px] text-on-surface-variant hover:text-primary transition-colors">
-                      info@hbb0011realty.com
-                    </a>
-                  </div>
-                </div>
+      {/* 2. Contact Info Bar */}
+      <section className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 sm:-mt-12 lg:-mt-16 mb-16 lg:mb-24">
+        <div className="border border-gray-800 rounded-sm bg-[#041424]/90 backdrop-blur-md p-6 lg:p-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-4 divide-y sm:divide-y-0 sm:divide-x divide-gray-800">
+            
+            <div className="flex items-center gap-4 pt-4 sm:pt-0 lg:px-4">
+              <div className="w-12 h-12 rounded-full border border-[#D4AF37]/50 flex items-center justify-center shrink-0">
+                <span className="material-symbols-outlined text-[#D4AF37]">call</span>
+              </div>
+              <div>
+                <h4 className="text-white text-sm font-bold mb-1">Call Us</h4>
+                <p className="text-gray-400 text-xs">+91 99161 20011</p>
+                <p className="text-gray-400 text-xs">+91 62350 00011</p>
               </div>
             </div>
-          </Reveal>
 
-          <Reveal delay={0.4}>
-            <div className="glass-panel p-10">
-              <h2 className="font-headline-lg text-[24px] text-on-surface font-light mb-6">SEND A MESSAGE</h2>
-              <form className="flex flex-col gap-6" onSubmit={(e) => e.preventDefault()}>
-                <div>
-                  <label className="font-label-caps text-[10px] text-on-surface-variant tracking-widest block mb-2">FULL NAME</label>
-                  <input type="text" className="w-full bg-surface-container-highest border border-outline-variant/50 rounded-md px-4 py-3 text-on-surface focus:outline-none focus:border-secondary transition-colors" placeholder="John Doe" />
-                </div>
-                <div>
-                  <label className="font-label-caps text-[10px] text-on-surface-variant tracking-widest block mb-2">EMAIL ADDRESS</label>
-                  <input type="email" className="w-full bg-surface-container-highest border border-outline-variant/50 rounded-md px-4 py-3 text-on-surface focus:outline-none focus:border-secondary transition-colors" placeholder="john@example.com" />
-                </div>
-                <div>
-                  <label className="font-label-caps text-[10px] text-on-surface-variant tracking-widest block mb-2">MESSAGE</label>
-                  <textarea rows="4" className="w-full bg-surface-container-highest border border-outline-variant/50 rounded-md px-4 py-3 text-on-surface focus:outline-none focus:border-secondary transition-colors" placeholder="How can we help you?"></textarea>
-                </div>
-                <button type="submit" className="btn-primary font-label-caps text-label-caps px-8 py-4 w-full mt-2 flex items-center justify-center gap-2 group">
-                  SEND INQUIRY
-                  <span className="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">send</span>
-                </button>
-              </form>
+            <div className="flex items-center gap-4 pt-4 sm:pt-0 lg:px-4">
+              <div className="w-12 h-12 rounded-full border border-[#D4AF37]/50 flex items-center justify-center shrink-0">
+                <span className="material-symbols-outlined text-[#D4AF37]">mail</span>
+              </div>
+              <div>
+                <h4 className="text-white text-sm font-bold mb-1">Email Us</h4>
+                <p className="text-gray-400 text-xs">info@hbb0011realty.com</p>
+              </div>
             </div>
-          </Reveal>
+
+            <div className="flex items-center gap-4 pt-4 sm:pt-0 lg:px-4">
+              <div className="w-12 h-12 rounded-full border border-[#D4AF37]/50 flex items-center justify-center shrink-0">
+                <span className="material-symbols-outlined text-[#D4AF37]">language</span>
+              </div>
+              <div>
+                <h4 className="text-white text-sm font-bold mb-1">Visit Our Website</h4>
+                <p className="text-gray-400 text-xs">www.hbb0011realty.com</p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-4 pt-4 sm:pt-0 lg:px-4">
+              <div className="w-12 h-12 rounded-full border border-[#D4AF37]/50 flex items-center justify-center shrink-0">
+                <span className="material-symbols-outlined text-[#D4AF37]">schedule</span>
+              </div>
+              <div>
+                <h4 className="text-white text-sm font-bold mb-1">Business Hours</h4>
+                <p className="text-gray-400 text-xs">Mon - Sat: 9:00 AM - 7:00 PM</p>
+                <p className="text-gray-400 text-xs">Sunday: By Appointment</p>
+              </div>
+            </div>
+
+          </div>
         </div>
-      </div>
+      </section>
+
+      <main className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20 lg:space-y-24 pb-20">
+        
+        {/* 3. Form & Offices Split */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+          
+          {/* Left: Message Form */}
+          <div className="lg:col-span-7 border border-gray-800 rounded-sm p-6 sm:p-8 md:p-10 bg-[#06121e]">
+            <h2 className="text-2xl text-white font-bold mb-2 uppercase tracking-wide">Send Us a Message</h2>
+            <p className="text-gray-400 text-sm mb-8">Fill in the form below and our team will get back to you shortly.</p>
+            
+            <form className="space-y-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div className="space-y-2">
+                  <label className="text-gray-300 text-xs font-bold uppercase tracking-wider">Full Name</label>
+                  <input type="text" className="w-full bg-[#041424] border border-gray-700 rounded-sm p-4 text-white text-sm focus:border-[#D4AF37] focus:outline-none transition-colors" />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-gray-300 text-xs font-bold uppercase tracking-wider">Email Address</label>
+                  <input type="email" className="w-full bg-[#041424] border border-gray-700 rounded-sm p-4 text-white text-sm focus:border-[#D4AF37] focus:outline-none transition-colors" />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-gray-300 text-xs font-bold uppercase tracking-wider">Phone Number</label>
+                  <input type="tel" className="w-full bg-[#041424] border border-gray-700 rounded-sm p-4 text-white text-sm focus:border-[#D4AF37] focus:outline-none transition-colors" />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-gray-300 text-xs font-bold uppercase tracking-wider">Subject</label>
+                  <input type="text" className="w-full bg-[#041424] border border-gray-700 rounded-sm p-4 text-white text-sm focus:border-[#D4AF37] focus:outline-none transition-colors" />
+                </div>
+              </div>
+              
+              <div className="space-y-2">
+                <label className="text-gray-300 text-xs font-bold uppercase tracking-wider">Message / Enquiry</label>
+                <textarea rows="5" className="w-full bg-[#041424] border border-gray-700 rounded-sm p-4 text-white text-sm focus:border-[#D4AF37] focus:outline-none transition-colors resize-none"></textarea>
+              </div>
+
+              <div className="flex items-start gap-3 pt-2">
+                <input type="checkbox" id="terms" className="mt-1 w-4 h-4 rounded-sm border-gray-700 bg-[#041424] text-[#D4AF37] focus:ring-[#D4AF37] focus:ring-offset-[#041424]" />
+                <label htmlFor="terms" className="text-gray-400 text-xs leading-relaxed">
+                  I agree to the <Link to="/privacy" className="text-[#D4AF37] hover:underline">Privacy Policy</Link> and <Link to="/terms" className="text-[#D4AF37] hover:underline">Terms & Conditions</Link>.
+                </label>
+              </div>
+
+              <button type="submit" className="w-full bg-[#D4AF37] text-[#041424] font-bold text-xs uppercase tracking-widest py-5 rounded-sm hover:bg-white transition-colors flex items-center justify-center gap-2 mt-4">
+                Send Message <span className="material-symbols-outlined text-base">arrow_forward</span>
+              </button>
+            </form>
+          </div>
+
+          {/* Right: Offices List */}
+          <div className="lg:col-span-5 border border-gray-800 rounded-sm p-6 sm:p-8 bg-[#06121e]">
+            <h2 className="text-2xl text-white font-bold mb-8 uppercase tracking-wide">Our Offices</h2>
+            
+            <div className="space-y-6">
+              {/* Office 1 */}
+              <div className="flex items-center gap-4 group cursor-pointer border-b border-gray-800 pb-6">
+                <div className="w-24 h-16 rounded-sm overflow-hidden shrink-0 border border-gray-700 group-hover:border-[#D4AF37] transition-colors">
+                  <img src={buildingImg} alt="Corporate Office" className="w-full h-full object-cover" />
+                </div>
+                <div className="flex-grow">
+                  <h4 className="text-white text-sm font-bold uppercase tracking-wider mb-1">Corporate Office - Kochi</h4>
+                  <p className="text-gray-400 text-xs leading-relaxed">Door No. 11/1001, HBB Tower,<br/>Kakkanad, Kochi,<br/>Kerala - 682030, India</p>
+                </div>
+                <span className="material-symbols-outlined text-[#D4AF37] opacity-50 group-hover:opacity-100 transition-opacity">location_on</span>
+              </div>
+
+              {/* Office 2 */}
+              <div className="flex items-center gap-4 group cursor-pointer border-b border-gray-800 pb-6">
+                <div className="w-24 h-16 rounded-sm overflow-hidden shrink-0 border border-gray-700 group-hover:border-[#D4AF37] transition-colors">
+                  <img src={buildingImg} alt="Sales Gallery" className="w-full h-full object-cover" />
+                </div>
+                <div className="flex-grow">
+                  <h4 className="text-white text-sm font-bold uppercase tracking-wider mb-1">Sales Gallery - Kochi</h4>
+                  <p className="text-gray-400 text-xs leading-relaxed">HBB Signature Tower, Seaport - Airport Road,<br/>Kakkanad, Kochi,<br/>Kerala - 682030, India</p>
+                </div>
+                <span className="material-symbols-outlined text-[#D4AF37] opacity-50 group-hover:opacity-100 transition-opacity">location_on</span>
+              </div>
+
+              {/* Office 3 */}
+              <div className="flex items-center gap-4 group cursor-pointer border-b border-gray-800 pb-6">
+                <div className="w-24 h-16 rounded-sm overflow-hidden shrink-0 border border-gray-700 group-hover:border-[#D4AF37] transition-colors">
+                  <img src={buildingImg} alt="Branch Office Bangalore" className="w-full h-full object-cover" />
+                </div>
+                <div className="flex-grow">
+                  <h4 className="text-white text-sm font-bold uppercase tracking-wider mb-1">Branch Office - Bangalore</h4>
+                  <p className="text-gray-400 text-xs leading-relaxed">#58, 2nd Floor, Prestige Meridian,<br/>M.G. Road, Bangalore,<br/>Karnataka - 560001, India</p>
+                </div>
+                <span className="material-symbols-outlined text-[#D4AF37] opacity-50 group-hover:opacity-100 transition-opacity">location_on</span>
+              </div>
+
+              {/* Office 4 */}
+              <div className="flex items-center gap-4 group cursor-pointer">
+                <div className="w-24 h-16 rounded-sm overflow-hidden shrink-0 border border-gray-700 group-hover:border-[#D4AF37] transition-colors">
+                  <img src={buildingImg} alt="Branch Office Hyderabad" className="w-full h-full object-cover" />
+                </div>
+                <div className="flex-grow">
+                  <h4 className="text-white text-sm font-bold uppercase tracking-wider mb-1">Branch Office - Hyderabad</h4>
+                  <p className="text-gray-400 text-xs leading-relaxed">#8-2-293/82/A/1130, Road No. 36,<br/>Jubilee Hills, Hyderabad,<br/>Telangana - 500033, India</p>
+                </div>
+                <span className="material-symbols-outlined text-[#D4AF37] opacity-50 group-hover:opacity-100 transition-opacity">location_on</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 4. Why Choose Us */}
+        <section className="pt-10">
+          <h2 className="text-2xl sm:text-3xl text-white font-bold mb-12 uppercase tracking-wide text-center lg:text-left">Why Choose HBB0011 Realty?</h2>
+          
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 sm:gap-8">
+            <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
+              <span className="material-symbols-outlined text-[#D4AF37] text-4xl sm:text-5xl font-light mb-4">stars</span>
+              <h4 className="text-white font-bold text-xs uppercase tracking-widest mb-2">Trust & Transparency</h4>
+              <p className="text-gray-400 text-[11px] leading-relaxed">We believe in honest dealings and complete transparency in every transaction.</p>
+            </div>
+            <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
+              <span className="material-symbols-outlined text-[#D4AF37] text-4xl sm:text-5xl font-light mb-4">apartment</span>
+              <h4 className="text-white font-bold text-xs uppercase tracking-widest mb-2">Premium Quality</h4>
+              <p className="text-gray-400 text-[11px] leading-relaxed">We deliver world-class projects with superior construction quality and luxurious design.</p>
+            </div>
+            <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
+              <span className="material-symbols-outlined text-[#D4AF37] text-4xl sm:text-5xl font-light mb-4">location_on</span>
+              <h4 className="text-white font-bold text-xs uppercase tracking-widest mb-2">Prime Locations</h4>
+              <p className="text-gray-400 text-[11px] leading-relaxed">Our projects are located in high-growth areas with excellent connectivity and appreciation potential.</p>
+            </div>
+            <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
+              <span className="material-symbols-outlined text-[#D4AF37] text-4xl sm:text-5xl font-light mb-4">group</span>
+              <h4 className="text-white font-bold text-xs uppercase tracking-widest mb-2">Customer First</h4>
+              <p className="text-gray-400 text-[11px] leading-relaxed">Our customers are at the heart of everything we do. We build relationships that last.</p>
+            </div>
+            <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
+              <span className="material-symbols-outlined text-[#D4AF37] text-4xl sm:text-5xl font-light mb-4">verified_user</span>
+              <h4 className="text-white font-bold text-xs uppercase tracking-widest mb-2">Timely Delivery</h4>
+              <p className="text-gray-400 text-[11px] leading-relaxed">We are committed to delivering every project on time, every time.</p>
+            </div>
+            <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
+              <span className="material-symbols-outlined text-[#D4AF37] text-4xl sm:text-5xl font-light mb-4">headset_mic</span>
+              <h4 className="text-white font-bold text-xs uppercase tracking-widest mb-2">Expert Support</h4>
+              <p className="text-gray-400 text-[11px] leading-relaxed">Our experienced team is always here to guide you at every step of your real estate journey.</p>
+            </div>
+          </div>
+        </section>
+
+        {/* 5. Map & Connections */}
+        <section className="grid grid-cols-1 lg:grid-cols-3 gap-8 pt-10">
+          
+          {/* Map Area */}
+          <div className="lg:col-span-2 border border-gray-800 rounded-sm bg-[#06121e] relative overflow-hidden h-[400px] sm:h-[450px]">
+            <h2 className="absolute top-6 left-6 z-20 text-white font-bold uppercase tracking-wider">Find Us Here</h2>
+            
+            {/* Dark Styled Map Placeholder */}
+            <div className="absolute inset-0 bg-[#020b14] flex items-center justify-center opacity-80 z-0">
+              {/* Fake road lines for styling */}
+              <div className="w-full h-full" style={{ backgroundImage: 'linear-gradient(#D4AF37 1px, transparent 1px), linear-gradient(90deg, #D4AF37 1px, transparent 1px)', backgroundSize: '40px 40px', opacity: 0.05 }}></div>
+            </div>
+
+            {/* Faux Map Labels */}
+            <div className="absolute top-1/4 left-1/4 text-gray-500 text-xs font-mono">Kochi</div>
+            <div className="absolute bottom-1/4 left-1/3 text-gray-500 text-xs font-mono">Edappally</div>
+            <div className="absolute top-1/3 right-1/4 text-gray-500 text-xs font-mono">SmartCity</div>
+            <div className="absolute bottom-1/3 right-1/3 text-gray-500 text-xs font-mono">Infopark</div>
+
+            {/* Location Pin */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center">
+              <span className="material-symbols-outlined text-[#D4AF37] text-5xl drop-shadow-2xl">location_on</span>
+              <div className="bg-[#041424] border border-gray-700 p-3 mt-2 rounded-sm shadow-xl text-center">
+                <h4 className="text-white text-xs font-bold mb-1">HBB0011 Realty Realtors</h4>
+                <p className="text-gray-400 text-[10px]">HBB Signature Tower,<br/>Kakkanad, Kochi</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Connect / Book */}
+          <div className="lg:col-span-1 flex flex-col gap-8">
+            <div className="border border-gray-800 rounded-sm p-8 bg-[#06121e] h-1/2 flex flex-col justify-center">
+              <h2 className="text-lg text-white font-bold mb-2 uppercase tracking-wide">Connect With Us</h2>
+              <p className="text-gray-400 text-xs leading-relaxed mb-6">Follow us on social media for the latest updates, projects, and real estate insights.</p>
+              <div className="flex gap-4">
+                <Link to="#" className="w-10 h-10 rounded-full border border-gray-600 flex items-center justify-center text-white hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all">
+                  <span className="font-bold text-sm">f</span>
+                </Link>
+                <Link to="#" className="w-10 h-10 rounded-full border border-gray-600 flex items-center justify-center text-white hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all">
+                  <span className="material-symbols-outlined text-sm">photo_camera</span> {/* Insta placeholder */}
+                </Link>
+                <Link to="#" className="w-10 h-10 rounded-full border border-gray-600 flex items-center justify-center text-white hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all">
+                  <span className="font-bold text-sm">in</span>
+                </Link>
+                <Link to="#" className="w-10 h-10 rounded-full border border-gray-600 flex items-center justify-center text-white hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all">
+                  <span className="material-symbols-outlined text-sm">play_arrow</span> {/* YT placeholder */}
+                </Link>
+              </div>
+            </div>
+
+            <div className="border border-gray-800 rounded-sm p-8 bg-[#06121e] h-1/2 flex flex-col justify-center">
+              <h2 className="text-lg text-white font-bold mb-2 uppercase tracking-wide">Book a Site Visit</h2>
+              <p className="text-gray-400 text-xs leading-relaxed mb-6">Experience our projects in person.</p>
+              <button className="bg-[#D4AF37] text-[#041424] font-bold text-xs uppercase tracking-widest py-4 rounded-sm hover:bg-white transition-colors flex items-center justify-center gap-2 w-full">
+                <span className="material-symbols-outlined text-base">event</span>
+                Book Now <span className="material-symbols-outlined text-base">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+
+        </section>
+      </main>
+
+      {/* 6. Pre-Footer / Feature Banner */}
+      <section className="border-t border-b border-gray-800 bg-[#041424] py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 divide-y sm:divide-y-0 sm:divide-x divide-gray-800">
+          
+          <div className="flex items-start gap-4 pt-4 sm:pt-0 lg:px-4">
+            <span className="material-symbols-outlined text-[#D4AF37] text-3xl font-light">headset_mic</span>
+            <div>
+              <h4 className="text-white text-xs font-bold uppercase tracking-widest mb-1">Talk to an Expert</h4>
+              <p className="text-gray-400 text-[10px] leading-relaxed mb-2">Get personalized advice from our real estate experts.</p>
+              <a href="tel:+919916120011" className="text-[#D4AF37] text-[10px] hover:underline">Call us now<br/>+91 99161 20011</a>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-4 pt-4 sm:pt-0 lg:px-4">
+            <span className="material-symbols-outlined text-[#D4AF37] text-3xl font-light">calendar_month</span>
+            <div>
+              <h4 className="text-white text-xs font-bold uppercase tracking-widest mb-1">Book a Site Visit</h4>
+              <p className="text-gray-400 text-[10px] leading-relaxed mb-2">Visit our projects and experience our quality firsthand.</p>
+              <Link to="/book-visit" className="text-[#D4AF37] text-[10px] hover:underline">Book your visit today</Link>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-4 pt-4 sm:pt-0 lg:px-4">
+            <span className="material-symbols-outlined text-[#D4AF37] text-3xl font-light">menu_book</span>
+            <div>
+              <h4 className="text-white text-xs font-bold uppercase tracking-widest mb-1">Download Brochure</h4>
+              <p className="text-gray-400 text-[10px] leading-relaxed mb-2">Download our project brochures and company profile.</p>
+              <Link to="/brochure" className="text-[#D4AF37] text-[10px] hover:underline">Get detailed information</Link>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-4 pt-4 sm:pt-0 lg:px-4">
+            <span className="material-symbols-outlined text-[#D4AF37] text-3xl font-light">handshake</span>
+            <div>
+              <h4 className="text-white text-xs font-bold uppercase tracking-widest mb-1">Invest with Confidence</h4>
+              <p className="text-gray-400 text-[10px] leading-relaxed mb-2">Trusted by thousands of clients. Let us help you build your dream investment.</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
     </div>
   );
 };

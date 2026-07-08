@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Our Services | HBB0011 REALTY</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Montserrat:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#c2c6d8",
+                        "on-tertiary-fixed-variant": "#3f4759",
+                        "secondary-fixed": "#ffdeab",
+                        "on-tertiary-fixed": "#131b2c",
+                        "inverse-surface": "#e2e2e2",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed-variant": "#424656",
+                        "surface-variant": "#333535",
+                        "surface-container-high": "#282a2b",
+                        "inverse-on-surface": "#2f3131",
+                        "tertiary-container": "#050d1d",
+                        "on-primary-fixed": "#161b29",
+                        "outline": "#909096",
+                        "outline-variant": "#46464c",
+                        "on-primary": "#2b303e",
+                        "tertiary-fixed-dim": "#bec6dd",
+                        "primary-fixed-dim": "#c2c6d8",
+                        "primary-container": "#080d1a",
+                        "surface-container-low": "#1a1c1c",
+                        "surface-container": "#1e2020",
+                        "on-secondary-fixed-variant": "#5f4102",
+                        "surface": "#121414",
+                        "on-secondary-container": "#dcb26b",
+                        "on-surface": "#e2e2e2",
+                        "tertiary-fixed": "#dae2fa",
+                        "surface-bright": "#38393a",
+                        "on-primary-container": "#767a8b",
+                        "on-secondary-fixed": "#281900",
+                        "surface-container-highest": "#333535",
+                        "secondary-container": "#624304",
+                        "on-secondary": "#422c00",
+                        "surface-tint": "#c2c6d8",
+                        "surface-container-lowest": "#0c0f0f",
+                        "on-tertiary": "#283042",
+                        "background": "#121414",
+                        "on-surface-variant": "#c6c6cc",
+                        "error-container": "#93000a",
+                        "surface-dim": "#121414",
+                        "secondary-fixed-dim": "#ecc077",
+                        "on-error": "#690005",
+                        "secondary": "#ecc077",
+                        "on-tertiary-container": "#737b8f",
+                        "on-background": "#e2e2e2",
+                        "on-error-container": "#ffdad6",
+                        "tertiary": "#bec6dd",
+                        "primary-fixed": "#dee2f5",
+                        "inverse-primary": "#595e6e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "container-max": "1440px",
+                        "margin-desktop": "80px",
+                        "unit": "8px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Montserrat"],
+                        "headline-lg": ["Montserrat"],
+                        "label-caps": ["Montserrat"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "300"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.2em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .service-card:hover .service-icon {
+            transform: translateY(-4px);
+            color: #ecc077; /* secondary */
+        }
+        .process-step::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -50%;
+            width: 100%;
+            height: 1px;
+            background-color: #46464c; /* outline-variant */
+            z-index: -1;
+            border-style: dashed;
+        }
+        .process-step:last-child::after {
+            display: none;
+        }
+        @media (max-width: 768px) {
+            .process-step::after {
+                display: none;
+            }
+            .process-step::before {
+                content: '';
+                position: absolute;
+                bottom: -50%;
+                left: 50%;
+                width: 1px;
+                height: 100%;
+                background-color: #46464c;
+                z-index: -1;
+                border-style: dashed;
+            }
+            .process-step:last-child::before {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 px-8 py-6 backdrop-blur-md bg-transparent dark:bg-transparent transition-all duration-300" id="topNav">
+<div class="flex justify-between items-center max-w-container-max mx-auto">
+<div class="font-headline-lg text-headline-lg font-bold text-on-surface dark:text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[40px]" style="font-variation-settings: 'FILL' 1;">apartment</span>
+                HBB0011 REALTY
+            </div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-label-caps text-label-caps text-on-surface dark:text-on-surface hover:text-secondary transition-colors duration-300" href="#">HOME</a>
+<a class="font-label-caps text-label-caps text-on-surface dark:text-on-surface hover:text-secondary transition-colors duration-300" href="#">ABOUT US</a>
+<a class="font-label-caps text-label-caps text-on-surface dark:text-on-surface hover:text-secondary transition-colors duration-300" href="#">PROJECTS</a>
+<a class="font-label-caps text-label-caps text-secondary border-b border-secondary pb-1" href="#">SERVICES</a>
+<a class="font-label-caps text-label-caps text-on-surface dark:text-on-surface hover:text-secondary transition-colors duration-300" href="#">INVESTORS</a>
+<a class="font-label-caps text-label-caps text-on-surface dark:text-on-surface hover:text-secondary transition-colors duration-300" href="#">CAREERS</a>
+</div>
+<button class="hidden md:flex font-label-caps text-label-caps px-6 py-3 border border-secondary text-secondary hover:bg-secondary hover:text-surface-container-lowest transition-all duration-300 scale-95 duration-200">
+                CONTACT US
+            </button>
+<button class="md:hidden text-on-surface">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative w-full min-h-[70vh] flex items-center justify-start pt-24 pb-16 px-margin-mobile md:px-margin-desktop">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-40" data-alt="A luxurious, modern, multi-story corporate building at dusk. The building features sleek architectural lines, extensive glass facades, and vertical gardens. A prominent waterfall feature cascades down the side. Warm interior lighting contrasts with the deep blue twilight sky. High-end minimal aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuANpWfX4d7x4SeQvZv7e4faKBB93fromQ1oFgmlIyIluB8c1uxkmZou-2Zg4GK_BQ48nk7m1_lvttbZqXEpC-hnb1zdEcsnrWgAIdmqtGGi8dBiV78CYI3KQQrgeXR1LIhb2jYGD_ph-LjH8-RJofSF5PZWmzi5geitmujg2BaFsL_5iDRkpJVe8nloNLdM2IBN8j5HU6HUMfj1uR6uqVj8cM6ZRFJCxQDYqMGtMlr15Ot2ablyQKhJYTNOi-c72S6219Z3LbZ2Fr4"/>
+<div class="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-[800px] mt-20">
+<div class="flex items-center gap-2 font-label-caps text-label-caps text-on-surface-variant mb-6">
+<span>Home</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-secondary">Services</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-secondary mb-6">OUR SERVICES</h1>
+<p class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-6">End-to-End Real Estate Solutions Tailored to Your Needs</p>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+                At HBB0011 Realty Realtors Pvt. Ltd., we provide comprehensive real estate services that ensure value, transparency, and a seamless experience for every client.
+            </p>
+</div>
+</header>
+<!-- Services Grid -->
+<section class="py-20 px-margin-mobile md:px-margin-desktop bg-surface">
+<div class="max-w-container-max mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Card 1 -->
+<div class="service-card group relative p-8 border border-outline-variant/50 bg-surface-container-low hover:bg-surface-container transition-all duration-500 overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-secondary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="relative z-10 flex flex-col h-full items-center text-center">
+<span class="material-symbols-outlined service-icon text-[48px] text-outline mb-6 transition-all duration-300" style="font-variation-settings: 'wght' 200;">home</span>
+<h3 class="font-label-caps text-label-caps text-on-surface mb-4">PROPERTY BUYING</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 flex-grow">We help you find the right property that matches your lifestyle and investment goals.</p>
+<a class="inline-flex items-center gap-2 font-label-caps text-label-caps text-secondary hover:text-secondary-fixed transition-colors" href="#">
+                            READ MORE <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="service-card group relative p-8 border border-outline-variant/50 bg-surface-container-low hover:bg-surface-container transition-all duration-500 overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-secondary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="relative z-10 flex flex-col h-full items-center text-center">
+<span class="material-symbols-outlined service-icon text-[48px] text-outline mb-6 transition-all duration-300" style="font-variation-settings: 'wght' 200;">sell</span>
+<h3 class="font-label-caps text-label-caps text-on-surface mb-4">PROPERTY SELLING</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 flex-grow">Get the best value for your property with our expert marketing and client network.</p>
+<a class="inline-flex items-center gap-2 font-label-caps text-label-caps text-secondary hover:text-secondary-fixed transition-colors" href="#">
+                            READ MORE <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="service-card group relative p-8 border border-outline-variant/50 bg-surface-container-low hover:bg-surface-container transition-all duration-500 overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-secondary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="relative z-10 flex flex-col h-full items-center text-center">
+<span class="material-symbols-outlined service-icon text-[48px] text-outline mb-6 transition-all duration-300" style="font-variation-settings: 'wght' 200;">support_agent</span>
+<h3 class="font-label-caps text-label-caps text-on-surface mb-4">REAL ESTATE CONSULTING</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 flex-grow">Strategic advice and market insights to help you make informed real estate decisions.</p>
+<a class="inline-flex items-center gap-2 font-label-caps text-label-caps text-secondary hover:text-secondary-fixed transition-colors" href="#">
+                            READ MORE <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="service-card group relative p-8 border border-outline-variant/50 bg-surface-container-low hover:bg-surface-container transition-all duration-500 overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-secondary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="relative z-10 flex flex-col h-full items-center text-center">
+<span class="material-symbols-outlined service-icon text-[48px] text-outline mb-6 transition-all duration-300" style="font-variation-settings: 'wght' 200;">trending_up</span>
+<h3 class="font-label-caps text-label-caps text-on-surface mb-4">INVESTMENT ADVISORY</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 flex-grow">Maximize returns with our data-driven investment strategies and portfolio recommendations.</p>
+<a class="inline-flex items-center gap-2 font-label-caps text-label-caps text-secondary hover:text-secondary-fixed transition-colors" href="#">
+                            READ MORE <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="service-card group relative p-8 border border-outline-variant/50 bg-surface-container-low hover:bg-surface-container transition-all duration-500 overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-secondary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="relative z-10 flex flex-col h-full items-center text-center">
+<span class="material-symbols-outlined service-icon text-[48px] text-outline mb-6 transition-all duration-300" style="font-variation-settings: 'wght' 200;">campaign</span>
+<h3 class="font-label-caps text-label-caps text-on-surface mb-4">PROJECT MARKETING</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 flex-grow">Premium marketing solutions for developers to launch and sell projects successfully.</p>
+<a class="inline-flex items-center gap-2 font-label-caps text-label-caps text-secondary hover:text-secondary-fixed transition-colors" href="#">
+                            READ MORE <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="service-card group relative p-8 border border-outline-variant/50 bg-surface-container-low hover:bg-surface-container transition-all duration-500 overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-secondary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="relative z-10 flex flex-col h-full items-center text-center">
+<span class="material-symbols-outlined service-icon text-[48px] text-outline mb-6 transition-all duration-300" style="font-variation-settings: 'wght' 200;">location_city</span>
+<h3 class="font-label-caps text-label-caps text-on-surface mb-4">COMMERCIAL &amp; RESIDENTIAL PROPERTIES</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 flex-grow">Wide range of commercial and residential properties across prime locations.</p>
+<a class="inline-flex items-center gap-2 font-label-caps text-label-caps text-secondary hover:text-secondary-fixed transition-colors" href="#">
+                            READ MORE <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Card 7 -->
+<div class="service-card group relative p-8 border border-outline-variant/50 bg-surface-container-low hover:bg-surface-container transition-all duration-500 overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-secondary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="relative z-10 flex flex-col h-full items-center text-center">
+<span class="material-symbols-outlined service-icon text-[48px] text-outline mb-6 transition-all duration-300" style="font-variation-settings: 'wght' 200;">map</span>
+<h3 class="font-label-caps text-label-caps text-on-surface mb-4">LAND ACQUISITION</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 flex-grow">We help you acquire prime land with clear titles and high growth potential.</p>
+<a class="inline-flex items-center gap-2 font-label-caps text-label-caps text-secondary hover:text-secondary-fixed transition-colors" href="#">
+                            READ MORE <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Card 8 -->
+<div class="service-card group relative p-8 border border-outline-variant/50 bg-surface-container-low hover:bg-surface-container transition-all duration-500 overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-secondary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="relative z-10 flex flex-col h-full items-center text-center">
+<span class="material-symbols-outlined service-icon text-[48px] text-outline mb-6 transition-all duration-300" style="font-variation-settings: 'wght' 200;">manage_accounts</span>
+<h3 class="font-label-caps text-label-caps text-on-surface mb-4">PROPERTY MANAGEMENT</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 flex-grow">Comprehensive management services ensuring your asset's value and tenant satisfaction.</p>
+<a class="inline-flex items-center gap-2 font-label-caps text-label-caps text-secondary hover:text-secondary-fixed transition-colors" href="#">
+                            READ MORE <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Commitment & Stats Section -->
+<section class="py-20 px-margin-mobile md:px-margin-desktop bg-surface-container">
+<div class="max-w-container-max mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<!-- Left: Commitment -->
+<div class="relative">
+<div class="absolute -left-8 -top-8 w-24 h-24 border-t border-l border-secondary/30"></div>
+<div class="absolute -right-8 -bottom-8 w-24 h-24 border-b border-r border-secondary/30"></div>
+<h4 class="font-label-caps text-label-caps text-secondary mb-4">OUR COMMITMENT</h4>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-6">Delivering Excellence.<br/>Building Relationships.</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">
+                        We are committed to delivering exceptional real estate solutions with integrity, transparency, and professionalism. Our client-first approach has earned us the trust of hundreds of satisfied clients across India.
+                    </p>
+<div class="flex items-center gap-6 mt-12">
+<img class="w-20 h-20 rounded-full object-cover border border-secondary/50" data-alt="A professional headshot of Habeeb Rahiman M, Founder &amp; CEO of a luxury real estate company, wearing a sharp business suit, exuding confidence and authority. Modern, dark, high-end corporate setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5YuR0moiIjad2Ic42x2xLCoye0nwUvp0BRyH5m6RhwgJX3303berxRyzOAooMCJEkhe0tO-UXSAYFAT1YQdt9Xgp2k0uZGD8UHGlY6wLnb0uNfySx2qmS6ebCbT6b3aT06RKTVu5d-4Q7dsQK_Po86gmF2J86ax1tSX2XRXGKKXLsRMCOeHXKwr5lng5rDmOJOjVB88S4VDlK9vfr4QEOFBqtIF5FLV7f1OZY3SaG6LVgXROh__vmpuFSJU_m-eni1vSg-QYKkRc"/>
+<div>
+<div class="font-[Brush Script MT, cursive] text-[32px] text-on-surface mb-1">Habeeb Rahiman M</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant">FOUNDER &amp; CEO</div>
+</div>
+</div>
+</div>
+<!-- Right: Stats Grid -->
+<div class="grid grid-cols-2 gap-6">
+<div class="p-6 border border-outline-variant/30 flex items-start gap-4">
+<span class="material-symbols-outlined text-secondary text-[32px] mt-1" style="font-variation-settings: 'wght' 200;">verified</span>
+<div>
+<div class="font-headline-lg text-[28px] text-on-surface mb-1">10+</div>
+<div class="font-label-caps text-[10px] text-on-surface-variant tracking-widest">YEARS OF EXPERIENCE</div>
+</div>
+</div>
+<div class="p-6 border border-outline-variant/30 flex items-start gap-4">
+<span class="material-symbols-outlined text-secondary text-[32px] mt-1" style="font-variation-settings: 'wght' 200;">apartment</span>
+<div>
+<div class="font-headline-lg text-[28px] text-on-surface mb-1">100+</div>
+<div class="font-label-caps text-[10px] text-on-surface-variant tracking-widest">PROJECTS DELIVERED</div>
+</div>
+</div>
+<div class="p-6 border border-outline-variant/30 flex items-start gap-4">
+<span class="material-symbols-outlined text-secondary text-[32px] mt-1" style="font-variation-settings: 'wght' 200;">groups</span>
+<div>
+<div class="font-headline-lg text-[28px] text-on-surface mb-1">500+</div>
+<div class="font-label-caps text-[10px] text-on-surface-variant tracking-widest">HAPPY CLIENTS</div>
+</div>
+</div>
+<div class="p-6 border border-outline-variant/30 flex items-start gap-4">
+<span class="material-symbols-outlined text-secondary text-[32px] mt-1" style="font-variation-settings: 'wght' 200;">location_on</span>
+<div>
+<div class="font-headline-lg text-[28px] text-on-surface mb-1">6+</div>
+<div class="font-label-caps text-[10px] text-on-surface-variant tracking-widest">STATES COVERED</div>
+</div>
+</div>
+<div class="p-6 border border-outline-variant/30 flex items-start gap-4">
+<span class="material-symbols-outlined text-secondary text-[32px] mt-1" style="font-variation-settings: 'wght' 200;">currency_rupee</span>
+<div>
+<div class="font-headline-lg text-[28px] text-on-surface mb-1">2000+ Cr</div>
+<div class="font-label-caps text-[10px] text-on-surface-variant tracking-widest">TOTAL TRANSACTION VALUE</div>
+</div>
+</div>
+<div class="p-6 border border-outline-variant/30 flex items-start gap-4">
+<span class="material-symbols-outlined text-secondary text-[32px] mt-1" style="font-variation-settings: 'wght' 200;">star</span>
+<div>
+<div class="font-headline-lg text-[28px] text-on-surface mb-1">100%</div>
+<div class="font-label-caps text-[10px] text-on-surface-variant tracking-widest">CLIENT SATISFACTION</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Our Process Section -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop bg-inverse-surface text-surface-container-lowest">
+<div class="max-w-container-max mx-auto text-center">
+<h4 class="font-label-caps text-label-caps text-secondary-container mb-4">OUR PROCESS</h4>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-16">Simple Steps. Seamless Experience.</h2>
+<div class="flex flex-col md:flex-row justify-between relative z-10">
+<!-- Step 1 -->
+<div class="process-step relative flex-1 flex flex-col items-center px-4 mb-12 md:mb-0">
+<div class="w-24 h-24 rounded-full bg-surface-container-lowest border-2 border-secondary flex items-center justify-center mb-6 z-10">
+<span class="material-symbols-outlined text-secondary text-[40px]" style="font-variation-settings: 'wght' 200;">search</span>
+</div>
+<h3 class="font-label-caps text-label-caps font-bold mb-3">DISCOVER</h3>
+<p class="font-body-md text-[14px] text-surface-variant">We understand your needs and identify the best opportunities.</p>
+</div>
+<!-- Step 2 -->
+<div class="process-step relative flex-1 flex flex-col items-center px-4 mb-12 md:mb-0">
+<div class="w-24 h-24 rounded-full bg-surface-container-lowest border-2 border-secondary flex items-center justify-center mb-6 z-10">
+<span class="material-symbols-outlined text-secondary text-[40px]" style="font-variation-settings: 'wght' 200;">assignment</span>
+</div>
+<h3 class="font-label-caps text-label-caps font-bold mb-3">PLAN</h3>
+<p class="font-body-md text-[14px] text-surface-variant">Expert analysis and planning to create the right real estate strategy.</p>
+</div>
+<!-- Step 3 -->
+<div class="process-step relative flex-1 flex flex-col items-center px-4 mb-12 md:mb-0">
+<div class="w-24 h-24 rounded-full bg-surface-container-lowest border-2 border-secondary flex items-center justify-center mb-6 z-10">
+<span class="material-symbols-outlined text-secondary text-[40px]" style="font-variation-settings: 'wght' 200;">handshake</span>
+</div>
+<h3 class="font-label-caps text-label-caps font-bold mb-3">EXECUTE</h3>
+<p class="font-body-md text-[14px] text-surface-variant">We execute the plan with precision and complete transparency.</p>
+</div>
+<!-- Step 4 -->
+<div class="process-step relative flex-1 flex flex-col items-center px-4 mb-12 md:mb-0">
+<div class="w-24 h-24 rounded-full bg-surface-container-lowest border-2 border-secondary flex items-center justify-center mb-6 z-10">
+<span class="material-symbols-outlined text-secondary text-[40px]" style="font-variation-settings: 'wght' 200;">key</span>
+</div>
+<h3 class="font-label-caps text-label-caps font-bold mb-3">DELIVER</h3>
+<p class="font-body-md text-[14px] text-surface-variant">Timely delivery and continuous support even after possession.</p>
+</div>
+<!-- Step 5 -->
+<div class="process-step relative flex-1 flex flex-col items-center px-4">
+<div class="w-24 h-24 rounded-full bg-surface-container-lowest border-2 border-secondary flex items-center justify-center mb-6 z-10">
+<span class="material-symbols-outlined text-secondary text-[40px]" style="font-variation-settings: 'wght' 200;">support_agent</span>
+</div>
+<h3 class="font-label-caps text-label-caps font-bold mb-3">SUPPORT</h3>
+<p class="font-body-md text-[14px] text-surface-variant">Relationship beyond transactions with trust and commitment.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Call to Action -->
+<section class="py-16 px-margin-mobile md:px-margin-desktop bg-surface-container-high border-t border-b border-outline-variant/30">
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+<div class="flex items-center gap-6">
+<div class="w-16 h-16 rounded-full border border-secondary flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[32px]">support_agent</span>
+</div>
+<div>
+<h3 class="font-headline-lg text-[24px] text-on-surface mb-2">Let's Find the Right Real Estate Solution for You</h3>
+<p class="font-body-md text-on-surface-variant">Connect with our experts today for personalized assistance.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<button class="font-label-caps text-label-caps px-8 py-4 bg-secondary text-surface-container-lowest hover:bg-secondary-fixed transition-colors">
+                    TALK TO AN EXPERT <span class="material-symbols-outlined align-middle ml-2 text-[16px]">arrow_forward</span>
+</button>
+<button class="font-label-caps text-label-caps px-8 py-4 border border-outline hover:border-secondary hover:text-secondary text-on-surface transition-colors hidden sm:flex items-center">
+                    DOWNLOAD BROCHURE <span class="material-symbols-outlined align-middle ml-2 text-[16px]">download</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full py-20 px-desktop bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-outline-variant px-margin-mobile md:px-margin-desktop">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter max-w-container-max mx-auto">
+<!-- Brand Column -->
+<div class="md:col-span-4">
+<div class="font-headline-lg text-headline-lg text-on-surface flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-secondary text-[40px]" style="font-variation-settings: 'FILL' 1;">apartment</span>
+                    HBB0011 REALTY
+                </div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 pr-8">
+                    HBB0011 REALTY REALTORS PVT. LTD is a premier real estate company delivering excellence in residential, commercial, and investment properties across India.
+                </p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-on-surface hover:text-secondary hover:border-secondary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">public</span>
+</a>
+<a class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-on-surface hover:text-secondary hover:border-secondary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">photo_camera</span>
+</a>
+<a class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-on-surface hover:text-secondary hover:border-secondary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">work</span>
+</a>
+</div>
+</div>
+<!-- Quick Links -->
+<div class="md:col-span-2">
+<h4 class="font-label-caps text-label-caps text-on-surface mb-6">QUICK LINKS</h4>
+<ul class="flex flex-col gap-4">
+<li><a class="font-body-md text-[14px] text-on-surface-variant hover:text-secondary transition-colors" href="#">Home</a></li>
+<li><a class="font-body-md text-[14px] text-on-surface-variant hover:text-secondary transition-colors" href="#">About Us</a></li>
+<li><a class="font-body-md text-[14px] text-on-surface-variant hover:text-secondary transition-colors" href="#">Services</a></li>
+<li><a class="font-body-md text-[14px] text-on-surface-variant hover:text-secondary transition-colors" href="#">Projects</a></li>
+<li><a class="font-body-md text-[14px] text-on-surface-variant hover:text-secondary transition-colors" href="#">Locations</a></li>
+</ul>
+</div>
+<!-- Services -->
+<div class="md:col-span-2">
+<h4 class="font-label-caps text-label-caps text-on-surface mb-6">SERVICES</h4>
+<ul class="flex flex-col gap-4">
+<li><a class="font-body-md text-[14px] text-on-surface-variant hover:text-secondary transition-colors" href="#">Property Buying</a></li>
+<li><a class="font-body-md text-[14px] text-on-surface-variant hover:text-secondary transition-colors" href="#">Property Selling</a></li>
+<li><a class="font-body-md text-[14px] text-on-surface-variant hover:text-secondary transition-colors" href="#">Real Estate Consulting</a></li>
+<li><a class="font-body-md text-[14px] text-on-surface-variant hover:text-secondary transition-colors" href="#">Investment Advisory</a></li>
+<li><a class="font-body-md text-[14px] text-on-surface-variant hover:text-secondary transition-colors" href="#">Project Marketing</a></li>
+</ul>
+</div>
+<!-- Contact Info -->
+<div class="md:col-span-4">
+<h4 class="font-label-caps text-label-caps text-on-surface mb-6">CORPORATE OFFICE</h4>
+<ul class="flex flex-col gap-6">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px] mt-1">location_on</span>
+<span class="font-body-md text-[14px] text-on-surface-variant">Door No. 11/1001, HBB Tower,<br/>Kakkanad, Kochi,<br/>Kerala - 682030, India</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px]">call</span>
+<div class="flex flex-col">
+<a class="font-body-md text-[14px] text-on-surface-variant hover:text-secondary transition-colors" href="tel:+919916120011">+91 99161 20011</a>
+<a class="font-body-md text-[14px] text-on-surface-variant hover:text-secondary transition-colors" href="tel:+916235000011">+91 62350 00011</a>
+</div>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px]">mail</span>
+<a class="font-body-md text-[14px] text-on-surface-variant hover:text-secondary transition-colors" href="mailto:info@hbb0011realty.com">info@hbb0011realty.com</a>
+</li>
+</ul>
+</div>
+</div>
+<div class="max-w-container-max mx-auto mt-16 pt-8 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="font-body-md text-body-md text-on-surface-variant opacity-80">© 2024 HBB0011 REALTY. ALL RIGHTS RESERVED.</p>
+<div class="flex gap-6">
+<a class="font-body-md text-[14px] text-on-surface-variant hover:text-secondary transition-colors opacity-80" href="#">Privacy Policy</a>
+<a class="font-body-md text-[14px] text-on-surface-variant hover:text-secondary transition-colors opacity-80" href="#">Terms of Service</a>
+<a class="font-body-md text-[14px] text-on-surface-variant hover:text-secondary transition-colors opacity-80" href="#">Disclaimer</a>
+</div>
+</div>
+</footer>
+<script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('topNav');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-surface/90', 'shadow-lg');
+                nav.classList.remove('bg-transparent', 'dark:bg-transparent');
+            } else {
+                nav.classList.remove('bg-surface/90', 'shadow-lg');
+                nav.classList.add('bg-transparent', 'dark:bg-transparent');
+            }
+        });
+    </script>
+</body></html>

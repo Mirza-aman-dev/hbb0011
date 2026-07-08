@@ -3,7 +3,7 @@ import Reveal from '../components/Reveal';
 
 const Disclaimer = () => {
   return (
-    <div className="pt-32 pb-20 px-6 md:px-margin-desktop min-h-screen">
+    <div className="min-h-screen bg-transparent text-on-surface">
       <div className="max-w-container-max mx-auto">
         <Reveal>
           <div className="mb-16">

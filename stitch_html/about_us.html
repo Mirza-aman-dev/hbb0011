@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>About Us | HBB0011 REALTY</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#c2c6d8",
+                        "on-tertiary-fixed-variant": "#3f4759",
+                        "secondary-fixed": "#ffdeab",
+                        "on-tertiary-fixed": "#131b2c",
+                        "inverse-surface": "#e2e2e2",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed-variant": "#424656",
+                        "surface-variant": "#333535",
+                        "surface-container-high": "#282a2b",
+                        "inverse-on-surface": "#2f3131",
+                        "tertiary-container": "#050d1d",
+                        "on-primary-fixed": "#161b29",
+                        "outline": "#909096",
+                        "outline-variant": "#46464c",
+                        "on-primary": "#2b303e",
+                        "tertiary-fixed-dim": "#bec6dd",
+                        "primary-fixed-dim": "#c2c6d8",
+                        "primary-container": "#080d1a",
+                        "surface-container-low": "#1a1c1c",
+                        "surface-container": "#1e2020",
+                        "on-secondary-fixed-variant": "#5f4102",
+                        "surface": "#121414",
+                        "on-secondary-container": "#dcb26b",
+                        "on-surface": "#e2e2e2",
+                        "tertiary-fixed": "#dae2fa",
+                        "surface-bright": "#38393a",
+                        "on-primary-container": "#767a8b",
+                        "on-secondary-fixed": "#281900",
+                        "surface-container-highest": "#333535",
+                        "secondary-container": "#624304",
+                        "on-secondary": "#422c00",
+                        "surface-tint": "#c2c6d8",
+                        "surface-container-lowest": "#0c0f0f",
+                        "on-tertiary": "#283042",
+                        "background": "#121414",
+                        "on-surface-variant": "#c6c6cc",
+                        "error-container": "#93000a",
+                        "surface-dim": "#121414",
+                        "secondary-fixed-dim": "#ecc077",
+                        "on-error": "#690005",
+                        "secondary": "#ecc077",
+                        "on-tertiary-container": "#737b8f",
+                        "on-background": "#e2e2e2",
+                        "on-error-container": "#ffdad6",
+                        "tertiary": "#bec6dd",
+                        "primary-fixed": "#dee2f5",
+                        "inverse-primary": "#595e6e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "container-max": "1440px",
+                        "margin-desktop": "80px",
+                        "unit": "8px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Montserrat"],
+                        "headline-lg": ["Montserrat"],
+                        "label-caps": ["Montserrat"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "300"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.2em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(18, 20, 20, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(236, 192, 119, 0.1);
+        }
+        .hero-overlay {
+            background: linear-gradient(180deg, rgba(8, 13, 26, 0.8) 0%, rgba(8, 13, 26, 0.95) 100%);
+        }
+        .text-gradient {
+            background: linear-gradient(90deg, #e2e2e2 0%, #ecc077 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased overflow-x-hidden selection:bg-secondary selection:text-on-secondary">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 px-8 py-6 bg-transparent dark:bg-transparent backdrop-blur-md transition-all duration-300" id="mainNav">
+<div class="flex justify-between items-center max-w-container-max mx-auto">
+<a class="font-headline-lg text-headline-lg font-bold text-on-surface dark:text-on-surface tracking-tighter" href="#">
+                HBB0011 REALTY
+            </a>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-label-caps text-label-caps text-on-surface dark:text-on-surface hover:text-secondary transition-colors duration-300" href="#">HOME</a>
+<a class="font-label-caps text-label-caps text-secondary border-b border-secondary pb-1 transition-colors duration-300" href="#">ABOUT US</a>
+<a class="font-label-caps text-label-caps text-on-surface dark:text-on-surface hover:text-secondary transition-colors duration-300" href="#">PROJECTS</a>
+<a class="font-label-caps text-label-caps text-on-surface dark:text-on-surface hover:text-secondary transition-colors duration-300" href="#">SERVICES</a>
+<a class="font-label-caps text-label-caps text-on-surface dark:text-on-surface hover:text-secondary transition-colors duration-300" href="#">INVESTORS</a>
+<a class="font-label-caps text-label-caps text-on-surface dark:text-on-surface hover:text-secondary transition-colors duration-300" href="#">CAREERS</a>
+</div>
+<button class="hidden md:block font-label-caps text-label-caps bg-primary-container border border-secondary text-secondary px-6 py-3 rounded-DEFAULT hover:bg-secondary hover:text-on-secondary transition-all duration-300 scale-95 hover:scale-100">
+                CONTACT US
+            </button>
+<button class="md:hidden text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu</span>
+</button>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative w-full h-[80vh] md:h-[90vh] flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="HBB0011 Signature Tower" class="w-full h-full object-cover object-center" data-alt="A modern, luxurious high-rise residential building at dusk, featuring expansive glass facades and warm architectural lighting, shot from a low angle to emphasize grandeur, deep night sky background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuANpWfX4d7x4SeQvZv7e4faKBB93fromQ1oFgmlIyIluB8c1uxkmZou-2Zg4GK_BQ48nk7m1_lvttbZqXEpC-hnb1zdEcsnrWgAIdmqtGGi8dBiV78CYI3KQQrgeXR1LIhb2jYGD_ph-LjH8-RJofSF5PZWmzi5geitmujg2BaFsL_5iDRkpJVe8nloNLdM2IBN8j5HU6HUMfj1uR6uqVj8cM6ZRFJCxQDYqMGtMlr15Ot2ablyQKhJYTNOi-c72S6219Z3LbZ2Fr4"/>
+<div class="absolute inset-0 hero-overlay"></div>
+</div>
+<div class="relative z-10 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop w-full flex flex-col justify-center h-full">
+<div class="max-w-3xl">
+<div class="flex items-center gap-2 mb-6">
+<span class="font-label-caps text-label-caps text-secondary uppercase tracking-widest">Home</span>
+<span class="text-on-surface-variant text-sm">&gt;</span>
+<span class="font-label-caps text-label-caps text-on-surface uppercase tracking-widest">About Us</span>
+</div>
+<h1 class="font-display-lg text-display-lg md:text-[80px] font-light text-on-surface mb-6 tracking-tight leading-none">
+                    ABOUT <span class="text-secondary font-medium">US</span>
+</h1>
+<p class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-secondary mb-8 max-w-2xl font-light">
+                    Building Trust. Creating Value.
+                </p>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl leading-relaxed">
+                    HBB0011 Realty Realtors Pvt. Ltd. is a premium real estate company delivering excellence in residential, commercial, and investment properties across India.
+                </p>
+</div>
+</div>
+</header>
+<!-- Stats Section -->
+<section class="relative z-20 -mt-16 md:-mt-24 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-32">
+<div class="glass-panel rounded-xl border border-outline-variant/30 py-10 px-8 grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-gutter">
+<div class="flex flex-col md:flex-row items-center md:items-start gap-4 text-center md:text-left">
+<span class="material-symbols-outlined text-4xl text-secondary" style="font-variation-settings: 'wght' 300;">military_tech</span>
+<div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">10+</h3>
+<p class="font-label-caps text-label-caps text-on-surface-variant mt-1">YEARS OF EXPERIENCE</p>
+</div>
+</div>
+<div class="flex flex-col md:flex-row items-center md:items-start gap-4 text-center md:text-left">
+<span class="material-symbols-outlined text-4xl text-secondary" style="font-variation-settings: 'wght' 300;">domain</span>
+<div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">100+</h3>
+<p class="font-label-caps text-label-caps text-on-surface-variant mt-1">PROJECTS DELIVERED</p>
+</div>
+</div>
+<div class="flex flex-col md:flex-row items-center md:items-start gap-4 text-center md:text-left">
+<span class="material-symbols-outlined text-4xl text-secondary" style="font-variation-settings: 'wght' 300;">groups</span>
+<div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">500+</h3>
+<p class="font-label-caps text-label-caps text-on-surface-variant mt-1">HAPPY CLIENTS</p>
+</div>
+</div>
+<div class="flex flex-col md:flex-row items-center md:items-start gap-4 text-center md:text-left">
+<span class="material-symbols-outlined text-4xl text-secondary" style="font-variation-settings: 'wght' 300;">location_on</span>
+<div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">6+</h3>
+<p class="font-label-caps text-label-caps text-on-surface-variant mt-1">STATES COVERED</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Our Story Section -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-20 md:py-32">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-gutter items-center">
+<!-- Left Content -->
+<div class="lg:col-span-5 order-2 lg:order-1 flex flex-col justify-center">
+<span class="font-label-caps text-label-caps text-secondary mb-4 tracking-widest">OUR STORY</span>
+<h2 class="font-headline-lg text-headline-lg md:text-5xl font-light mb-8 leading-tight">
+                    A Vision Built on <br/>
+<span class="font-medium text-secondary">Trust and Excellence</span>
+</h2>
+<div class="space-y-6 text-on-surface-variant font-body-md text-body-md">
+<p>
+                        HBB0011 Realty Realtors Pvt. Ltd. was founded with a mission to redefine real estate by building trust and creating long-term value. We deliver premium residential, commercial, and investment properties with transparency, quality, and commitment.
+                    </p>
+<p>
+                        From concept to completion, we ensure excellence in every detail, making us a trusted partner for homebuyers, investors, and businesses across India.
+                    </p>
+</div>
+<div class="mt-12">
+<button class="group flex items-center gap-3 bg-primary-container border border-secondary text-secondary px-8 py-4 rounded-DEFAULT font-label-caps text-label-caps hover:bg-secondary hover:text-on-secondary transition-all duration-300">
+<span>DOWNLOAD COMPANY PROFILE</span>
+<span class="material-symbols-outlined group-hover:translate-y-1 transition-transform" style="font-variation-settings: 'wght' 300;">download</span>
+</button>
+</div>
+</div>
+<!-- Center Image (Founder) -->
+<div class="lg:col-span-4 order-1 lg:order-2 relative px-8 md:px-0">
+<div class="relative w-full aspect-[3/4] md:aspect-[4/5] rounded-xl overflow-hidden border border-outline-variant/30 shadow-2xl group">
+<div class="absolute inset-0 bg-gradient-to-t from-primary-container via-transparent to-transparent z-10 opacity-60"></div>
+<img alt="Habeeb Rahiman M - Founder &amp; CEO" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" data-alt="A professional portrait of Habeeb Rahiman M, Founder and CEO, dressed in a sharp dark business suit, exuding confidence and authority, set against a clean, neutral background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgDFiaGFcAjA6GXdLmRI9irH09zLg-bIrQf5brpYHo1pPo3cmNYU7VhrB0ZsPNuZHpuOAv4Su8o68H_REM4g3DQAg1tQej9c9GZ2HiIxiuI3YBnGlefTJQar3eDgYS-lqFogQXgF1OWnwnC9Ch5CotG9mrZhp3uzFoF-SDOgSMUFdTZbrOx8ao72p5f-dcGyiRA4Hjb01PWbR6aNOxD6j8a7G2Ydu7A0muc8XcgpUAf_jZk4mcx9iSOjgrvnl7j-kWDZnPEVRCLzY"/>
+<!-- Decorative Elements -->
+<div class="absolute -bottom-4 -right-4 w-24 h-24 border-b border-r border-secondary z-0 opacity-50"></div>
+<div class="absolute -top-4 -left-4 w-24 h-24 border-t border-l border-secondary z-0 opacity-50"></div>
+</div>
+</div>
+<!-- Right Content (Founder Note) -->
+<div class="lg:col-span-3 order-3 lg:order-3 flex flex-col justify-center pl-0 lg:pl-8 border-l-0 lg:border-l border-outline-variant/30">
+<span class="font-label-caps text-label-caps text-secondary mb-4 tracking-widest">FOUNDER &amp; CEO</span>
+<h3 class="font-headline-lg text-headline-lg mb-6">Habeeb Rahiman M</h3>
+<p class="font-body-md text-body-md text-on-surface-variant italic mb-8 leading-relaxed">
+                    "With a vision to transform real estate, we lead HBB0011 Realty Realtors Pvt. Ltd. with integrity, innovation, and a customer-first approach. Our commitment to excellence and dedication to creating value drives the company towards building landmarks that define the future."
+                </p>
+<div class="w-32 h-px bg-secondary/30 mb-6"></div>
+<div class="font-display-lg text-[32px] text-on-surface opacity-80" style="font-family: 'Brush Script MT', cursive;">
+                    Habeeb Rahiman M
+                </div>
+</div>
+</div>
+</section>
+<!-- Vision & Mission -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-20">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-gutter">
+<!-- Vision Card -->
+<div class="glass-panel p-10 lg:p-16 rounded-xl relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-64 h-64 bg-secondary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 group-hover:bg-secondary/10 transition-colors duration-500"></div>
+<div class="relative z-10 flex flex-col h-full">
+<div class="w-16 h-16 rounded-full border border-secondary/30 flex items-center justify-center mb-8 bg-surface-container/50">
+<span class="material-symbols-outlined text-secondary text-3xl" style="font-variation-settings: 'wght' 300;">visibility</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-secondary mb-6">OUR VISION</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-12 flex-grow">
+                        To be a trusted real estate brand known for quality, transparency, and customer satisfaction across India.
+                    </p>
+<a class="inline-flex items-center gap-2 font-label-caps text-label-caps text-on-surface group-hover:text-secondary transition-colors w-fit" href="#">
+                        VIEW MORE <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'wght' 300;">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Mission Card -->
+<div class="glass-panel p-10 lg:p-16 rounded-xl relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-64 h-64 bg-secondary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 group-hover:bg-secondary/10 transition-colors duration-500"></div>
+<div class="relative z-10 flex flex-col h-full">
+<div class="w-16 h-16 rounded-full border border-secondary/30 flex items-center justify-center mb-8 bg-surface-container/50">
+<span class="material-symbols-outlined text-secondary text-3xl" style="font-variation-settings: 'wght' 300;">my_location</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-secondary mb-6">OUR MISSION</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-12 flex-grow">
+                        To deliver exceptional real estate solutions that create long-term value for our clients and communities through innovation, integrity, and excellence.
+                    </p>
+<a class="inline-flex items-center gap-2 font-label-caps text-label-caps text-on-surface group-hover:text-secondary transition-colors w-fit" href="#">
+                        VIEW MORE <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'wght' 300;">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Core Values Section -->
+<section class="bg-surface-container-low py-24 md:py-32 mt-20 border-t border-outline-variant/20">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-20">
+<h2 class="font-headline-lg text-headline-lg md:text-5xl font-light mb-4">OUR CORE <span class="font-medium text-secondary">VALUES</span></h2>
+<div class="w-24 h-px bg-secondary mx-auto"></div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 md:gap-12">
+<!-- Value 1 -->
+<div class="flex flex-col items-center text-center group">
+<div class="w-20 h-20 rounded-full border border-outline-variant flex items-center justify-center mb-6 group-hover:border-secondary group-hover:bg-primary-container transition-all duration-300">
+<span class="material-symbols-outlined text-3xl text-on-surface group-hover:text-secondary" style="font-variation-settings: 'wght' 200;">handshake</span>
+</div>
+<h4 class="font-label-caps text-label-caps text-on-surface mb-3">TRUST</h4>
+<p class="font-body-md text-sm text-on-surface-variant">We build lasting relationships through honesty and integrity.</p>
+</div>
+<!-- Value 2 -->
+<div class="flex flex-col items-center text-center group">
+<div class="w-20 h-20 rounded-full border border-outline-variant flex items-center justify-center mb-6 group-hover:border-secondary group-hover:bg-primary-container transition-all duration-300">
+<span class="material-symbols-outlined text-3xl text-on-surface group-hover:text-secondary" style="font-variation-settings: 'wght' 200;">verified</span>
+</div>
+<h4 class="font-label-caps text-label-caps text-on-surface mb-3">EXCELLENCE</h4>
+<p class="font-body-md text-sm text-on-surface-variant">We are committed to delivering the highest quality in everything we do.</p>
+</div>
+<!-- Value 3 -->
+<div class="flex flex-col items-center text-center group">
+<div class="w-20 h-20 rounded-full border border-outline-variant flex items-center justify-center mb-6 group-hover:border-secondary group-hover:bg-primary-container transition-all duration-300">
+<span class="material-symbols-outlined text-3xl text-on-surface group-hover:text-secondary" style="font-variation-settings: 'wght' 200;">support_agent</span>
+</div>
+<h4 class="font-label-caps text-label-caps text-on-surface mb-3">CUSTOMER FOCUS</h4>
+<p class="font-body-md text-sm text-on-surface-variant">Our clients are at the heart of every decision we make.</p>
+</div>
+<!-- Value 4 -->
+<div class="flex flex-col items-center text-center group">
+<div class="w-20 h-20 rounded-full border border-outline-variant flex items-center justify-center mb-6 group-hover:border-secondary group-hover:bg-primary-container transition-all duration-300">
+<span class="material-symbols-outlined text-3xl text-on-surface group-hover:text-secondary" style="font-variation-settings: 'wght' 200;">lightbulb</span>
+</div>
+<h4 class="font-label-caps text-label-caps text-on-surface mb-3">INNOVATION</h4>
+<p class="font-body-md text-sm text-on-surface-variant">We embrace new ideas and modern solutions to create better experiences.</p>
+</div>
+<!-- Value 5 -->
+<div class="flex flex-col items-center text-center group">
+<div class="w-20 h-20 rounded-full border border-outline-variant flex items-center justify-center mb-6 group-hover:border-secondary group-hover:bg-primary-container transition-all duration-300">
+<span class="material-symbols-outlined text-3xl text-on-surface group-hover:text-secondary" style="font-variation-settings: 'wght' 200;">gavel</span>
+</div>
+<h4 class="font-label-caps text-label-caps text-on-surface mb-3">INTEGRITY</h4>
+<p class="font-body-md text-sm text-on-surface-variant">We conduct business with fairness, transparency, and accountability.</p>
+</div>
+<!-- Value 6 -->
+<div class="flex flex-col items-center text-center group">
+<div class="w-20 h-20 rounded-full border border-outline-variant flex items-center justify-center mb-6 group-hover:border-secondary group-hover:bg-primary-container transition-all duration-300">
+<span class="material-symbols-outlined text-3xl text-on-surface group-hover:text-secondary" style="font-variation-settings: 'wght' 200;">trending_up</span>
+</div>
+<h4 class="font-label-caps text-label-caps text-on-surface mb-3">GROWTH</h4>
+<p class="font-body-md text-sm text-on-surface-variant">We are driven to create sustainable value for our clients and stakeholders.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Call to Action -->
+<section class="relative py-24 md:py-32 overflow-hidden bg-primary-container border-y border-outline-variant/30">
+<!-- Abstract Architectural Background Elements -->
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<svg height="100%" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="40" id="grid" patternunits="userSpaceOnUse" width="40">
+<path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ecc077" stroke-width="0.5"></path>
+</pattern>
+</defs>
+<rect fill="url(#grid)" height="100%" width="100%"></rect>
+</svg>
+</div>
+<div class="absolute right-0 bottom-0 opacity-20 pointer-events-none translate-x-1/4 translate-y-1/4">
+<span class="material-symbols-outlined text-[400px] text-secondary" style="font-variation-settings: 'wght' 100;">location_city</span>
+</div>
+<div class="relative z-10 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+<div>
+<span class="font-label-caps text-label-caps text-secondary mb-4 block tracking-widest">LET'S BUILD THE FUTURE TOGETHER</span>
+<h2 class="font-headline-lg text-headline-lg md:text-5xl font-light text-on-surface mb-6">
+                        Your Trust. <span class="font-medium text-secondary">Our Commitment.</span>
+</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-10 max-w-lg">
+                        Partner with HBB0011 Realty Realtors Pvt. Ltd. and experience real estate solutions that promise trust, quality, and long-term value.
+                    </p>
+<button class="flex items-center gap-3 bg-secondary text-on-secondary px-8 py-4 rounded-DEFAULT font-label-caps text-label-caps hover:bg-secondary-fixed-dim transition-colors duration-300">
+                        GET IN TOUCH <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'wght' 600;">arrow_forward</span>
+</button>
+</div>
+<div class="lg:justify-self-end w-full max-w-md space-y-6">
+<div class="glass-panel p-6 rounded-xl flex items-center gap-6 border border-outline-variant/30">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center border border-secondary/30">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'wght' 300;">call</span>
+</div>
+<div>
+<p class="font-label-caps text-xs text-on-surface-variant mb-1">CALL US</p>
+<p class="font-body-md text-on-surface">+91 99161 20011<br/>+91 62350 00011</p>
+</div>
+</div>
+<div class="glass-panel p-6 rounded-xl flex items-center gap-6 border border-outline-variant/30">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center border border-secondary/30">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'wght' 300;">mail</span>
+</div>
+<div>
+<p class="font-label-caps text-xs text-on-surface-variant mb-1">EMAIL US</p>
+<p class="font-body-md text-on-surface">info@hbb0011realty.com</p>
+</div>
+</div>
+<div class="glass-panel p-6 rounded-xl flex items-center gap-6 border border-outline-variant/30">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center border border-secondary/30">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'wght' 300;">language</span>
+</div>
+<div>
+<p class="font-label-caps text-xs text-on-surface-variant mb-1">VISIT US</p>
+<p class="font-body-md text-on-surface">www.hbb0011realty.com</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer Shared Component -->
+<footer class="w-full py-20 px-desktop bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-outline-variant">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="md:col-span-4 mb-10 md:mb-0">
+<a class="text-headline-lg font-headline-lg text-on-surface mb-6 inline-block font-bold" href="#">HBB0011 <span class="font-light">REALTY</span></a>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 pr-8">
+                    HBB0011 Realty Realtors Pvt. Ltd. is a premier real estate firm delivering excellence in residential, commercial, and investment properties across India.
+                </p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-on-surface-variant hover:text-secondary hover:border-secondary transition-colors" href="#"><span class="material-symbols-outlined text-sm">share</span></a>
+<a class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-on-surface-variant hover:text-secondary hover:border-secondary transition-colors" href="#"><span class="material-symbols-outlined text-sm">photo_camera</span></a>
+<a class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-on-surface-variant hover:text-secondary hover:border-secondary transition-colors" href="#"><span class="material-symbols-outlined text-sm">work</span></a>
+</div>
+</div>
+<div class="md:col-span-2 mb-10 md:mb-0">
+<h4 class="font-label-caps text-label-caps text-on-surface mb-6">QUICK LINKS</h4>
+<ul class="space-y-3 font-body-md text-body-md text-on-surface-variant">
+<li><a class="hover:text-primary opacity-80 transition-opacity" href="#">Home</a></li>
+<li><a class="text-secondary" href="#">About Us</a></li>
+<li><a class="hover:text-primary opacity-80 transition-opacity" href="#">Services</a></li>
+<li><a class="hover:text-primary opacity-80 transition-opacity" href="#">Projects</a></li>
+<li><a class="hover:text-primary opacity-80 transition-opacity" href="#">Locations</a></li>
+</ul>
+</div>
+<div class="md:col-span-2 mb-10 md:mb-0">
+<h4 class="font-label-caps text-label-caps text-on-surface mb-6">MORE LINKS</h4>
+<ul class="space-y-3 font-body-md text-body-md text-on-surface-variant">
+<li><a class="hover:text-primary opacity-80 transition-opacity" href="#">Gallery</a></li>
+<li><a class="hover:text-primary opacity-80 transition-opacity" href="#">Testimonials</a></li>
+<li><a class="hover:text-primary opacity-80 transition-opacity" href="#">Blog</a></li>
+<li><a class="hover:text-primary opacity-80 transition-opacity" href="#">Careers</a></li>
+<li><a class="hover:text-primary opacity-80 transition-opacity" href="#">Contact Us</a></li>
+</ul>
+</div>
+<div class="md:col-span-4">
+<h4 class="font-label-caps text-label-caps text-on-surface mb-6">CONTACT INFO</h4>
+<ul class="space-y-4 font-body-md text-body-md text-on-surface-variant">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-xl mt-1" style="font-variation-settings: 'wght' 300;">call</span>
+<div>
+<p>+91 99161 20011</p>
+<p>+91 62350 00011</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-xl mt-1" style="font-variation-settings: 'wght' 300;">mail</span>
+<p>info@hbb0011realty.com</p>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-xl mt-1" style="font-variation-settings: 'wght' 300;">location_on</span>
+<p>Door No. 1V001, HBB Tower,<br/>Whitefield, Marikd, Bengal, 620030</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mt-20 pt-8 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="font-body-md text-sm text-on-surface-variant">© 2024 HBB0011 REALTY. ALL RIGHTS RESERVED.</p>
+<div class="flex gap-6 font-body-md text-sm text-on-surface-variant">
+<a class="hover:text-primary opacity-80 transition-opacity" href="#">Privacy Policy</a>
+<a class="hover:text-primary opacity-80 transition-opacity" href="#">Terms of Service</a>
+<a class="hover:text-primary opacity-80 transition-opacity" href="#">Disclaimer</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple scroll effect for top nav
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('mainNav');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-surface/90', 'shadow-lg', 'border-b', 'border-outline-variant/20');
+                nav.classList.remove('bg-transparent');
+            } else {
+                nav.classList.remove('bg-surface/90', 'shadow-lg', 'border-b', 'border-outline-variant/20');
+                nav.classList.add('bg-transparent');
+            }
+        });
+    </script>
+</body></html>

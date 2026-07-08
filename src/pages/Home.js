@@ -6,7 +6,7 @@ import buildingImage from '../assets/building.png';
 const Home = () => {
   return (
     <>
-      {/* Side NavBar (Fixed Floating Right) */}
+      {/* Side NavBar (Fixed Floating Right - Hidden on mobile/tablet) */}
       <aside className="hidden xl:flex fixed right-8 top-1/2 -translate-y-1/2 rounded-xl bg-surface-container/40 backdrop-blur-md border border-outline-variant/30 shadow-xl z-40 flex-col items-center py-8 gap-6 w-20">
         <Link to="/projects" className="group relative flex justify-center w-full py-4 text-on-surface-variant hover:bg-surface-container-highest transition-all duration-300 cursor-pointer">
           <span className="material-symbols-outlined group-hover:text-secondary transition-colors">apartment</span>
@@ -27,7 +27,7 @@ const Home = () => {
       </aside>
 
       {/* Hero Section */}
-      <header className="relative min-h-screen flex items-center justify-start pt-20 overflow-hidden">
+      <header className="relative min-h-[90vh] lg:min-h-screen flex items-center justify-start pt-24 overflow-hidden">
         {/* Background Image with Overlay */}
         <div className="absolute inset-0 w-full h-full z-0">
           <img 
@@ -38,14 +38,14 @@ const Home = () => {
           <div className="absolute inset-0 bg-gradient-to-r from-primary-container/90 via-primary-container/60 to-transparent"></div>
         </div>
         
-        <div className="relative z-10 w-full max-w-container-max mx-auto px-6 md:px-margin-desktop pt-20 pb-32">
+        <div className="relative z-10 w-full max-w-container-max mx-auto px-6 md:px-margin-desktop pt-10 pb-32">
           <Reveal>
             <div className="max-w-3xl">
               <div className="flex items-center gap-3 mb-6">
                 <span className="material-symbols-outlined text-secondary text-[16px]">diamond</span>
                 <span className="font-label-caps text-label-caps text-secondary tracking-[0.3em]">A LANDMARK THAT DEFINES</span>
               </div>
-              <h1 className="font-display-lg text-display-lg text-on-surface mb-8 leading-tight">
+              <h1 className="font-display-lg text-[40px] sm:text-[60px] md:text-display-lg text-on-surface mb-8 leading-tight">
                   VISION.<br />TRUST.<br /><span className="text-secondary font-medium">EXCELLENCE.</span>
               </h1>
             </div>
@@ -58,12 +58,12 @@ const Home = () => {
           </Reveal>
           
           <Reveal delay={0.4}>
-            <div className="flex flex-wrap items-center gap-6">
-              <Link to="/projects" className="btn-primary font-label-caps text-label-caps px-8 py-4 flex items-center gap-2 group">
+            <div className="flex flex-wrap items-center gap-4 sm:gap-6">
+              <Link to="/projects" className="btn-primary font-label-caps text-label-caps px-6 sm:px-8 py-4 flex items-center gap-2 group text-sm sm:text-base">
                   EXPLORE PROJECTS
                   <span className="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
               </Link>
-              <Link to="/contact" className="font-label-caps text-label-caps text-on-surface border border-outline-variant px-8 py-4 flex items-center gap-2 hover:border-secondary hover:text-secondary transition-colors group bg-transparent">
+              <Link to="/contact" className="font-label-caps text-label-caps text-on-surface border border-outline-variant px-6 sm:px-8 py-4 flex items-center gap-2 hover:border-secondary hover:text-secondary transition-colors group bg-transparent text-sm sm:text-base">
                   GET IN TOUCH
                   <span className="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
               </Link>
@@ -71,33 +71,33 @@ const Home = () => {
           </Reveal>
         </div>
         
-        {/* Floating Statistics Bar */}
+        {/* Floating Statistics Bar - Grid adapts by device */}
         <div className="absolute bottom-0 left-0 w-full glass-panel z-20 border-t border-b-0 border-l-0 border-r-0">
-          <div className="max-w-container-max mx-auto px-6 lg:px-8 py-6">
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 divide-x divide-outline-variant/30">
-              <div className="flex flex-col items-center justify-center text-center px-4">
-                <span className="material-symbols-outlined text-secondary text-[28px] mb-2 font-light">schedule</span>
-                <span className="font-headline-lg text-[28px] text-secondary font-light mb-1">10+</span>
-                <span className="font-label-caps text-[10px] text-on-surface-variant tracking-[0.2em]">YEARS</span>
+          <div className="max-w-container-max mx-auto px-4 md:px-6 lg:px-8 py-4 md:py-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-y-6 gap-x-4">
+              <div className="flex flex-col items-center justify-center text-center">
+                <span className="material-symbols-outlined text-secondary text-[24px] md:text-[28px] mb-1 md:mb-2 font-light">schedule</span>
+                <span className="font-headline-lg text-[20px] md:text-[28px] text-secondary font-light mb-0 md:mb-1">10+</span>
+                <span className="font-label-caps text-[8px] md:text-[10px] text-on-surface-variant tracking-[0.2em]">YEARS</span>
               </div>
-              <div className="flex flex-col items-center justify-center text-center px-4">
-                <span className="material-symbols-outlined text-secondary text-[28px] mb-2 font-light">foundation</span>
-                <span className="font-headline-lg text-[28px] text-secondary font-light mb-1">25+</span>
-                <span className="font-label-caps text-[10px] text-on-surface-variant tracking-[0.2em]">PROJECTS</span>
+              <div className="flex flex-col items-center justify-center text-center">
+                <span className="material-symbols-outlined text-secondary text-[24px] md:text-[28px] mb-1 md:mb-2 font-light">foundation</span>
+                <span className="font-headline-lg text-[20px] md:text-[28px] text-secondary font-light mb-0 md:mb-1">25+</span>
+                <span className="font-label-caps text-[8px] md:text-[10px] text-on-surface-variant tracking-[0.2em]">PROJECTS</span>
               </div>
-              <div className="flex flex-col items-center justify-center text-center px-4">
-                <span className="material-symbols-outlined text-secondary text-[28px] mb-2 font-light">groups</span>
-                <span className="font-headline-lg text-[28px] text-secondary font-light mb-1">5000+</span>
-                <span className="font-label-caps text-[10px] text-on-surface-variant tracking-[0.2em]">CUSTOMERS</span>
+              <div className="flex flex-col items-center justify-center text-center">
+                <span className="material-symbols-outlined text-secondary text-[24px] md:text-[28px] mb-1 md:mb-2 font-light">groups</span>
+                <span className="font-headline-lg text-[20px] md:text-[28px] text-secondary font-light mb-0 md:mb-1">5000+</span>
+                <span className="font-label-caps text-[8px] md:text-[10px] text-on-surface-variant tracking-[0.2em]">CUSTOMERS</span>
               </div>
-              <div className="flex flex-col items-center justify-center text-center px-4">
-                <span className="material-symbols-outlined text-secondary text-[28px] mb-2 font-light">location_on</span>
-                <span className="font-headline-lg text-[28px] text-secondary font-light mb-1">5+</span>
-                <span className="font-label-caps text-[10px] text-on-surface-variant tracking-[0.2em]">LOCATIONS</span>
+              <div className="flex flex-col items-center justify-center text-center">
+                <span className="material-symbols-outlined text-secondary text-[24px] md:text-[28px] mb-1 md:mb-2 font-light">location_on</span>
+                <span className="font-headline-lg text-[20px] md:text-[28px] text-secondary font-light mb-0 md:mb-1">5+</span>
+                <span className="font-label-caps text-[8px] md:text-[10px] text-on-surface-variant tracking-[0.2em]">LOCATIONS</span>
               </div>
-              <div className="flex flex-col items-center justify-center text-center px-4 col-span-2 md:col-span-1 lg:col-span-1">
-                <span className="material-symbols-outlined text-secondary text-[28px] mb-2 font-light">verified</span>
-                <span className="font-label-caps text-[10px] text-on-surface-variant tracking-[0.2em]">QUALITY TRUST</span>
+              <div className="flex flex-col items-center justify-center text-center col-span-2 sm:col-span-1 lg:col-span-1 border-t sm:border-t-0 border-outline-variant/20 pt-4 sm:pt-0">
+                <span className="material-symbols-outlined text-secondary text-[24px] md:text-[28px] mb-1 md:mb-2 font-light">verified</span>
+                <span className="font-label-caps text-[8px] md:text-[10px] text-on-surface-variant tracking-[0.2em]">QUALITY TRUST</span>
               </div>
             </div>
           </div>
@@ -105,15 +105,15 @@ const Home = () => {
       </header>
 
       {/* About Us & Projects Grid Section */}
-      <section className="py-32 px-6 md:px-margin-desktop relative" id="about">
+      <section className="py-20 md:py-32 px-6 md:px-margin-desktop relative" id="about">
         <div className="max-w-container-max mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24">
             
-            {/* Left: About Content (1/3) */}
+            {/* Left: About Content */}
             <div className="lg:col-span-4 flex flex-col justify-center">
               <Reveal>
                 <h3 className="font-label-caps text-label-caps text-secondary tracking-[0.3em] mb-6">ABOUT US</h3>
-                <h2 className="font-headline-lg text-[36px] md:text-[42px] leading-tight text-on-surface font-light mb-8">
+                <h2 className="font-headline-lg text-[32px] md:text-[42px] leading-tight text-on-surface font-light mb-8">
                     BUILDING <span className="font-medium">TRUST.</span><br />
                     CREATING <span className="font-medium">LANDMARKS.</span>
                 </h2>
@@ -131,7 +131,7 @@ const Home = () => {
               </Reveal>
             </div>
             
-            {/* Right: Projects Bento Grid (2/3) */}
+            {/* Right: Projects Bento Grid */}
             <div className="lg:col-span-8">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 h-full">
                 
@@ -146,9 +146,9 @@ const Home = () => {
                       />
                     </div>
                     <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
-                    <div className="relative z-10 p-8 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                    <div className="relative z-10 p-6 md:p-8 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
                       <span className="material-symbols-outlined text-secondary mb-3">apartment</span>
-                      <h3 className="font-label-caps text-[14px] text-on-surface tracking-widest mb-2 flex items-center justify-between">
+                      <h3 className="font-label-caps text-[12px] md:text-[14px] text-on-surface tracking-widest mb-2 flex items-center justify-between">
                           RESIDENTIAL PROJECTS
                           <span className="material-symbols-outlined text-[18px] opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-0 transition-all duration-300">arrow_forward</span>
                       </h3>
@@ -168,9 +168,9 @@ const Home = () => {
                       />
                     </div>
                     <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
-                    <div className="relative z-10 p-8 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                    <div className="relative z-10 p-6 md:p-8 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
                       <span className="material-symbols-outlined text-secondary mb-3">business_center</span>
-                      <h3 className="font-label-caps text-[14px] text-on-surface tracking-widest mb-2 flex items-center justify-between">
+                      <h3 className="font-label-caps text-[12px] md:text-[14px] text-on-surface tracking-widest mb-2 flex items-center justify-between">
                           COMMERCIAL SPACES
                           <span className="material-symbols-outlined text-[18px] opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-0 transition-all duration-300">arrow_forward</span>
                       </h3>
