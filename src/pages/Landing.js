@@ -1,5 +1,5 @@
 import React from 'react';
-import habeebImg from '../assets/habeeb.jpeg';
+import habeebImg from '../assets/habeeb.png';
 import buildingImg from '../assets/building.png';
 
 const Landing = () => {
@@ -177,9 +177,12 @@ const Landing = () => {
       <p className="font-body-md text-body-md text-on-surface-variant mb-8 leading-relaxed max-w-2xl">
         Thank you for choosing HBB0011 Realty. We are committed to turning your vision into reality. Your trust and partnership drive our continued pursuit of excellence and innovation in luxury real estate. Let's build the future together.
       </p>
-      <div className="font-label-caps text-label-caps text-secondary tracking-widest">
-        Habeeb Rahiman M<br/>
-        <span className="text-on-surface-variant text-[10px]">Founder & CEO</span>
+      <div className="mt-4">
+        <div className="inline-block relative mb-2">
+          <span className="text-xl sm:text-2xl font-sans font-bold text-transparent bg-clip-text bg-gradient-to-r from-secondary to-yellow-200 uppercase tracking-widest relative z-10">HABEEB RAHIMAN M</span>
+          <div className="absolute -bottom-1 left-0 w-1/3 h-[2px] bg-secondary"></div>
+        </div>
+        <div className="text-on-surface-variant text-[10px] font-bold uppercase tracking-widest">Founder & CEO</div>
       </div>
     </div>
   </div>

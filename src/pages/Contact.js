@@ -1,10 +1,59 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { supabase } from '../supabaseClient';
+import { useContact } from '../contexts/ContactContext';
 import buildingImg from '../assets/building.png';
+import SEO from '../components/SEO';
 
 const Contact = () => {
+  const { contactInfo } = useContact();
+  
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    subject: '',
+    message: ''
+  });
+  const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
+
+  const handleInputChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    
+    try {
+      const { error } = await supabase.from('requests').insert([{
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        type: 'Contact Form',
+        message: `Subject: ${formData.subject}\n\n${formData.message}`
+      }]);
+      
+      if (error) throw error;
+      setSuccess(true);
+      setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
+      setTimeout(() => setSuccess(false), 5000);
+    } catch (err) {
+      console.error('Error submitting form:', err);
+      alert('Failed to send message. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="bg-[#041424] min-h-screen w-full font-sans text-white">
+      <SEO 
+        title="Contact Us | HBB0011 REALTY"
+        description="Get in touch with HBB0011 REALTY today to discuss your next real estate investment or architectural project."
+        keywords="contact HBB0011 REALTY, real estate agents, luxury property inquiry"
+      />
       
       {/* 1. Hero Section */}
       <header className="relative w-full pt-28 pb-16 md:pt-32 md:pb-24 lg:min-h-[60vh] flex items-center overflow-hidden">
@@ -58,8 +107,7 @@ const Contact = () => {
               </div>
               <div>
                 <h4 className="text-white text-sm font-bold mb-1">Call Us</h4>
-                <p className="text-gray-400 text-xs">+91 99161 20011</p>
-                <p className="text-gray-400 text-xs">+91 62350 00011</p>
+                <p className="text-gray-400 text-xs">{contactInfo?.phone}</p>
               </div>
             </div>
 
@@ -69,7 +117,7 @@ const Contact = () => {
               </div>
               <div>
                 <h4 className="text-white text-sm font-bold mb-1">Email Us</h4>
-                <p className="text-gray-400 text-xs">info@hbb0011realty.com</p>
+                <p className="text-gray-400 text-xs">{contactInfo?.email}</p>
               </div>
             </div>
 
@@ -89,8 +137,7 @@ const Contact = () => {
               </div>
               <div>
                 <h4 className="text-white text-sm font-bold mb-1">Business Hours</h4>
-                <p className="text-gray-400 text-xs">Mon - Sat: 9:00 AM - 7:00 PM</p>
-                <p className="text-gray-400 text-xs">Sunday: By Appointment</p>
+                <p className="text-gray-400 text-xs">{contactInfo?.business_hours}</p>
               </div>
             </div>
 
@@ -108,40 +155,53 @@ const Contact = () => {
             <h2 className="text-2xl text-white font-bold mb-2 uppercase tracking-wide">Send Us a Message</h2>
             <p className="text-gray-400 text-sm mb-8">Fill in the form below and our team will get back to you shortly.</p>
             
-            <form className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-6">
+              {success && (
+                <div className="bg-green-500/20 border border-green-500/50 text-green-400 p-4 rounded-sm text-sm">
+                  Your message has been sent successfully! Our team will contact you soon.
+                </div>
+              )}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label className="text-gray-300 text-xs font-bold uppercase tracking-wider">Full Name</label>
-                  <input type="text" className="w-full bg-[#041424] border border-gray-700 rounded-sm p-4 text-white text-sm focus:border-[#D4AF37] focus:outline-none transition-colors" />
+                  <input type="text" name="name" value={formData.name} onChange={handleInputChange} required className="w-full bg-[#041424] border border-gray-700 rounded-sm p-4 text-white text-sm focus:border-[#D4AF37] focus:outline-none transition-colors" />
                 </div>
                 <div className="space-y-2">
                   <label className="text-gray-300 text-xs font-bold uppercase tracking-wider">Email Address</label>
-                  <input type="email" className="w-full bg-[#041424] border border-gray-700 rounded-sm p-4 text-white text-sm focus:border-[#D4AF37] focus:outline-none transition-colors" />
+                  <input type="email" name="email" value={formData.email} onChange={handleInputChange} required className="w-full bg-[#041424] border border-gray-700 rounded-sm p-4 text-white text-sm focus:border-[#D4AF37] focus:outline-none transition-colors" />
                 </div>
                 <div className="space-y-2">
                   <label className="text-gray-300 text-xs font-bold uppercase tracking-wider">Phone Number</label>
-                  <input type="tel" className="w-full bg-[#041424] border border-gray-700 rounded-sm p-4 text-white text-sm focus:border-[#D4AF37] focus:outline-none transition-colors" />
+                  <input type="tel" name="phone" value={formData.phone} onChange={handleInputChange} required className="w-full bg-[#041424] border border-gray-700 rounded-sm p-4 text-white text-sm focus:border-[#D4AF37] focus:outline-none transition-colors" />
                 </div>
                 <div className="space-y-2">
                   <label className="text-gray-300 text-xs font-bold uppercase tracking-wider">Subject</label>
-                  <input type="text" className="w-full bg-[#041424] border border-gray-700 rounded-sm p-4 text-white text-sm focus:border-[#D4AF37] focus:outline-none transition-colors" />
+                  <input type="text" name="subject" value={formData.subject} onChange={handleInputChange} className="w-full bg-[#041424] border border-gray-700 rounded-sm p-4 text-white text-sm focus:border-[#D4AF37] focus:outline-none transition-colors" />
                 </div>
               </div>
               
               <div className="space-y-2">
                 <label className="text-gray-300 text-xs font-bold uppercase tracking-wider">Message / Enquiry</label>
-                <textarea rows="5" className="w-full bg-[#041424] border border-gray-700 rounded-sm p-4 text-white text-sm focus:border-[#D4AF37] focus:outline-none transition-colors resize-none"></textarea>
+                <textarea rows="5" name="message" value={formData.message} onChange={handleInputChange} required className="w-full bg-[#041424] border border-gray-700 rounded-sm p-4 text-white text-sm focus:border-[#D4AF37] focus:outline-none transition-colors resize-none"></textarea>
               </div>
 
               <div className="flex items-start gap-3 pt-2">
-                <input type="checkbox" id="terms" className="mt-1 w-4 h-4 rounded-sm border-gray-700 bg-[#041424] text-[#D4AF37] focus:ring-[#D4AF37] focus:ring-offset-[#041424]" />
+                <input type="checkbox" id="terms" required className="mt-1 w-4 h-4 rounded-sm border-gray-700 bg-[#041424] text-[#D4AF37] focus:ring-[#D4AF37] focus:ring-offset-[#041424]" />
                 <label htmlFor="terms" className="text-gray-400 text-xs leading-relaxed">
                   I agree to the <Link to="/privacy" className="text-[#D4AF37] hover:underline">Privacy Policy</Link> and <Link to="/terms" className="text-[#D4AF37] hover:underline">Terms & Conditions</Link>.
                 </label>
               </div>
 
-              <button type="submit" className="w-full bg-[#D4AF37] text-[#041424] font-bold text-xs uppercase tracking-widest py-5 rounded-sm hover:bg-white transition-colors flex items-center justify-center gap-2 mt-4">
-                Send Message <span className="material-symbols-outlined text-base">arrow_forward</span>
+              <button type="submit" disabled={loading} className={`w-full font-bold text-xs uppercase tracking-widest py-5 rounded-sm transition-colors flex items-center justify-center gap-2 mt-4 ${loading ? 'bg-gray-600 text-gray-400 cursor-not-allowed' : 'bg-[#D4AF37] text-[#041424] hover:bg-white'}`}>
+                {loading ? (
+                  <>
+                    <span className="material-symbols-outlined animate-spin text-base">sync</span> Processing...
+                  </>
+                ) : (
+                  <>
+                    Send Message <span className="material-symbols-outlined text-base">arrow_forward</span>
+                  </>
+                )}
               </button>
             </form>
           </div>
@@ -153,48 +213,40 @@ const Contact = () => {
             <div className="space-y-6">
               {/* Office 1 */}
               <div className="flex items-center gap-4 group cursor-pointer border-b border-gray-800 pb-6">
-                <div className="w-24 h-16 rounded-sm overflow-hidden shrink-0 border border-gray-700 group-hover:border-[#D4AF37] transition-colors">
-                  <img src={buildingImg} alt="Corporate Office" className="w-full h-full object-cover" />
-                </div>
+                <div className="w-24 h-16 rounded-sm bg-[#041424] border border-gray-700 shrink-0"></div>
                 <div className="flex-grow">
                   <h4 className="text-white text-sm font-bold uppercase tracking-wider mb-1">Corporate Office - Kochi</h4>
-                  <p className="text-gray-400 text-xs leading-relaxed">Door No. 11/1001, HBB Tower,<br/>Kakkanad, Kochi,<br/>Kerala - 682030, India</p>
+                  <p className="text-gray-400 text-xs leading-relaxed"></p>
                 </div>
                 <span className="material-symbols-outlined text-[#D4AF37] opacity-50 group-hover:opacity-100 transition-opacity">location_on</span>
               </div>
 
               {/* Office 2 */}
               <div className="flex items-center gap-4 group cursor-pointer border-b border-gray-800 pb-6">
-                <div className="w-24 h-16 rounded-sm overflow-hidden shrink-0 border border-gray-700 group-hover:border-[#D4AF37] transition-colors">
-                  <img src={buildingImg} alt="Sales Gallery" className="w-full h-full object-cover" />
-                </div>
+                <div className="w-24 h-16 rounded-sm bg-[#041424] border border-gray-700 shrink-0"></div>
                 <div className="flex-grow">
                   <h4 className="text-white text-sm font-bold uppercase tracking-wider mb-1">Sales Gallery - Kochi</h4>
-                  <p className="text-gray-400 text-xs leading-relaxed">HBB Signature Tower, Seaport - Airport Road,<br/>Kakkanad, Kochi,<br/>Kerala - 682030, India</p>
+                  <p className="text-gray-400 text-xs leading-relaxed"></p>
                 </div>
                 <span className="material-symbols-outlined text-[#D4AF37] opacity-50 group-hover:opacity-100 transition-opacity">location_on</span>
               </div>
 
               {/* Office 3 */}
               <div className="flex items-center gap-4 group cursor-pointer border-b border-gray-800 pb-6">
-                <div className="w-24 h-16 rounded-sm overflow-hidden shrink-0 border border-gray-700 group-hover:border-[#D4AF37] transition-colors">
-                  <img src={buildingImg} alt="Branch Office Bangalore" className="w-full h-full object-cover" />
-                </div>
+                <div className="w-24 h-16 rounded-sm bg-[#041424] border border-gray-700 shrink-0"></div>
                 <div className="flex-grow">
                   <h4 className="text-white text-sm font-bold uppercase tracking-wider mb-1">Branch Office - Bangalore</h4>
-                  <p className="text-gray-400 text-xs leading-relaxed">#58, 2nd Floor, Prestige Meridian,<br/>M.G. Road, Bangalore,<br/>Karnataka - 560001, India</p>
+                  <p className="text-gray-400 text-xs leading-relaxed"></p>
                 </div>
                 <span className="material-symbols-outlined text-[#D4AF37] opacity-50 group-hover:opacity-100 transition-opacity">location_on</span>
               </div>
 
               {/* Office 4 */}
               <div className="flex items-center gap-4 group cursor-pointer">
-                <div className="w-24 h-16 rounded-sm overflow-hidden shrink-0 border border-gray-700 group-hover:border-[#D4AF37] transition-colors">
-                  <img src={buildingImg} alt="Branch Office Hyderabad" className="w-full h-full object-cover" />
-                </div>
+                <div className="w-24 h-16 rounded-sm bg-[#041424] border border-gray-700 shrink-0"></div>
                 <div className="flex-grow">
                   <h4 className="text-white text-sm font-bold uppercase tracking-wider mb-1">Branch Office - Hyderabad</h4>
-                  <p className="text-gray-400 text-xs leading-relaxed">#8-2-293/82/A/1130, Road No. 36,<br/>Jubilee Hills, Hyderabad,<br/>Telangana - 500033, India</p>
+                  <p className="text-gray-400 text-xs leading-relaxed"></p>
                 </div>
                 <span className="material-symbols-outlined text-[#D4AF37] opacity-50 group-hover:opacity-100 transition-opacity">location_on</span>
               </div>
@@ -246,26 +298,8 @@ const Contact = () => {
           {/* Map Area */}
           <div className="lg:col-span-2 border border-gray-800 rounded-sm bg-[#06121e] relative overflow-hidden h-[400px] sm:h-[450px]">
             <h2 className="absolute top-6 left-6 z-20 text-white font-bold uppercase tracking-wider">Find Us Here</h2>
-            
-            {/* Dark Styled Map Placeholder */}
-            <div className="absolute inset-0 bg-[#020b14] flex items-center justify-center opacity-80 z-0">
-              {/* Fake road lines for styling */}
-              <div className="w-full h-full" style={{ backgroundImage: 'linear-gradient(#D4AF37 1px, transparent 1px), linear-gradient(90deg, #D4AF37 1px, transparent 1px)', backgroundSize: '40px 40px', opacity: 0.05 }}></div>
-            </div>
-
-            {/* Faux Map Labels */}
-            <div className="absolute top-1/4 left-1/4 text-gray-500 text-xs font-mono">Kochi</div>
-            <div className="absolute bottom-1/4 left-1/3 text-gray-500 text-xs font-mono">Edappally</div>
-            <div className="absolute top-1/3 right-1/4 text-gray-500 text-xs font-mono">SmartCity</div>
-            <div className="absolute bottom-1/3 right-1/3 text-gray-500 text-xs font-mono">Infopark</div>
-
-            {/* Location Pin */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center">
-              <span className="material-symbols-outlined text-[#D4AF37] text-5xl drop-shadow-2xl">location_on</span>
-              <div className="bg-[#041424] border border-gray-700 p-3 mt-2 rounded-sm shadow-xl text-center">
-                <h4 className="text-white text-xs font-bold mb-1">HBB0011 Realty Realtors</h4>
-                <p className="text-gray-400 text-[10px]">HBB Signature Tower,<br/>Kakkanad, Kochi</p>
-              </div>
+            <div className="absolute inset-0 bg-[#020b14] flex items-center justify-center">
+              <p className="text-gray-600 text-xs uppercase tracking-widest">No Map Available</p>
             </div>
           </div>
 
@@ -312,7 +346,7 @@ const Contact = () => {
             <div>
               <h4 className="text-white text-xs font-bold uppercase tracking-widest mb-1">Talk to an Expert</h4>
               <p className="text-gray-400 text-[10px] leading-relaxed mb-2">Get personalized advice from our real estate experts.</p>
-              <a href="tel:+919916120011" className="text-[#D4AF37] text-[10px] hover:underline">Call us now<br/>+91 99161 20011</a>
+              <a href="tel:+919916710011" className="text-[#D4AF37] text-[10px] hover:underline">Call us now<br/>+91 99167 10011</a>
             </div>
           </div>
 

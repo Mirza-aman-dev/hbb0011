@@ -23,7 +23,7 @@ const Footer = () => {
           </div>
           <div className="w-full h-px bg-gradient-to-r from-secondary to-transparent opacity-50 my-8"></div>
           <p className="font-label-caps text-[10px] text-on-surface-variant tracking-widest">
-            © 2024 HBB0011 REALTY. ALL RIGHTS RESERVED.
+            © 2026 HBB0011 REALTY. ALL RIGHTS RESERVED.
           </p>
         </div>
         

@@ -1,8 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import buildingImg from '../assets/building.png';
+import SEO from '../components/SEO';
 
-const InvestorRelations = () => {
+const NRI = () => {
   const whyInvest = [
     { icon: 'handshake', title: 'Trusted Real Estate Partner' },
     { icon: 'location_on', title: 'Strategic Locations Across India' },
@@ -21,6 +22,11 @@ const InvestorRelations = () => {
 
   return (
     <div className="bg-[#041424] min-h-screen w-full font-sans text-white">
+      <SEO 
+        title="Investor Relations | HBB0011 REALTY"
+        description="Explore premium real estate investment opportunities with HBB0011 Realty. Transparent, strategic, and high-appreciation potential projects."
+        keywords="real estate investment, property investment India, HBB0011 Realty investors, commercial property, residential investment"
+      />
       
       {/* 1. Hero Section (No Founder Image) */}
       <section className="relative w-full pt-32 pb-24 md:pt-40 md:pb-32 flex items-center overflow-hidden border-b border-gray-800">
@@ -145,8 +151,8 @@ const InvestorRelations = () => {
             <button className="border border-white text-white px-6 py-4 rounded-sm font-bold text-[10px] sm:text-xs uppercase tracking-widest hover:bg-white hover:text-[#041424] transition-colors flex items-center justify-center gap-2 w-full sm:w-auto">
               Download Brochure <span className="material-symbols-outlined text-base">download</span>
             </button>
-            <a href="tel:+919916120011" className="border border-gray-700 text-white px-6 py-4 rounded-sm font-bold text-[10px] sm:text-xs uppercase tracking-widest hover:border-[#D4AF37] hover:text-[#D4AF37] transition-colors flex items-center justify-center gap-2 w-full sm:w-auto">
-              <span className="material-symbols-outlined text-[#D4AF37] text-base">call</span> +91 99161 20011
+            <a href="tel:+919916710011" className="border border-gray-700 text-white px-6 py-4 rounded-sm font-bold text-[10px] sm:text-xs uppercase tracking-widest hover:border-[#D4AF37] hover:text-[#D4AF37] transition-colors flex items-center justify-center gap-2 w-full sm:w-auto">
+              <span className="material-symbols-outlined text-[#D4AF37] text-base">call</span> +91 99167 10011
             </a>
           </div>
         </div>
@@ -155,4 +161,4 @@ const InvestorRelations = () => {
   );
 };
 
-export default InvestorRelations;
+export default NRI;

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import buildingImg from '../assets/building.png';
+import SEO from '../components/SEO';
 
 const InvestorRelations = () => {
   const whyInvest = [
@@ -21,6 +22,11 @@ const InvestorRelations = () => {
 
   return (
     <div className="bg-[#041424] min-h-screen w-full font-sans text-white">
+      <SEO 
+        title="Investor Relations | Financials | HBB0011 REALTY"
+        description="Access financial reports, investment opportunities, and corporate governance details at HBB0011 REALTY Investor Relations."
+        keywords="investor relations, real estate investment, corporate governance, financial reports HBB0011"
+      />
       
       {/* 1. Hero Section (No Founder Image) */}
       <section className="relative w-full pt-32 pb-24 md:pt-40 md:pb-32 lg:min-h-[60vh] flex items-center overflow-hidden border-b border-gray-800">
@@ -145,8 +151,8 @@ const InvestorRelations = () => {
             <button className="border border-white text-white px-6 py-4 rounded-sm font-bold text-[10px] sm:text-xs uppercase tracking-widest hover:bg-white hover:text-[#041424] transition-colors flex items-center justify-center gap-2 w-full sm:w-auto">
               Download Brochure <span className="material-symbols-outlined text-base">download</span>
             </button>
-            <a href="tel:+919916120011" className="border border-gray-700 text-white px-6 py-4 rounded-sm font-bold text-[10px] sm:text-xs uppercase tracking-widest hover:border-[#D4AF37] hover:text-[#D4AF37] transition-colors flex items-center justify-center gap-2 w-full sm:w-auto">
-              <span className="material-symbols-outlined text-[#D4AF37] text-base">call</span> +91 99161 20011
+            <a href="tel:+919916710011" className="border border-gray-700 text-white px-6 py-4 rounded-sm font-bold text-[10px] sm:text-xs uppercase tracking-widest hover:border-[#D4AF37] hover:text-[#D4AF37] transition-colors flex items-center justify-center gap-2 w-full sm:w-auto">
+              <span className="material-symbols-outlined text-[#D4AF37] text-base">call</span> +91 99167 10011
             </a>
           </div>
         </div>

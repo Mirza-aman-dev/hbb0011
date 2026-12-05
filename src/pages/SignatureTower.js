@@ -1,10 +1,16 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import buildingImg from '../assets/building.png';
+import SEO from '../components/SEO';
 
 const SignatureTower = () => {
   return (
     <div className="bg-[#041424] min-h-screen w-full font-sans text-white">
+      <SEO 
+        title="Signature Tower | HBB0011 REALTY"
+        description="Discover the Signature Tower by HBB0011 REALTY. An iconic luxury real estate project redefining modern living and corporate workspaces."
+        keywords="Signature Tower, luxury real estate, corporate workspaces, HBB0011 REALTY projects"
+      />
       
       {/* 1. Hero Section */}
       <section className="relative w-full pt-28 pb-24 md:pt-32 md:pb-32 lg:min-h-[85vh] flex items-center overflow-hidden">
@@ -288,52 +294,14 @@ const SignatureTower = () => {
           <div className="lg:col-span-6 bg-[#06121e] border border-gray-800 rounded-sm overflow-hidden flex flex-col">
             <div className="p-6 sm:p-8 pb-4">
               <h4 className="text-[#D4AF37] uppercase text-[10px] sm:text-xs font-bold tracking-widest mb-2">Prime Location</h4>
-              <h2 className="text-2xl sm:text-3xl text-white font-bold mb-4 uppercase tracking-wide">Kakkanad, Kochi</h2>
+              <h2 className="text-2xl sm:text-3xl text-white font-bold mb-4 uppercase tracking-wide">To Be Announced</h2>
               <p className="text-gray-400 text-xs sm:text-sm leading-relaxed mb-6">
-                Strategically located in Kakkanad, the fastest growing commercial hub of Kochi with excellent connectivity to major IT parks, business centers and highways.
+                Location details for this project will be updated soon.
               </p>
-              <button className="bg-[#D4AF37] text-[#041424] px-6 py-3 rounded-sm font-bold text-[10px] uppercase tracking-widest hover:bg-white transition-colors flex items-center gap-2 w-fit">
-                View Location <span className="material-symbols-outlined text-sm">location_on</span>
-              </button>
             </div>
             
-            {/* Custom Dark Map Rendering */}
-            <div className="relative flex-grow min-h-[300px] w-full bg-[#020b14] border-t border-gray-800">
-              {/* Fake road lines to simulate map */}
-              <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(#D4AF37 1px, transparent 1px)', backgroundSize: '20px 20px', opacity: 0.1 }}></div>
-              <svg className="absolute inset-0 w-full h-full opacity-20" xmlns="http://www.w3.org/2000/svg">
-                <path d="M 50 100 Q 150 50 250 150 T 400 200" fill="transparent" stroke="#D4AF37" strokeWidth="2" strokeDasharray="5,5"/>
-                <path d="M 100 250 Q 200 300 300 200 T 500 100" fill="transparent" stroke="#D4AF37" strokeWidth="1"/>
-              </svg>
-
-              {/* Map Labels */}
-              <div className="absolute top-8 left-8">
-                <p className="text-white font-bold text-[10px] uppercase">Info Park</p>
-                <p className="text-[#D4AF37] text-[9px]">2.5 KM</p>
-              </div>
-
-              <div className="absolute bottom-16 left-16">
-                <p className="text-white font-bold text-[10px] uppercase">Smart City</p>
-                <p className="text-[#D4AF37] text-[9px]">2.0 KM</p>
-              </div>
-
-              <div className="absolute bottom-8 right-8 text-right">
-                <p className="text-white font-bold text-[10px] uppercase">Cochin<br/>International Airport</p>
-                <p className="text-[#D4AF37] text-[9px]">26 KM</p>
-              </div>
-
-              {/* Central Pin */}
-              <div className="absolute top-1/2 left-2/3 transform -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
-                <p className="text-white font-bold text-[10px] uppercase mb-1">Kakkanad<br/>Junction</p>
-                <p className="text-[#D4AF37] text-[9px] mb-2">1.2 KM</p>
-                <div className="relative">
-                  <span className="material-symbols-outlined text-[#D4AF37] text-4xl drop-shadow-[0_0_15px_rgba(212,175,55,0.5)]">location_on</span>
-                  <div className="absolute top-full mt-1 bg-[#041424] border border-[#D4AF37]/30 px-3 py-1.5 rounded-sm whitespace-nowrap">
-                    <p className="text-white font-bold text-[10px] uppercase tracking-widest">Signature Tower</p>
-                  </div>
-                </div>
-              </div>
-
+            <div className="relative flex-grow min-h-[300px] w-full bg-[#020b14] border-t border-gray-800 flex items-center justify-center">
+              <p className="text-gray-600 text-xs uppercase tracking-widest">No Map Available</p>
             </div>
           </div>
 
@@ -363,9 +331,9 @@ const SignatureTower = () => {
               Talk to an Expert
               <span className="material-symbols-outlined text-sm sm:text-base">call</span>
             </button>
-            <a href="tel:+919916120011" className="border border-gray-700 text-white px-6 py-4 rounded-sm font-bold text-[10px] sm:text-xs uppercase tracking-widest hover:border-[#D4AF37] hover:text-[#D4AF37] transition-colors flex items-center justify-center gap-2 w-full sm:w-auto">
+            <a href="tel:+919916710011" className="border border-gray-700 text-white px-6 py-4 rounded-sm font-bold text-[10px] sm:text-xs uppercase tracking-widest hover:border-[#D4AF37] hover:text-[#D4AF37] transition-colors flex items-center justify-center gap-2 w-full sm:w-auto">
               <span className="material-symbols-outlined text-sm sm:text-base text-[#D4AF37]">phone_in_talk</span>
-              +91 99161 20011
+              +91 99167 10011
             </a>
           </div>
 

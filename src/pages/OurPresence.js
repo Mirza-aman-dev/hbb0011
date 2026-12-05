@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import buildingImg from '../assets/building.png';
+import SEO from '../components/SEO';
 
 const OurPresence = () => {
   // Expanded data array to include all Indian States + Delhi NCR
@@ -38,6 +39,11 @@ const OurPresence = () => {
 
   return (
     <div className="bg-white min-h-screen w-full font-sans">
+      <SEO 
+        title="Global Presence & Markets | HBB0011 REALTY"
+        description="Explore HBB0011 REALTY's global footprint. We bring our legacy of luxury corporate architecture to prestigious markets worldwide."
+        keywords="global real estate markets, international properties, HBB0011 REALTY locations"
+      />
       
       {/* 1. Hero Section */}
       <section className="relative w-full pt-28 pb-16 md:pt-32 md:pb-24 lg:min-h-[80vh] bg-[#041424] overflow-hidden flex items-center border-b border-gray-800">

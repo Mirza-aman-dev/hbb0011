@@ -1,56 +1,44 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { supabase } from '../supabaseClient';
 import buildingImg from '../assets/building.png';
+import SEO from '../components/SEO';
 
 const Testimonials = () => {
-  // Full 6-item Testimonials Data Array from Reference Image
-  const testimonials = [
-    {
-      name: 'RAMESH PILLAI',
-      role: 'Business Owner',
-      location: 'Kochi, Kerala',
-      quote: 'HBB0011 Realty Realtors made our dream of owning a premium home a reality. Their professionalism, transparency, and commitment are truly unmatched.',
-      image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuA-vdZbEqaLvqZcoVr4uo55P3IYnm7MEX1xlLQcRfnBLG4MaD1Z4uUlYFlke8KA0t7_NfCil_EI2zw8Wkz8usUETAJ5Ec_YTL9ryZONXdLldbR0nuosYJfzmKKlmLy20OqjXd1IQh12Rf_r5PEOl2FksRfB1Bj2bmNWsbbeHlw371qLdPHLdevzMFJbsVnBhKBLAkhsUjhKSKAsstK032zOb2953uH3L2CHz-qPFWthZKFtNKwb7jliArAsz9ZcpTy1UykE4rN7glI'
-    },
-    {
-      name: 'PRIYA NAIR',
-      role: 'IT Professional',
-      location: 'Bangalore, Karnataka',
-      quote: 'From the first discussion to handing over the keys, the entire experience was smooth and seamless. Highly recommend HBB0011 Realty Realtors!',
-      image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBSJtoYANTHTU5OhnfodhH7vRu-MHBIp_jcKxdVq7ziMeJa0OVKiukiwpVWdeoVayGPqpQDg8H3iJyXHQtHMFYIf4ZqPbnX_ZWsfEn1h7PQ1-sydrG2tFlhP08D49bMYYdDWmgFug0r8YKesoNUbCsT0uRBuXsqKK1NEgZwadlCHUwDYUEujYGWDYit3EAJK8ECKcnSG59MTAGvNaszOPkPFhB-pPsYteG6jv9IVYI0xhCL7IwlOeg_-KMkRzSGzAZhiMMLLcnLyvw'
-    },
-    {
-      name: 'ANEESH KUMAR',
-      role: 'Entrepreneur',
-      location: 'Hyderabad, Telangana',
-      quote: 'The quality of construction and attention to detail in their projects is exceptional. They deliver what they promise, on time and beyond expectations.',
-      image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuA5AkCDvdLymsZDVZyksM6BCwRoVpJ37iAjswUho43TockT9Aw7Nki8tOoUkZm65MwxWiJd5tVfLe5Wg4j5cvOzEplnn-XVR0x19_UGY6UlFRo6ZKeZ8t7aPfvzLW4jBhmLA3V8-82bw94WW0IrvhTnK5uGYxBOJLpQFIgQF_kHGSJH-RvOi8kUYCiC3UUbTGqLOVIVQscpMEgJ1diolKICeAAYE-8hwn-vWfc3wIfboSfNIXDPP652i6EguvgyLAAXvKsymlyufxc'
-    },
-    {
-      name: 'SANDHRA MENON',
-      role: 'Doctor',
-      location: 'Thrissur, Kerala',
-      quote: 'HBB0011 Realty Realtors is a brand we can trust. Their team is supportive, responsive, and always puts the client first.',
-      image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCBPGpf6Q_vXCCT2Nlas-9Uvy6DRk_GZDoAlEpvD0HTzYVJ-6foq5ib-vW9FGXFNEZ1m1gN-RbeWgydkYYBXnVOmgowDWaSPmLymHTmVupyoyFJxRFC5tZyhtfD_qmPlafS-fIUMl71TExkhkwDs1EzYS4lb5imbYvq9pypLbQTNnIqQyaCxd9EQcpKPAvHMpQxEC_LwBJqPnl-WgEZeAIbRq3z2y6z17NHa_fHB4EPYugtCs07EyZvs5-Z9x81bP0MZ50loo-FJy8'
-    },
-    {
-      name: 'VIVEK SHARMA',
-      role: 'Investor',
-      location: 'Mumbai, Maharashtra',
-      quote: 'Investing in their project was the best decision we made. Excellent location, world-class amenities, and great returns on investment.',
-      image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBHoA318nHdV6sV2OMIN1xQaNaZKdYc2o8DvG-SlO-BlTN5HuChtlQ3q1SR_cXM4CPVUyqDawrMyX9Jq400GNWkWtJkewbpwh1ubOxTJvedmd1IZGvJCiO6QY73KPH74OBDw4eC7a7K_u3vXJSI257MtOzzaO9E-Hguioq9yGzEUMqnyIcFN8KsnvGI_9Utvum05O4p0PIgzGVJS0LZRNvslIK2GdbCmH5vsstEO1GT8ecKuZSBK6qhASQ9vPh7L060CQNwseT5X7Y'
-    },
-    {
-      name: 'MOHANLAL K.',
-      role: 'Retired Banker',
-      location: 'Kochi, Kerala',
-      quote: 'We are impressed with the timely delivery and the superior quality of our apartment. Kudos to the entire HBB0011 team!',
-      image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDEzYXqLblS2RYAFcdK9nCkYEeqiUAlH6mKcJB3ZAvOACcjdQJXT_7Beescp95IFw_ZhvX4UE6RXCTOsk9-pRGLx5EBsoiF0qLuhE68_WRVAdS_ZfL-BcFNk6SWnFFY6NdvwQk67cg_14T53LxR0oTKEONyaoeCVaBp_-yIi-62PJ-udPY-fmH1sIKQlDaWpFD5c8n5cbHxDN8yuwMNOG2RcYnSNFKpUBIwaQ33erkcB0xDKESdUZzqGXRJNuNc453KOC2SUJjOqFs'
-    }
-  ];
+  const [testimonials, setTestimonials] = useState([]);
+  const [clients, setClients] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      setLoading(true);
+      try {
+        const [testRes, clientRes] = await Promise.all([
+          supabase.from('testimonials').select('*').order('created_at', { ascending: false }),
+          supabase.from('trusted_clients').select('*').order('created_at', { ascending: false })
+        ]);
+        
+        if (testRes.error) throw testRes.error;
+        if (clientRes.error) throw clientRes.error;
+        
+        setTestimonials(testRes.data || []);
+        setClients(clientRes.data || []);
+      } catch (err) {
+        console.error('Error fetching testimonials data:', err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchData();
+  }, []);
 
   return (
     <div className="bg-[#041424] min-h-screen w-full font-sans text-white">
+      <SEO 
+        title="Client Testimonials & Reviews | HBB0011 REALTY"
+        description="Read success stories and testimonials from our esteemed clients. Discover why HBB0011 REALTY is the trusted name in luxury real estate."
+        keywords="HBB0011 REALTY reviews, client testimonials, luxury real estate success stories"
+      />
       
       {/* 1. Hero Section */}
       <section className="relative w-full pt-28 pb-16 md:pt-36 md:pb-24 lg:min-h-[70vh] flex items-center overflow-hidden">
@@ -93,7 +81,7 @@ const Testimonials = () => {
                 <div className="flex items-center gap-3">
                   <span className="material-symbols-outlined text-[#D4AF37] text-3xl sm:text-4xl font-light">support_agent</span>
                   <div className="text-left">
-                    <div className="text-xl sm:text-2xl font-bold text-white">500+</div>
+                    <div className="text-xl sm:text-2xl font-bold text-white">10+</div>
                     <div className="text-gray-400 text-[9px] sm:text-[10px] uppercase tracking-widest">Happy Clients</div>
                   </div>
                 </div>
@@ -130,35 +118,43 @@ const Testimonials = () => {
           <div className="h-[1px] w-12 sm:w-24 bg-[#D4AF37]/50"></div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          {testimonials.map((testimonial, index) => (
-            <div key={index} className="bg-[#06121e] border border-gray-800 hover:border-[#D4AF37]/50 rounded-sm p-6 sm:p-8 transition-colors duration-500 relative flex flex-col justify-between shadow-xl group">
-              
-              <div className="mb-6">
-                <span className="material-symbols-outlined text-[#D4AF37] text-3xl mb-4 opacity-80" style={{ fontVariationSettings: "'FILL' 1" }}>format_quote</span>
-                <p className="text-gray-300 text-sm leading-relaxed italic relative z-10 font-light">
-                  "{testimonial.quote}"
-                </p>
-              </div>
-
-              <div className="flex items-center gap-4 relative z-10 mt-auto">
-                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border border-[#D4AF37] shrink-0">
-                  <img src={testimonial.image} alt={testimonial.name} className="w-full h-full object-cover" />
+        {loading ? (
+           <div className="flex justify-center py-20"><span className="material-symbols-outlined animate-spin text-4xl text-[#D4AF37]">sync</span></div>
+        ) : testimonials.length === 0 ? (
+          <div className="text-center text-gray-500 py-10">
+            <p>No testimonials available yet.</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+            {testimonials.map((testimonial) => (
+              <div key={testimonial.id} className="bg-[#06121e] border border-gray-800 hover:border-[#D4AF37]/50 rounded-sm p-6 sm:p-8 transition-colors duration-500 relative flex flex-col justify-between shadow-xl group">
+                
+                <div className="mb-6">
+                  <span className="material-symbols-outlined text-[#D4AF37] text-3xl mb-4 opacity-80" style={{ fontVariationSettings: "'FILL' 1" }}>format_quote</span>
+                  <p className="text-gray-300 text-sm leading-relaxed italic relative z-10 font-light">
+                    "{testimonial.quote}"
+                  </p>
                 </div>
-                <div>
-                  <h3 className="text-white text-xs sm:text-sm font-bold uppercase tracking-widest mb-1">{testimonial.name}</h3>
-                  <p className="text-gray-500 text-[9px] sm:text-[10px] uppercase tracking-wider mb-2">{testimonial.role} <br/> {testimonial.location}</p>
-                  <div className="flex gap-1">
-                    {[1, 2, 3, 4, 5].map((star) => (
-                      <span key={star} className="material-symbols-outlined text-[#D4AF37] text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-                    ))}
+
+                <div className="flex items-center gap-4 relative z-10 mt-auto">
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border border-[#D4AF37] shrink-0">
+                    <img src={testimonial.image_url} alt={testimonial.name} className="w-full h-full object-cover" />
+                  </div>
+                  <div>
+                    <h3 className="text-white text-xs sm:text-sm font-bold uppercase tracking-widest mb-1">{testimonial.name}</h3>
+                    <p className="text-gray-500 text-[9px] sm:text-[10px] uppercase tracking-wider mb-2">{testimonial.role} <br/> {testimonial.location}</p>
+                    <div className="flex gap-1">
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <span key={star} className="material-symbols-outlined text-[#D4AF37] text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
 
-            </div>
-          ))}
-        </div>
+              </div>
+            ))}
+          </div>
+        )}
       </section>
 
       {/* 3. Stats Strip */}
@@ -168,7 +164,7 @@ const Testimonials = () => {
             
             <div className="flex flex-col items-center justify-center text-center px-2">
               <span className="material-symbols-outlined text-[#D4AF37] text-3xl sm:text-4xl font-light mb-3">groups</span>
-              <div className="text-xl sm:text-2xl font-bold text-white mb-1">500+</div>
+              <div className="text-xl sm:text-2xl font-bold text-white mb-1">10+</div>
               <div className="text-[9px] sm:text-[10px] text-gray-500 uppercase tracking-widest">Happy Clients</div>
             </div>
 
@@ -180,7 +176,7 @@ const Testimonials = () => {
 
             <div className="flex flex-col items-center justify-center text-center px-2">
               <span className="material-symbols-outlined text-[#D4AF37] text-3xl sm:text-4xl font-light mb-3">workspace_premium</span>
-              <div className="text-xl sm:text-2xl font-bold text-white mb-1">10+</div>
+              <div className="text-xl sm:text-2xl font-bold text-white mb-1">1+</div>
               <div className="text-[9px] sm:text-[10px] text-gray-500 uppercase tracking-widest">Years of Excellence</div>
             </div>
 
@@ -205,26 +201,30 @@ const Testimonials = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h3 className="text-white text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] mb-10">Trusted By Our Valued Clients</h3>
           
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-6">
-            <div className="border border-gray-800 rounded-sm py-8 px-4 flex items-center justify-center bg-[#06121e] hover:border-[#D4AF37]/50 transition-colors">
-              <div className="text-xl sm:text-2xl font-bold text-[#3B82F6] tracking-widest uppercase">TATA</div>
+          {loading ? (
+             <div className="flex justify-center py-10"><span className="material-symbols-outlined animate-spin text-4xl text-[#D4AF37]">sync</span></div>
+          ) : clients.length === 0 ? (
+            <div className="text-center text-gray-500 py-10">
+              <p>No clients available yet.</p>
             </div>
-            <div className="border border-gray-800 rounded-sm py-8 px-4 flex items-center justify-center bg-[#06121e] hover:border-[#D4AF37]/50 transition-colors">
-              <div className="text-xl sm:text-2xl font-light text-white tracking-wide">Infosys</div>
+          ) : (
+            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-6">
+              {clients.map(client => (
+                <div key={client.id} className="border border-gray-800 rounded-sm p-4 flex items-center justify-center bg-[#06121e] hover:border-[#D4AF37]/50 transition-colors h-24 sm:h-32 group relative">
+                  <img 
+                    src={client.logo_url} 
+                    alt={client.name} 
+                    className="max-h-full max-w-full object-contain transition-all duration-300 group-hover:scale-105"
+                    style={{ filter: client.color_grading !== 'none' ? `${client.color_grading}(100%)` : 'none' }}
+                  />
+                  {/* Tooltip on hover */}
+                  <div className="absolute -bottom-8 bg-[#041424] text-[#D4AF37] text-[10px] uppercase tracking-widest px-3 py-1 rounded-sm opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none border border-[#D4AF37]/30">
+                    {client.name}
+                  </div>
+                </div>
+              ))}
             </div>
-            <div className="border border-gray-800 rounded-sm py-8 px-4 flex items-center justify-center bg-[#06121e] hover:border-[#D4AF37]/50 transition-colors">
-              <div className="text-sm sm:text-base font-bold text-red-500 tracking-wider uppercase">Confident <br/> Group</div>
-            </div>
-            <div className="border border-gray-800 rounded-sm py-8 px-4 flex items-center justify-center bg-[#06121e] hover:border-[#D4AF37]/50 transition-colors">
-              <div className="text-xl sm:text-2xl font-medium text-white tracking-[0.2em] uppercase">Sobha</div>
-            </div>
-            <div className="border border-gray-800 rounded-sm py-8 px-4 flex items-center justify-center bg-[#06121e] hover:border-[#D4AF37]/50 transition-colors">
-              <div className="text-xl sm:text-2xl font-bold text-green-600 tracking-widest uppercase italic">Lulu</div>
-            </div>
-            <div className="border border-gray-800 rounded-sm py-8 px-4 flex items-center justify-center bg-[#06121e] hover:border-[#D4AF37]/50 transition-colors">
-              <div className="text-sm sm:text-base font-bold text-[#3B82F6] tracking-wider text-center uppercase">Federal <br/> Bank</div>
-            </div>
-          </div>
+          )}
         </div>
       </section>
 
@@ -242,8 +242,11 @@ const Testimonials = () => {
               <p className="text-gray-400 text-sm leading-relaxed mb-8">
                 We don't just build buildings, we build lasting relationships. 
               </p>
-              <div>
-                <div className="text-3xl text-[#D4AF37] font-['Brush_Script_MT',cursive,serif] mb-1">Habeeb Rahiman M</div>
+              <div className="mt-4">
+                <div className="inline-block relative mb-2">
+                  <span className="text-xl sm:text-2xl font-sans font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] to-yellow-400 uppercase tracking-widest relative z-10">HABEEB RAHIMAN M</span>
+                  <div className="absolute -bottom-1 left-0 w-1/3 h-[2px] bg-[#D4AF37]"></div>
+                </div>
                 <div className="text-gray-500 text-[10px] font-bold uppercase tracking-widest">Founder & CEO</div>
               </div>
             </div>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import buildingImg from '../assets/building.png';
+import SEO from '../components/SEO';
 
 const Services = () => {
   // Service Data Array for clean mapping
@@ -26,6 +27,11 @@ const Services = () => {
 
   return (
     <div className="bg-[#041424] min-h-screen w-full font-sans">
+      <SEO 
+        title="Premium Real Estate Services | HBB0011 REALTY"
+        description="From property management to corporate architectural consulting, explore the bespoke services offered by HBB0011 REALTY."
+        keywords="real estate services, property management, architectural consulting, luxury real estate services"
+      />
       
       {/* 1. Hero Section */}
       <header className="relative w-full pt-28 pb-16 md:pt-32 md:pb-24 lg:min-h-[75vh] flex items-center overflow-hidden">
@@ -106,9 +112,10 @@ const Services = () => {
               </p>
               
               <div className="mt-8">
-                <h3 className="text-4xl text-[#D4AF37] font-['Brush_Script_MT',cursive,serif] mb-2">
-                  Habeeb Rahiman M
-                </h3>
+                <div className="inline-block relative mb-2">
+                  <span className="text-xl sm:text-2xl font-sans font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] to-yellow-400 uppercase tracking-widest relative z-10">HABEEB RAHIMAN M</span>
+                  <div className="absolute -bottom-1 left-0 w-1/3 h-[2px] bg-[#D4AF37]"></div>
+                </div>
                 <p className="text-xs text-gray-500 font-bold uppercase tracking-widest">Founder & CEO</p>
               </div>
             </div>
@@ -118,35 +125,35 @@ const Services = () => {
               <div className="flex items-center gap-4">
                 <span className="material-symbols-outlined text-[#D4AF37] text-4xl font-light">military_tech</span>
                 <div>
-                  <h3 className="text-3xl font-bold text-white">10+</h3>
+                  <h3 className="text-3xl font-bold text-white">1+</h3>
                   <p className="text-[10px] text-gray-400 uppercase tracking-widest mt-1">Years of Experience</p>
                 </div>
               </div>
               <div className="flex items-center gap-4">
                 <span className="material-symbols-outlined text-[#D4AF37] text-4xl font-light">domain</span>
                 <div>
-                  <h3 className="text-3xl font-bold text-white">100+</h3>
+                  <h3 className="text-3xl font-bold text-white">1+</h3>
                   <p className="text-[10px] text-gray-400 uppercase tracking-widest mt-1">Projects Delivered</p>
                 </div>
               </div>
               <div className="flex items-center gap-4">
                 <span className="material-symbols-outlined text-[#D4AF37] text-4xl font-light">groups</span>
                 <div>
-                  <h3 className="text-3xl font-bold text-white">500+</h3>
+                  <h3 className="text-3xl font-bold text-white">10+</h3>
                   <p className="text-[10px] text-gray-400 uppercase tracking-widest mt-1">Happy Clients</p>
                 </div>
               </div>
               <div className="flex items-center gap-4">
                 <span className="material-symbols-outlined text-[#D4AF37] text-4xl font-light">location_on</span>
                 <div>
-                  <h3 className="text-3xl font-bold text-white">6+</h3>
+                  <h3 className="text-3xl font-bold text-white">5+</h3>
                   <p className="text-[10px] text-gray-400 uppercase tracking-widest mt-1">States Covered</p>
                 </div>
               </div>
               <div className="flex items-center gap-4">
                 <span className="material-symbols-outlined text-[#D4AF37] text-4xl font-light">currency_rupee</span>
                 <div>
-                  <h3 className="text-3xl font-bold text-white">2000+ <span className="text-lg">Cr</span></h3>
+                  <h3 className="text-3xl font-bold text-white">2+ <span className="text-lg">Cr</span></h3>
                   <p className="text-[10px] text-gray-400 uppercase tracking-widest mt-1">Total Transaction Value</p>
                 </div>
               </div>

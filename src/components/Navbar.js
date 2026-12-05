@@ -3,8 +3,10 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 
 // Note: Ensure the logo image is in src/assets/logo_no_bg.png
 import logo from '../assets/logo_no_bg.png';
+import { useContact } from '../contexts/ContactContext';
 
 const Navbar = () => {
+  const { contactInfo } = useContact();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -122,14 +124,14 @@ const Navbar = () => {
 
         {/* Right: Contact Info (Desktop) */}
         <div className="hidden xl:flex items-center gap-6 glass-panel px-6 py-2 rounded-full">
-          <a href="tel:+919916710011" className="flex items-center gap-2 group">
+          <a href={`tel:${contactInfo?.phone?.replace(/[^0-9+]/g, '')}`} className="flex items-center gap-2 group">
             <span className="material-symbols-outlined text-[18px] text-secondary group-hover:scale-110 transition-transform">phone</span>
-            <span className="font-label-caps text-[10px] text-on-surface group-hover:text-secondary transition-colors">+91 99167 10011</span>
+            <span className="font-label-caps text-[10px] text-on-surface group-hover:text-secondary transition-colors">{contactInfo?.phone}</span>
           </a>
           <div className="w-px h-4 bg-outline-variant"></div>
-          <a href="mailto:info@hbb0011realty.com" className="flex items-center gap-2 group">
+          <a href={`mailto:${contactInfo?.email}`} className="flex items-center gap-2 group">
             <span className="material-symbols-outlined text-[18px] text-secondary group-hover:scale-110 transition-transform">mail</span>
-            <span className="font-label-caps text-[10px] text-on-surface group-hover:text-secondary transition-colors">info@hbb0011realty.com</span>
+            <span className="font-label-caps text-[10px] text-on-surface group-hover:text-secondary transition-colors">{contactInfo?.email}</span>
           </a>
         </div>
 

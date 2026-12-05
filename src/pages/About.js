@@ -1,11 +1,20 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import SEO from '../components/SEO';
+import { useContact } from '../contexts/ContactContext';
 import buildingImg from '../assets/building.png';
-import habeebImg from '../assets/habeeb.jpeg';
+import habeebImg from '../assets/habeeb.png';
 
 const About = () => {
+  const { contactInfo } = useContact();
+
   return (
     <div className="bg-gray-50 min-h-screen w-full font-sans">
+      <SEO 
+        title="About Us | HBB0011 REALTY"
+        description="Learn about the visionary team at HBB0011 REALTY. Discover our legacy of trust, excellence, and our commitment to redefining luxury real estate."
+        keywords="about HBB0011 REALTY, luxury real estate team, corporate architecture vision, real estate excellence"
+      />
       
       {/* 1. Hero Section */}
       <section className="relative w-full pt-32 pb-40 md:pt-40 md:pb-48 bg-[#041424] overflow-hidden">
@@ -35,7 +44,7 @@ const About = () => {
           <div className="w-24 h-1 bg-[#D4AF37] mb-6"></div>
 
           <h2 className="text-2xl md:text-3xl text-[#D4AF37] font-medium mb-6">
-            Building Trust. Creating Value.
+            Building Trust. Creating Landmarks.
           </h2>
 
           <p className="text-gray-300 max-w-2xl text-lg leading-relaxed">
@@ -54,7 +63,7 @@ const About = () => {
             <div className="flex flex-col md:flex-row items-center justify-center gap-4 text-center md:text-left px-4">
               <span className="material-symbols-outlined text-4xl text-[#D4AF37]">workspace_premium</span>
               <div>
-                <h3 className="text-3xl font-bold text-white">10+</h3>
+                <h3 className="text-3xl font-bold text-white">1+</h3>
                 <p className="text-xs text-gray-400 uppercase tracking-widest mt-1">Years of Experience</p>
               </div>
             </div>
@@ -62,7 +71,7 @@ const About = () => {
             <div className="flex flex-col md:flex-row items-center justify-center gap-4 text-center md:text-left px-4">
               <span className="material-symbols-outlined text-4xl text-[#D4AF37]">domain</span>
               <div>
-                <h3 className="text-3xl font-bold text-white">100+</h3>
+                <h3 className="text-3xl font-bold text-white">1+</h3>
                 <p className="text-xs text-gray-400 uppercase tracking-widest mt-1">Projects Delivered</p>
               </div>
             </div>
@@ -70,16 +79,16 @@ const About = () => {
             <div className="flex flex-col md:flex-row items-center justify-center gap-4 text-center md:text-left px-4">
               <span className="material-symbols-outlined text-4xl text-[#D4AF37]">groups</span>
               <div>
-                <h3 className="text-3xl font-bold text-white">500+</h3>
-                <p className="text-xs text-gray-400 uppercase tracking-widest mt-1">Happy Clients</p>
+                <h3 className="text-3xl font-bold text-white">10+</h3>
+                <p className="text-xs text-gray-400 uppercase tracking-widest mt-1">Customers</p>
               </div>
             </div>
 
             <div className="flex flex-col md:flex-row items-center justify-center gap-4 text-center md:text-left px-4">
               <span className="material-symbols-outlined text-4xl text-[#D4AF37]">location_on</span>
               <div>
-                <h3 className="text-3xl font-bold text-white">6+</h3>
-                <p className="text-xs text-gray-400 uppercase tracking-widest mt-1">States Covered</p>
+                <h3 className="text-3xl font-bold text-white">5+</h3>
+                <p className="text-xs text-gray-400 uppercase tracking-widest mt-1">Locations</p>
               </div>
             </div>
 
@@ -113,13 +122,15 @@ const About = () => {
           </div>
 
           {/* Center Image */}
-          <div className="lg:col-span-4 flex justify-center">
-            <div className="w-full max-w-sm bg-[#041424] rounded-xl overflow-hidden shadow-2xl relative pt-8">
-              {/* If habeeb.jpeg has no background, this creates the blue backdrop shown in the reference */}
+          <div className="lg:col-span-4 flex justify-center lg:px-4">
+            <div className="w-full max-w-sm relative rounded-2xl overflow-hidden shadow-[0_30px_60px_-15px_rgba(0,0,0,0.4)] transition-transform duration-700 hover:-translate-y-2 group">
+              {/* Glassy 3D edge effect */}
+              <div className="absolute inset-0 z-10 pointer-events-none rounded-2xl ring-1 ring-inset ring-black/10 shadow-[inset_0_2px_20px_rgba(255,255,255,0.8),inset_0_-4px_20px_rgba(0,0,0,0.1)]"></div>
+              
               <img 
                 src={habeebImg} 
                 alt="Habeeb Rahiman M" 
-                className="w-full h-auto object-cover object-bottom"
+                className="w-full h-full object-cover object-bottom relative z-0 scale-100 transition-transform duration-700 group-hover:scale-[1.02]"
               />
             </div>
           </div>
@@ -134,10 +145,11 @@ const About = () => {
             
             {/* Signature Font */}
             <div className="mt-8">
-              <h2 className="text-4xl text-[#041424] font-['Brush_Script_MT',cursive,serif] mb-2 opacity-80">
-                Habeeb Rahiman M
-              </h2>
-              <p className="text-sm text-gray-500 font-medium">Founder & CEO</p>
+              <div className="inline-block relative mb-2">
+                <span className="text-xl sm:text-2xl font-sans font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] to-yellow-400 uppercase tracking-widest relative z-10">HABEEB RAHIMAN M</span>
+                <div className="absolute -bottom-1 left-0 w-1/3 h-[2px] bg-[#D4AF37]"></div>
+              </div>
+              <p className="text-sm text-gray-500 font-bold uppercase tracking-widest">Founder & CEO</p>
             </div>
           </div>
 
@@ -265,12 +277,12 @@ const About = () => {
           <div className="flex flex-col gap-6 lg:pl-16">
             <div className="flex items-center gap-4">
               <span className="material-symbols-outlined text-[#D4AF37] text-3xl">call</span>
-              <p className="text-white text-sm tracking-wide">+91 99161 20011 <br/> +91 62350 00011</p>
+              <p className="text-white text-sm tracking-wide">{contactInfo?.phone}</p>
             </div>
             
             <div className="flex items-center gap-4">
               <span className="material-symbols-outlined text-[#D4AF37] text-3xl">mail</span>
-              <p className="text-white text-sm tracking-wide">info@hbb0011realty.com</p>
+              <p className="text-white text-sm tracking-wide">{contactInfo?.email}</p>
             </div>
             
             <div className="flex items-center gap-4">

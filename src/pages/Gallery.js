@@ -1,11 +1,45 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { supabase } from '../supabaseClient';
 import buildingImg from '../assets/building.png';
 
 const Gallery = () => {
-  // Helper array to render 5 placeholder images per section easily
-  const fiveImages = Array(5).fill(null);
-  const threeImages = Array(3).fill(null);
+  const [images, setImages] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [activeTab, setActiveTab] = useState('All Gallery');
+
+  useEffect(() => {
+    fetchGallery();
+  }, []);
+
+  const fetchGallery = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('gallery')
+        .select('*')
+        .order('created_at', { ascending: false });
+        
+      if (error) throw error;
+      setImages(data || []);
+    } catch (err) {
+      console.error('Error fetching gallery:', err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Group images by category
+  const groupedImages = images.reduce((acc, img) => {
+    if (!acc[img.category]) acc[img.category] = [];
+    acc[img.category].push(img);
+    return acc;
+  }, {});
+
+  // Extract unique categories for tabs
+  const categories = Object.keys(groupedImages);
+  
+  // Decide which sections to render
+  const sectionsToRender = activeTab === 'All Gallery' ? categories : [activeTab];
 
   return (
     <div className="bg-[#041424] min-h-screen w-full font-sans text-white">
@@ -39,8 +73,8 @@ const Gallery = () => {
           {/* Right: Featured Hero Image */}
           <div className="order-1 lg:order-2 w-full h-[300px] sm:h-[400px] lg:h-[450px] rounded-sm overflow-hidden shadow-2xl relative border border-gray-800">
             <img 
-              src={buildingImg} 
-              alt="Signature Tower Night View" 
+              src={images.length > 0 ? images[0].image_url : buildingImg} 
+              alt="Gallery Highlight" 
               className="w-full h-full object-cover"
             />
             {/* Overlay to ensure text pops if you add any */}
@@ -55,33 +89,24 @@ const Gallery = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-x-auto no-scrollbar">
           <div className="flex items-center min-w-max gap-8 lg:gap-12">
             
-            {/* Active Tab */}
-            <button className="flex items-center gap-2 py-5 text-[#D4AF37] border-b-2 border-[#D4AF37] font-bold text-[10px] sm:text-xs uppercase tracking-widest whitespace-nowrap">
+            <button 
+              onClick={() => setActiveTab('All Gallery')}
+              className={`flex items-center gap-2 py-5 font-bold text-[10px] sm:text-xs uppercase tracking-widest whitespace-nowrap transition-colors ${activeTab === 'All Gallery' ? 'text-[#D4AF37] border-b-2 border-[#D4AF37]' : 'text-gray-500 hover:text-white'}`}
+            >
               <span className="material-symbols-outlined text-lg">grid_view</span>
               All Gallery
             </button>
             
-            {/* Inactive Tabs */}
-            <button className="flex items-center gap-2 py-5 text-gray-500 hover:text-white font-bold text-[10px] sm:text-xs uppercase tracking-widest transition-colors whitespace-nowrap">
-              <span className="material-symbols-outlined text-lg">domain</span>
-              Signature Tower
-            </button>
-            <button className="flex items-center gap-2 py-5 text-gray-500 hover:text-white font-bold text-[10px] sm:text-xs uppercase tracking-widest transition-colors whitespace-nowrap">
-              <span className="material-symbols-outlined text-lg">home_work</span>
-              Residential Projects
-            </button>
-            <button className="flex items-center gap-2 py-5 text-gray-500 hover:text-white font-bold text-[10px] sm:text-xs uppercase tracking-widest transition-colors whitespace-nowrap">
-              <span className="material-symbols-outlined text-lg">business</span>
-              Commercial Projects
-            </button>
-            <button className="flex items-center gap-2 py-5 text-gray-500 hover:text-white font-bold text-[10px] sm:text-xs uppercase tracking-widest transition-colors whitespace-nowrap">
-              <span className="material-symbols-outlined text-lg">construction</span>
-              Site Progress
-            </button>
-            <button className="flex items-center gap-2 py-5 text-gray-500 hover:text-white font-bold text-[10px] sm:text-xs uppercase tracking-widest transition-colors whitespace-nowrap">
-              <span className="material-symbols-outlined text-lg">groups</span>
-              Events
-            </button>
+            {categories.map((cat, idx) => (
+              <button 
+                key={idx}
+                onClick={() => setActiveTab(cat)}
+                className={`flex items-center gap-2 py-5 font-bold text-[10px] sm:text-xs uppercase tracking-widest whitespace-nowrap transition-colors ${activeTab === cat ? 'text-[#D4AF37] border-b-2 border-[#D4AF37]' : 'text-gray-500 hover:text-white'}`}
+              >
+                <span className="material-symbols-outlined text-lg">image</span>
+                {cat}
+              </button>
+            ))}
 
           </div>
         </div>
@@ -90,103 +115,36 @@ const Gallery = () => {
       {/* 3. Main Gallery Sections */}
       <main className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-20">
         
-        {/* Section: Signature Tower */}
-        <section>
-          <div className="flex items-center justify-between mb-6 border-b border-gray-800 pb-4">
-            <h3 className="text-lg sm:text-xl font-bold text-[#D4AF37] uppercase tracking-widest">SIGNATURE TOWER</h3>
-            <Link to="#" className="text-gray-400 text-[10px] sm:text-xs font-bold flex items-center gap-1 hover:text-white transition-colors uppercase tracking-widest">
-              View All <span className="material-symbols-outlined text-sm">arrow_forward</span>
-            </Link>
+        {loading ? (
+           <div className="flex justify-center py-20"><span className="material-symbols-outlined animate-spin text-4xl text-[#D4AF37]">sync</span></div>
+        ) : categories.length === 0 ? (
+          <div className="text-center text-gray-500 py-20">
+            <span className="material-symbols-outlined text-6xl mb-4 opacity-50">photo_library</span>
+            <p>Our gallery is currently being updated. Check back soon!</p>
           </div>
-          
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-            {fiveImages.map((_, index) => (
-              <div key={index} className="relative h-48 sm:h-56 lg:h-72 rounded-sm overflow-hidden group border border-gray-800 cursor-pointer">
-                <img src={buildingImg} alt="Signature Tower Gallery" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                <div className="absolute inset-0 bg-[#041424]/20 group-hover:bg-transparent transition-colors duration-500"></div>
+        ) : (
+          sectionsToRender.map((cat) => (
+            <section key={cat}>
+              <div className="flex items-center justify-between mb-6 border-b border-gray-800 pb-4">
+                <h3 className="text-lg sm:text-xl font-bold text-[#D4AF37] uppercase tracking-widest">{cat}</h3>
               </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Section: Residential Projects */}
-        <section>
-          <div className="flex items-center justify-between mb-6 border-b border-gray-800 pb-4">
-            <h3 className="text-lg sm:text-xl font-bold text-[#D4AF37] uppercase tracking-widest">RESIDENTIAL PROJECTS</h3>
-            <Link to="#" className="text-gray-400 text-[10px] sm:text-xs font-bold flex items-center gap-1 hover:text-white transition-colors uppercase tracking-widest">
-              View All <span className="material-symbols-outlined text-sm">arrow_forward</span>
-            </Link>
-          </div>
-          
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-            {fiveImages.map((_, index) => (
-              <div key={index} className="relative h-48 sm:h-56 lg:h-72 rounded-sm overflow-hidden group border border-gray-800 cursor-pointer">
-                <img src={buildingImg} alt="Residential Projects Gallery" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                <div className="absolute inset-0 bg-[#041424]/20 group-hover:bg-transparent transition-colors duration-500"></div>
+              
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                {groupedImages[cat]?.map((img) => (
+                  <div key={img.id} className="relative h-48 sm:h-56 lg:h-72 rounded-sm overflow-hidden group border border-gray-800 cursor-pointer">
+                    <img src={img.image_url} alt={img.title || cat} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                    <div className="absolute inset-0 bg-[#041424]/20 group-hover:bg-transparent transition-colors duration-500"></div>
+                    {img.title && (
+                      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[#041424] to-transparent p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <p className="text-xs text-white font-medium">{img.title}</p>
+                      </div>
+                    )}
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Section: Commercial Projects */}
-        <section>
-          <div className="flex items-center justify-between mb-6 border-b border-gray-800 pb-4">
-            <h3 className="text-lg sm:text-xl font-bold text-[#D4AF37] uppercase tracking-widest">COMMERCIAL PROJECTS</h3>
-            <Link to="#" className="text-gray-400 text-[10px] sm:text-xs font-bold flex items-center gap-1 hover:text-white transition-colors uppercase tracking-widest">
-              View All <span className="material-symbols-outlined text-sm">arrow_forward</span>
-            </Link>
-          </div>
-          
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-            {fiveImages.map((_, index) => (
-              <div key={index} className="relative h-48 sm:h-56 lg:h-72 rounded-sm overflow-hidden group border border-gray-800 cursor-pointer">
-                <img src={buildingImg} alt="Commercial Projects Gallery" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                <div className="absolute inset-0 bg-[#041424]/20 group-hover:bg-transparent transition-colors duration-500"></div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Split Section: Site Progress & Events */}
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8">
-          
-          {/* Left: Site Progress */}
-          <div>
-            <div className="flex items-center justify-between mb-6 border-b border-gray-800 pb-4">
-              <h3 className="text-lg sm:text-xl font-bold text-[#D4AF37] uppercase tracking-widest">SITE PROGRESS</h3>
-              <Link to="#" className="text-gray-400 text-[10px] sm:text-xs font-bold flex items-center gap-1 hover:text-white transition-colors uppercase tracking-widest">
-                View All <span className="material-symbols-outlined text-sm">arrow_forward</span>
-              </Link>
-            </div>
-            <div className="grid grid-cols-3 gap-4">
-              {threeImages.map((_, index) => (
-                <div key={index} className="relative h-32 sm:h-48 rounded-sm overflow-hidden group border border-gray-800 cursor-pointer">
-                  <img src={buildingImg} alt="Site Progress Gallery" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                  <div className="absolute inset-0 bg-[#041424]/20 group-hover:bg-transparent transition-colors duration-500"></div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Right: Events & Milestones */}
-          <div>
-            <div className="flex items-center justify-between mb-6 border-b border-gray-800 pb-4">
-              <h3 className="text-lg sm:text-xl font-bold text-[#D4AF37] uppercase tracking-widest">EVENTS & MILESTONES</h3>
-              <Link to="#" className="text-gray-400 text-[10px] sm:text-xs font-bold flex items-center gap-1 hover:text-white transition-colors uppercase tracking-widest">
-                View All <span className="material-symbols-outlined text-sm">arrow_forward</span>
-              </Link>
-            </div>
-            <div className="grid grid-cols-3 gap-4">
-              {threeImages.map((_, index) => (
-                <div key={index} className="relative h-32 sm:h-48 rounded-sm overflow-hidden group border border-gray-800 cursor-pointer">
-                  <img src={buildingImg} alt="Events Gallery" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                  <div className="absolute inset-0 bg-[#041424]/20 group-hover:bg-transparent transition-colors duration-500"></div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-        </section>
+            </section>
+          ))
+        )}
 
       </main>
 
@@ -212,12 +170,12 @@ const Gallery = () => {
 
           {/* Right Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 relative z-10 w-full md:w-auto shrink-0">
-            <button className="bg-[#D4AF37] text-[#041424] px-6 py-4 rounded-sm font-bold text-[10px] sm:text-xs uppercase tracking-widest hover:bg-white transition-colors flex items-center justify-center gap-2 w-full sm:w-auto">
+            <Link to="/brochure" className="bg-[#D4AF37] text-[#041424] px-6 py-4 rounded-sm font-bold text-[10px] sm:text-xs uppercase tracking-widest hover:bg-white transition-colors flex items-center justify-center gap-2 w-full sm:w-auto">
               Download Gallery Brochure <span className="material-symbols-outlined text-base">download</span>
-            </button>
-            <button className="border border-white text-white px-6 py-4 rounded-sm font-bold text-[10px] sm:text-xs uppercase tracking-widest hover:bg-white hover:text-[#041424] transition-colors flex items-center justify-center gap-2 w-full sm:w-auto">
+            </Link>
+            <Link to="/book-visit" className="border border-white text-white px-6 py-4 rounded-sm font-bold text-[10px] sm:text-xs uppercase tracking-widest hover:bg-white hover:text-[#041424] transition-colors flex items-center justify-center gap-2 w-full sm:w-auto">
               Book a Site Visit <span className="material-symbols-outlined text-base">event</span>
-            </button>
+            </Link>
           </div>
 
         </div>

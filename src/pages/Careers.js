@@ -1,10 +1,98 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import buildingImg from '../assets/building.png';
+import { supabase } from '../supabaseClient';
+import SEO from '../components/SEO';
 
 const Careers = () => {
+  const [vacancies, setVacancies] = useState([]);
+  const [loading, setLoading] = useState(true);
+  
+  // Application Modal State
+  const [selectedJob, setSelectedJob] = useState(null);
+  const [formData, setFormData] = useState({ name: '', email: '' });
+  const [resumeFile, setResumeFile] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    fetchVacancies();
+  }, []);
+
+  const fetchVacancies = async () => {
+    setLoading(true);
+    try {
+      const { data, error } = await supabase
+        .from('careers')
+        .select('*')
+        .eq('is_active', true)
+        .order('created_at', { ascending: false });
+      if (!error) setVacancies(data || []);
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleApplyClick = (job) => {
+    setSelectedJob(job);
+    setFormData({ name: '', email: '' });
+    setResumeFile(null);
+  };
+
+  const handleSubmitApplication = async (e) => {
+    e.preventDefault();
+    if (!formData.name || !formData.email || !resumeFile) {
+      alert("Please fill in all fields and select a resume.");
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      // 1. Upload Resume
+      const fileExt = resumeFile.name.split('.').pop();
+      const fileName = `${Date.now()}_${Math.random().toString(36).substring(7)}.${fileExt}`;
+      const filePath = `resumes/${fileName}`;
+      
+      const { error: uploadError } = await supabase.storage
+        .from('hbb_files')
+        .upload(filePath, resumeFile);
+        
+      if (uploadError) throw uploadError;
+
+      const { data: { publicUrl } } = supabase.storage
+        .from('hbb_files')
+        .getPublicUrl(filePath);
+
+      // 2. Insert into resumes table
+      const { error: dbError } = await supabase
+        .from('resumes')
+        .insert([{
+          career_id: selectedJob.id,
+          applicant_name: formData.name,
+          email: formData.email,
+          resume_url: publicUrl
+        }]);
+
+      if (dbError) throw dbError;
+
+      alert("Application submitted successfully!");
+      setSelectedJob(null);
+    } catch (error) {
+      console.error('Application error:', error);
+      alert('Failed to submit application: ' + error.message);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
     <div className="bg-[#041424] min-h-screen w-full font-sans text-white">
+      <SEO 
+        title="Careers | HBB0011 REALTY"
+        description="Build your career and shape the future of real estate with HBB0011 REALTY. Explore our current vacancies and join our visionary team."
+        keywords="careers at HBB0011 REALTY, real estate jobs, architectural careers, join our team"
+      />
       
       {/* 1. Hero Section (No Founder Image) */}
       <section className="relative w-full pt-32 pb-24 md:pt-40 md:pb-32 lg:min-h-[70vh] flex items-center overflow-hidden border-b border-gray-800">
@@ -39,7 +127,7 @@ const Careers = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-5 gap-8 divide-x divide-gray-800">
           {[
             { icon: 'groups', val: '500+', label: 'Happy Team Members' },
-            { icon: 'military_tech', val: '10+', label: 'Years of Excellence' },
+            { icon: 'military_tech', val: '1+', label: 'Years of Excellence' },
             { icon: 'trending_up', val: '50+', label: 'Career Opportunities' },
             { icon: 'menu_book', val: 'Continuous', label: 'Learning & Growth' },
             { icon: 'handshake', val: 'People', label: 'First Culture' }
@@ -86,40 +174,35 @@ const Careers = () => {
         </section>
 
         {/* 4. Current Openings */}
-        <section className="mb-24">
+        <section className="mb-24" id="openings">
           <div className="flex flex-col sm:flex-row justify-between items-center mb-12 border-b border-gray-800 pb-6 gap-4">
             <h2 className="text-2xl text-white font-bold uppercase tracking-widest">Current Openings</h2>
-            <Link to="#" className="text-[#D4AF37] font-bold text-xs uppercase tracking-widest flex items-center gap-2 hover:text-white transition-colors">
-              View All Openings <span className="material-symbols-outlined text-sm">arrow_forward</span>
-            </Link>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              { title: 'Sales Executive', icon: 'work' },
-              { title: 'Site Engineer', icon: 'engineering' },
-              { title: 'Digital Marketing', icon: 'campaign' }
-            ].map((job, i) => (
-              <div key={i} className="bg-[#06121e] border border-gray-800 rounded-sm p-8 hover:border-[#D4AF37] transition-colors group flex flex-col justify-between">
-                <div>
-                  <span className="material-symbols-outlined text-[#D4AF37] text-3xl mb-6">{job.icon}</span>
-                  <h3 className="text-white font-bold text-sm uppercase tracking-widest mb-3">{job.title}</h3>
-                  <p className="text-gray-400 text-xs mb-6">Kochi, India</p>
-                </div>
-                <Link to="#" className="text-[#D4AF37] text-[10px] font-bold uppercase tracking-widest flex items-center gap-2 group-hover:translate-x-2 transition-transform">
-                  Apply Now <span className="material-symbols-outlined text-sm">arrow_forward</span>
-                </Link>
-              </div>
-            ))}
-
-            {/* Open Application Card */}
-            <div className="bg-[#D4AF37] rounded-sm p-8 flex flex-col justify-center items-center text-center">
-              <h3 className="text-[#041424] font-bold text-sm uppercase tracking-widest mb-4">Don't see a role that fits?</h3>
-              <button className="bg-[#041424] text-white font-bold text-[10px] uppercase tracking-widest py-4 px-6 rounded-sm hover:bg-black transition-colors flex items-center gap-2">
-                Send Resume <span className="material-symbols-outlined text-sm">upload</span>
-              </button>
+          {loading ? (
+            <p className="text-center text-gray-500 py-8">Loading current openings...</p>
+          ) : vacancies.length === 0 ? (
+            <div className="bg-[#06121e] border border-gray-800 rounded-sm p-12 text-center">
+              <span className="material-symbols-outlined text-[#D4AF37] text-4xl mb-4">work_off</span>
+              <h3 className="text-white font-bold text-base uppercase tracking-widest mb-2">No vacancies available right now</h3>
+              <p className="text-gray-400 text-sm max-w-md mx-auto">Please check back later or send us your resume for future opportunities at info@hbb0011realty.com.</p>
             </div>
-          </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {vacancies.map(job => (
+                <div key={job.id} className="bg-[#06121e] border border-gray-800 p-6 rounded-sm flex flex-col hover:border-[#D4AF37]/50 transition-colors">
+                  <h3 className="text-xl font-bold text-white mb-2">{job.title}</h3>
+                  <p className="text-gray-400 text-sm mb-4 line-clamp-3 flex-1">{job.description}</p>
+                  <button 
+                    onClick={() => handleApplyClick(job)}
+                    className="mt-auto border border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#041424] font-bold text-xs uppercase tracking-widest py-3 px-6 rounded-sm transition-colors w-full flex items-center justify-center gap-2"
+                  >
+                    Apply Now <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
         </section>
 
       </main>
@@ -136,6 +219,70 @@ const Careers = () => {
           </button>
         </div>
       </section>
+
+      {/* Application Modal */}
+      {selectedJob && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+          <div className="bg-[#06121e] border border-gray-800 rounded-lg p-6 sm:p-8 w-full max-w-md relative my-8">
+            <button 
+              onClick={() => !submitting && setSelectedJob(null)}
+              className="absolute top-4 right-4 text-gray-400 hover:text-white"
+              disabled={submitting}
+            >
+              <span className="material-symbols-outlined">close</span>
+            </button>
+            <h3 className="text-2xl font-bold text-white mb-2 tracking-wide">Apply For Role</h3>
+            <p className="text-[#D4AF37] text-sm font-bold uppercase tracking-widest mb-6">{selectedJob.title}</p>
+            
+            <form onSubmit={handleSubmitApplication} className="flex flex-col gap-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-400 mb-1">Full Name</label>
+                <input 
+                  type="text" 
+                  value={formData.name}
+                  onChange={(e) => setFormData({...formData, name: e.target.value})}
+                  className="bg-[#041424] border border-gray-800 rounded px-4 py-3 text-white w-full focus:outline-none focus:border-[#D4AF37]" 
+                  required 
+                  disabled={submitting}
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-400 mb-1">Email Address</label>
+                <input 
+                  type="email" 
+                  value={formData.email}
+                  onChange={(e) => setFormData({...formData, email: e.target.value})}
+                  className="bg-[#041424] border border-gray-800 rounded px-4 py-3 text-white w-full focus:outline-none focus:border-[#D4AF37]" 
+                  required 
+                  disabled={submitting}
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-400 mb-1">Resume (PDF/DOC)</label>
+                <input 
+                  type="file" 
+                  accept=".pdf,.doc,.docx"
+                  onChange={(e) => setResumeFile(e.target.files[0])}
+                  className="bg-[#041424] border border-gray-800 rounded px-4 py-2 text-gray-400 w-full focus:outline-none focus:border-[#D4AF37] file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-xs file:font-bold file:bg-[#D4AF37] file:text-[#041424] hover:file:bg-white transition-all" 
+                  required 
+                  disabled={submitting}
+                />
+              </div>
+              <button 
+                type="submit" 
+                disabled={submitting}
+                className={`mt-4 font-bold text-xs uppercase tracking-widest py-4 rounded-sm transition-colors flex items-center justify-center gap-2 ${submitting ? 'bg-gray-800 text-gray-500 cursor-not-allowed' : 'bg-[#D4AF37] text-[#041424] hover:bg-white'}`}
+              >
+                {submitting ? (
+                  <><span className="material-symbols-outlined animate-spin text-sm">sync</span> Processing...</>
+                ) : (
+                  'Submit Application'
+                )}
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

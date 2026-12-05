@@ -2,10 +2,17 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import Reveal from '../components/Reveal';
 import buildingImage from '../assets/building.png';
+import SEO from '../components/SEO';
 
 const Home = () => {
   return (
     <>
+      <SEO 
+        title="Luxury Real Estate Developers | HBB0011 Realty" 
+        description="HBB0011 Realty offers premium residential and commercial projects. Experience visionary architectural design, sustainable living, and ultra-luxury real estate solutions."
+        keywords="luxury real estate, corporate architecture, exclusive properties, real estate investments, HBB0011 REALTY"
+        isHome={true}
+      />
       {/* Side NavBar (Fixed Floating Right - Hidden on mobile/tablet) */}
       <aside className="hidden xl:flex fixed right-8 top-1/2 -translate-y-1/2 rounded-xl bg-surface-container/40 backdrop-blur-md border border-outline-variant/30 shadow-xl z-40 flex-col items-center py-8 gap-6 w-20">
         <Link to="/projects" className="group relative flex justify-center w-full py-4 text-on-surface-variant hover:bg-surface-container-highest transition-all duration-300 cursor-pointer">
@@ -77,17 +84,17 @@ const Home = () => {
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-y-6 gap-x-4">
               <div className="flex flex-col items-center justify-center text-center">
                 <span className="material-symbols-outlined text-secondary text-[24px] md:text-[28px] mb-1 md:mb-2 font-light">schedule</span>
-                <span className="font-headline-lg text-[20px] md:text-[28px] text-secondary font-light mb-0 md:mb-1">10+</span>
+                <span className="font-headline-lg text-[20px] md:text-[28px] text-secondary font-light mb-0 md:mb-1">1+</span>
                 <span className="font-label-caps text-[8px] md:text-[10px] text-on-surface-variant tracking-[0.2em]">YEARS</span>
               </div>
               <div className="flex flex-col items-center justify-center text-center">
                 <span className="material-symbols-outlined text-secondary text-[24px] md:text-[28px] mb-1 md:mb-2 font-light">foundation</span>
-                <span className="font-headline-lg text-[20px] md:text-[28px] text-secondary font-light mb-0 md:mb-1">25+</span>
+                <span className="font-headline-lg text-[20px] md:text-[28px] text-secondary font-light mb-0 md:mb-1">1+</span>
                 <span className="font-label-caps text-[8px] md:text-[10px] text-on-surface-variant tracking-[0.2em]">PROJECTS</span>
               </div>
               <div className="flex flex-col items-center justify-center text-center">
                 <span className="material-symbols-outlined text-secondary text-[24px] md:text-[28px] mb-1 md:mb-2 font-light">groups</span>
-                <span className="font-headline-lg text-[20px] md:text-[28px] text-secondary font-light mb-0 md:mb-1">5000+</span>
+                <span className="font-headline-lg text-[20px] md:text-[28px] text-secondary font-light mb-0 md:mb-1">10+</span>
                 <span className="font-label-caps text-[8px] md:text-[10px] text-on-surface-variant tracking-[0.2em]">CUSTOMERS</span>
               </div>
               <div className="flex flex-col items-center justify-center text-center">

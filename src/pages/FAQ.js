@@ -1,28 +1,81 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { supabase } from '../supabaseClient';
+import { useContact } from '../contexts/ContactContext';
 import buildingImg from '../assets/building.png';
+import SEO from '../components/SEO';
 
 const FAQ = () => {
-  // Managing active FAQ state (Defaulting to the first one open)
-  const [activeFaq, setActiveFaq] = useState(0);
+  const { contactInfo } = useContact();
+  const [faqs, setFaqs] = useState([]);
+  const [categories, setCategories] = useState(['All']);
+  const [loadingFaqs, setLoadingFaqs] = useState(true);
+  
+  const [activeFaq, setActiveFaq] = useState(null);
+  const [activeCategory, setActiveCategory] = useState('All');
 
-  const faqs = [
-    {
-      question: 'What services does HBB0011 Realty Realtors offer?',
-      answer: 'We offer a wide range of real estate services including property buying, property selling, real estate consulting, investment advisory, project marketing, commercial & residential land acquisition, and property management.'
-    },
-    { question: 'How can I book a site visit?', answer: 'You can easily book a site visit by filling out the form on our Contact or Project pages, or by calling our support team directly.' },
-    { question: 'Do you assist with home loans?', answer: 'Yes, we have tie-ups with major banking institutions to help you secure the best home loan options with minimal hassle.' },
-    { question: 'What areas do you operate in?', answer: 'We operate pan-India, with a strong presence in Kerala, Karnataka, Tamil Nadu, Telangana, Maharashtra, and Delhi NCR.' },
-    { question: 'Are your projects RERA registered?', answer: 'Absolutely. All our ongoing projects are 100% RERA registered and compliant with all local building regulations.' },
-    { question: 'Can I get a payment plan for properties?', answer: 'We offer flexible, construction-linked payment plans tailored to make your investment journey smooth and convenient.' },
-    { question: 'How do I know if a property is a good investment?', answer: 'Our expert investment advisors provide data-driven market insights and ROI projections to ensure your investment is highly lucrative.' },
-    { question: 'Do you offer NRI services?', answer: 'Yes, we have a dedicated NRI desk offering end-to-end services including legal assistance, property management, and easy documentation.' },
-    { question: 'What documents are required to book a property?', answer: 'Standard KYC documents (PAN, Aadhaar), passport-size photographs, and a booking amount cheque/transfer are typically required.' },
-    { question: 'How can I contact your support team?', answer: 'You can reach us 24/7 via the contact form, our official email, or by calling our customer support hotline.' }
-  ];
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    message: ''
+  });
+  const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
 
-  const categories = ['All', 'General', 'Services', 'Projects', 'Investments', 'Payment'];
+  const handleInputChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    
+    try {
+      const { error } = await supabase.from('requests').insert([{
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        type: 'FAQ Inquiry',
+        message: formData.message
+      }]);
+      
+      if (error) throw error;
+      setSuccess(true);
+      setFormData({ name: '', email: '', phone: '', message: '' });
+      setTimeout(() => setSuccess(false), 5000);
+    } catch (err) {
+      console.error('Error submitting FAQ request:', err);
+      alert('Failed to submit question. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    const fetchFaqs = async () => {
+      try {
+        const { data, error } = await supabase.from('faqs').select('*').order('created_at', { ascending: false });
+        if (error) throw error;
+        const fetchedFaqs = data || [];
+        setFaqs(fetchedFaqs);
+        
+        // Extract unique categories
+        const uniqueCategories = ['All'];
+        fetchedFaqs.forEach(faq => {
+          if (faq.category && !uniqueCategories.includes(faq.category)) {
+            uniqueCategories.push(faq.category);
+          }
+        });
+        setCategories(uniqueCategories);
+      } catch (err) {
+        console.error('Error fetching FAQs:', err);
+      } finally {
+        setLoadingFaqs(false);
+      }
+    };
+    fetchFaqs();
+  }, []);
 
   const reasons = [
     'Trusted by 5000+ Happy Clients',
@@ -34,6 +87,11 @@ const FAQ = () => {
 
   return (
     <div className="bg-[#041424] min-h-screen w-full font-sans text-white">
+      <SEO 
+        title="Frequently Asked Questions | HBB0011 REALTY"
+        description="Find answers to common questions about our luxury real estate projects, investment opportunities, and property management services."
+        keywords="HBB0011 REALTY FAQ, real estate questions, investment inquiries, property management FAQs"
+      />
       
       {/* 1. Hero Section (Founder photo removed as requested) */}
       <section className="relative w-full pt-28 pb-16 md:pt-36 md:pb-24 lg:min-h-[50vh] flex items-center overflow-hidden border-b border-gray-800">
@@ -90,8 +148,9 @@ const FAQ = () => {
               {categories.map((category, index) => (
                 <button 
                   key={index}
+                  onClick={() => setActiveCategory(category)}
                   className={`px-5 py-2.5 rounded-sm font-bold text-[10px] sm:text-xs uppercase tracking-widest transition-colors ${
-                    index === 0 
+                    activeCategory === category 
                       ? 'bg-[#D4AF37] text-[#041424]' 
                       : 'border border-gray-700 text-gray-400 hover:border-[#D4AF37] hover:text-[#D4AF37]'
                   }`}
@@ -102,9 +161,12 @@ const FAQ = () => {
             </div>
 
             {/* FAQ Accordion */}
-            <div className="space-y-4">
-              {faqs.map((faq, index) => (
-                <div key={index} className="border border-gray-800 rounded-sm overflow-hidden">
+            {loadingFaqs ? (
+               <div className="flex justify-center py-10"><span className="material-symbols-outlined animate-spin text-4xl text-[#D4AF37]">sync</span></div>
+            ) : (
+              <div className="space-y-4">
+                {(activeCategory === 'All' ? faqs : faqs.filter(f => f.category === activeCategory)).map((faq, index) => (
+                  <div key={faq.id || index} className="border border-gray-800 rounded-sm overflow-hidden">
                   <button 
                     onClick={() => setActiveFaq(activeFaq === index ? null : index)}
                     className={`w-full flex items-center justify-between p-5 sm:p-6 transition-colors ${
@@ -132,6 +194,7 @@ const FAQ = () => {
                 </div>
               ))}
             </div>
+            )}
           </div>
 
           {/* Right Column: Sidebar */}
@@ -142,28 +205,41 @@ const FAQ = () => {
               <h4 className="text-white text-lg font-bold uppercase tracking-widest mb-2">Still Have Questions?</h4>
               <p className="text-gray-400 text-xs sm:text-sm mb-6 leading-relaxed">Our team is here to help you with any queries you may have.</p>
               
-              <form className="space-y-4">
+              <form onSubmit={handleSubmit} className="space-y-4">
+                {success && (
+                  <div className="bg-green-500/20 border border-green-500/50 text-green-400 p-3 rounded-sm text-xs">
+                    Your question has been submitted! We'll reply soon.
+                  </div>
+                )}
                 <div className="relative">
-                  <input type="text" placeholder="Full Name" className="w-full bg-[#041424] border border-gray-700 rounded-sm px-4 py-3 text-white text-xs focus:border-[#D4AF37] focus:outline-none transition-colors" />
+                  <input type="text" name="name" value={formData.name} onChange={handleInputChange} required placeholder="Full Name" className="w-full bg-[#041424] border border-gray-700 rounded-sm px-4 py-3 text-white text-xs focus:border-[#D4AF37] focus:outline-none transition-colors" />
                   <span className="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 text-lg pointer-events-none">person</span>
                 </div>
                 
                 <div className="relative">
-                  <input type="email" placeholder="Email Address" className="w-full bg-[#041424] border border-gray-700 rounded-sm px-4 py-3 text-white text-xs focus:border-[#D4AF37] focus:outline-none transition-colors" />
+                  <input type="email" name="email" value={formData.email} onChange={handleInputChange} required placeholder="Email Address" className="w-full bg-[#041424] border border-gray-700 rounded-sm px-4 py-3 text-white text-xs focus:border-[#D4AF37] focus:outline-none transition-colors" />
                   <span className="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 text-lg pointer-events-none">mail</span>
                 </div>
                 
                 <div className="relative">
-                  <input type="tel" placeholder="Phone Number" className="w-full bg-[#041424] border border-gray-700 rounded-sm px-4 py-3 text-white text-xs focus:border-[#D4AF37] focus:outline-none transition-colors" />
+                  <input type="tel" name="phone" value={formData.phone} onChange={handleInputChange} required placeholder="Phone Number" className="w-full bg-[#041424] border border-gray-700 rounded-sm px-4 py-3 text-white text-xs focus:border-[#D4AF37] focus:outline-none transition-colors" />
                   <span className="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 text-lg pointer-events-none">call</span>
                 </div>
                 
                 <div className="relative">
-                  <textarea rows="4" placeholder="Your Question / Message" className="w-full bg-[#041424] border border-gray-700 rounded-sm px-4 py-3 text-white text-xs focus:border-[#D4AF37] focus:outline-none transition-colors resize-none"></textarea>
+                  <textarea rows="4" name="message" value={formData.message} onChange={handleInputChange} required placeholder="Your Question / Message" className="w-full bg-[#041424] border border-gray-700 rounded-sm px-4 py-3 text-white text-xs focus:border-[#D4AF37] focus:outline-none transition-colors resize-none"></textarea>
                 </div>
                 
-                <button type="submit" className="w-full bg-[#D4AF37] text-[#041424] font-bold text-[10px] sm:text-xs uppercase tracking-widest py-4 rounded-sm hover:bg-white transition-colors flex items-center justify-center gap-2 mt-2">
-                  Submit Your Question <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                <button type="submit" disabled={loading} className={`w-full font-bold text-[10px] sm:text-xs uppercase tracking-widest py-4 rounded-sm transition-colors flex items-center justify-center gap-2 mt-2 ${loading ? 'bg-gray-600 text-gray-400 cursor-not-allowed' : 'bg-[#D4AF37] text-[#041424] hover:bg-white'}`}>
+                  {loading ? (
+                    <>
+                      <span className="material-symbols-outlined animate-spin text-sm">sync</span> Processing...
+                    </>
+                  ) : (
+                    <>
+                      Submit Your Question <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                    </>
+                  )}
                 </button>
               </form>
 
@@ -213,7 +289,7 @@ const FAQ = () => {
             <span className="material-symbols-outlined text-[#D4AF37] text-3xl sm:text-4xl font-light mb-3">headset_mic</span>
             <h4 className="text-white text-xs font-bold uppercase tracking-widest mb-2">Need Help?</h4>
             <p className="text-gray-400 text-[10px] leading-relaxed mb-2">Talk to our experts.<br/>Call us now</p>
-            <a href="tel:+919916120011" className="text-[#D4AF37] text-[10px] hover:underline">+91 99161 20011</a>
+            <a href={`tel:${contactInfo?.phone?.replace(/[^0-9+]/g, '')}`} className="text-[#D4AF37] text-[10px] hover:underline">{contactInfo?.phone}</a>
           </div>
 
           <div className="flex flex-col items-center text-center lg:items-start lg:text-left pt-4 sm:pt-0 lg:px-4">
@@ -234,7 +310,7 @@ const FAQ = () => {
             <span className="material-symbols-outlined text-[#D4AF37] text-3xl sm:text-4xl font-light mb-3">mail</span>
             <h4 className="text-white text-xs font-bold uppercase tracking-widest mb-2">Email Us</h4>
             <p className="text-gray-400 text-[10px] leading-relaxed mb-2">Drop us an email anytime.</p>
-            <a href="mailto:info@hbb0011realty.com" className="text-[#D4AF37] text-[10px] hover:underline">info@hbb0011realty.com</a>
+            <a href={`mailto:${contactInfo?.email}`} className="text-[#D4AF37] text-[10px] hover:underline">{contactInfo?.email}</a>
           </div>
 
         </div>

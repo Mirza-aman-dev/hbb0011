@@ -1,10 +1,58 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { supabase } from '../supabaseClient';
+import SEO from '../components/SEO';
 import buildingImg from '../assets/building.png';
 
 const BookVisit = () => {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    date: '',
+    time: '',
+    project: '',
+    requirements: ''
+  });
+  const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
+
+  const handleInputChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    
+    try {
+      const { error } = await supabase.from('requests').insert([{
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        type: 'Site Visit',
+        message: `Project: ${formData.project}\nDate: ${formData.date}\nTime: ${formData.time}\n\nRequirements: ${formData.requirements}`
+      }]);
+      
+      if (error) throw error;
+      setSuccess(true);
+      setFormData({ name: '', email: '', phone: '', date: '', time: '', project: '', requirements: '' });
+      setTimeout(() => setSuccess(false), 5000);
+    } catch (err) {
+      console.error('Error submitting visit request:', err);
+      alert('Failed to book visit. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="bg-[#041424] min-h-screen w-full font-sans text-white">
+      <SEO 
+        title="Book a Site Visit | HBB0011 REALTY"
+        description="Schedule a personalized site visit to experience our luxury real estate projects firsthand. Book your appointment with HBB0011 REALTY today."
+        keywords="book site visit, real estate tour, property viewing, luxury property visit"
+      />
       
       {/* 1. Hero Section (No Founder Image) */}
       <section className="relative w-full pt-32 pb-24 md:pt-40 md:pb-32 flex items-center overflow-hidden border-b border-gray-800">
@@ -60,28 +108,41 @@ const BookVisit = () => {
             <h2 className="text-2xl text-white font-bold mb-2 uppercase tracking-wide">Book Your Site Visit</h2>
             <p className="text-gray-400 text-sm mb-10">Fill in your details and our team will get in touch with you to confirm your visit.</p>
             
-            <form className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-6">
+              {success && (
+                <div className="bg-green-500/20 border border-green-500/50 text-green-400 p-4 rounded-sm text-sm">
+                  Your site visit request has been sent! Our team will contact you to confirm.
+                </div>
+              )}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <input type="text" placeholder="Full Name" className="w-full bg-[#041424] border border-gray-700 rounded-sm px-4 py-4 text-white text-sm focus:border-[#D4AF37] focus:outline-none transition-colors" />
-                <input type="email" placeholder="Email Address" className="w-full bg-[#041424] border border-gray-700 rounded-sm px-4 py-4 text-white text-sm focus:border-[#D4AF37] focus:outline-none transition-colors" />
-                <input type="tel" placeholder="Phone Number" className="w-full bg-[#041424] border border-gray-700 rounded-sm px-4 py-4 text-white text-sm focus:border-[#D4AF37] focus:outline-none transition-colors" />
-                <input type="date" className="w-full bg-[#041424] border border-gray-700 rounded-sm px-4 py-4 text-gray-400 text-sm focus:border-[#D4AF37] focus:outline-none transition-colors" />
-                <input type="time" className="w-full bg-[#041424] border border-gray-700 rounded-sm px-4 py-4 text-gray-400 text-sm focus:border-[#D4AF37] focus:outline-none transition-colors" />
-                <select className="w-full bg-[#041424] border border-gray-700 rounded-sm px-4 py-4 text-gray-400 text-sm focus:border-[#D4AF37] focus:outline-none transition-colors">
-                  <option>Select Project</option>
-                  <option>Signature Tower</option>
-                  <option>HBB Canal View</option>
+                <input type="text" name="name" value={formData.name} onChange={handleInputChange} required placeholder="Full Name" className="w-full bg-[#041424] border border-gray-700 rounded-sm px-4 py-4 text-white text-sm focus:border-[#D4AF37] focus:outline-none transition-colors" />
+                <input type="email" name="email" value={formData.email} onChange={handleInputChange} required placeholder="Email Address" className="w-full bg-[#041424] border border-gray-700 rounded-sm px-4 py-4 text-white text-sm focus:border-[#D4AF37] focus:outline-none transition-colors" />
+                <input type="tel" name="phone" value={formData.phone} onChange={handleInputChange} required placeholder="Phone Number" className="w-full bg-[#041424] border border-gray-700 rounded-sm px-4 py-4 text-white text-sm focus:border-[#D4AF37] focus:outline-none transition-colors" />
+                <input type="date" name="date" value={formData.date} onChange={handleInputChange} required className="w-full bg-[#041424] border border-gray-700 rounded-sm px-4 py-4 text-gray-400 text-sm focus:border-[#D4AF37] focus:outline-none transition-colors" />
+                <input type="time" name="time" value={formData.time} onChange={handleInputChange} required className="w-full bg-[#041424] border border-gray-700 rounded-sm px-4 py-4 text-gray-400 text-sm focus:border-[#D4AF37] focus:outline-none transition-colors" />
+                <select name="project" value={formData.project} onChange={handleInputChange} required className="w-full bg-[#041424] border border-gray-700 rounded-sm px-4 py-4 text-gray-400 text-sm focus:border-[#D4AF37] focus:outline-none transition-colors">
+                  <option value="">Select Project</option>
+                  <option value="Signature Tower">Signature Tower</option>
+                  <option value="HBB Canal View">HBB Canal View</option>
                 </select>
               </div>
-              <textarea rows="4" placeholder="Special Requirements" className="w-full bg-[#041424] border border-gray-700 rounded-sm px-4 py-4 text-white text-sm focus:border-[#D4AF37] focus:outline-none transition-colors resize-none"></textarea>
+              <textarea rows="4" name="requirements" value={formData.requirements} onChange={handleInputChange} placeholder="Special Requirements" className="w-full bg-[#041424] border border-gray-700 rounded-sm px-4 py-4 text-white text-sm focus:border-[#D4AF37] focus:outline-none transition-colors resize-none"></textarea>
               
               <div className="flex items-start gap-3">
-                <input type="checkbox" id="terms" className="mt-1 accent-[#D4AF37]" />
+                <input type="checkbox" id="terms" required className="mt-1 accent-[#D4AF37]" />
                 <label htmlFor="terms" className="text-gray-400 text-xs">I agree to the <Link to="/privacy" className="text-[#D4AF37] hover:underline">Privacy Policy</Link> and <Link to="/terms" className="text-[#D4AF37] hover:underline">Terms & Conditions</Link>.</label>
               </div>
 
-              <button type="submit" className="w-full bg-[#D4AF37] text-[#041424] font-bold text-xs uppercase tracking-widest py-4 rounded-sm hover:bg-white transition-colors flex items-center justify-center gap-2">
-                Book Site Visit <span className="material-symbols-outlined text-base">arrow_forward</span>
+              <button type="submit" disabled={loading} className={`w-full font-bold text-xs uppercase tracking-widest py-4 rounded-sm transition-colors flex items-center justify-center gap-2 ${loading ? 'bg-gray-600 text-gray-400 cursor-not-allowed' : 'bg-[#D4AF37] text-[#041424] hover:bg-white'}`}>
+                {loading ? (
+                  <>
+                    <span className="material-symbols-outlined animate-spin text-base">sync</span> Processing...
+                  </>
+                ) : (
+                  <>
+                    Book Site Visit <span className="material-symbols-outlined text-base">arrow_forward</span>
+                  </>
+                )}
               </button>
             </form>
           </div>

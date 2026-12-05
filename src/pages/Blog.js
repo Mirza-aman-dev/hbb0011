@@ -1,9 +1,37 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { supabase } from '../supabaseClient';
 import buildingImg from '../assets/building.png';
+import SEO from '../components/SEO';
 
 const Blog = () => {
-  // Dummy data based on the reference image
+  const [blogs, setBlogs] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchBlogs = async () => {
+      try {
+        const { data, error } = await supabase
+          .from('blogs')
+          .select('*')
+          .order('created_at', { ascending: false });
+          
+        if (error) throw error;
+        setBlogs(data || []);
+      } catch (error) {
+        console.error('Error fetching blogs:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchBlogs();
+  }, []);
+
+  const featuredArticle = blogs.length > 0 ? blogs[0] : null;
+  const gridArticles = blogs.length > 1 ? blogs.slice(1) : [];
+  const latestPosts = blogs.slice(0, 4);
+
+  // Dummy categories
   const categories = [
     { name: 'Market Insights', count: '18', icon: 'analytics' },
     { name: 'Property Buying Tips', count: '14', icon: 'real_estate_agent' },
@@ -13,24 +41,13 @@ const Blog = () => {
     { name: 'Company News', count: '08', icon: 'newspaper' },
   ];
 
-  const latestPosts = [
-    { title: 'How to Choose the Right Property for Your Family', date: 'April 28, 2024' },
-    { title: 'Top Locations for Real Estate Investment in Kochi', date: 'April 20, 2024' },
-    { title: 'Understanding RERA: What Every Buyer Should Know', date: 'April 15, 2024' },
-    { title: 'Why Now is the Right Time to Invest in Real Estate', date: 'April 05, 2024' },
-  ];
-
-  const allArticles = [
-    { title: 'Budget 2024: What It Means for Real Estate Investors', date: 'May 05, 2024', desc: 'Key highlights and how recent policy changes can benefit homebuyers and investors.' },
-    { title: 'Sustainable Living: The Future of Urban Development', date: 'April 25, 2024', desc: 'How green buildings and sustainable communities are shaping the future of real estate.' },
-    { title: 'Commercial Real Estate: A Growing Investment Avenue', date: 'April 18, 2024', desc: 'Why commercial spaces continue to offer strong returns and long-term value.' },
-    { title: 'Home Decor Trends 2024: Designs That Inspire', date: 'April 08, 2024', desc: 'Latest interior design trends to transform your home into a space of comfort and style.' },
-    { title: 'Under Construction vs Ready to Move: Which is Better?', date: 'April 01, 2024', desc: 'A complete guide to help you make the right decision based on your needs and budget.' },
-    { title: 'Real Estate Investment Tips for First Time Buyers', date: 'March 25, 2024', desc: 'Expert tips to help you make a smart and secure investment in your first property.' },
-  ];
-
   return (
     <div className="bg-[#041424] min-h-screen w-full font-sans text-white">
+      <SEO 
+        title="Real Estate Insights & News | HBB0011 REALTY"
+        description="Stay updated with the latest news, market insights, and architectural trends from the experts at HBB0011 REALTY."
+        keywords="real estate blog, market insights, architectural trends, property news, HBB0011 REALTY blog"
+      />
       
       {/* 1. Hero Section (No Founder Photo) */}
       <header className="relative w-full pt-28 pb-16 md:pt-36 md:pb-24 lg:min-h-[50vh] flex items-center overflow-hidden border-b border-gray-800">
@@ -78,66 +95,77 @@ const Blog = () => {
           <div className="lg:col-span-8 flex flex-col gap-12">
             
             {/* Featured Article */}
-            <article className="bg-[#06121e] border border-gray-800 rounded-sm overflow-hidden flex flex-col md:flex-row group hover:border-[#D4AF37]/50 transition-colors duration-500 shadow-xl relative">
-              <div className="absolute top-4 left-4 bg-[#D4AF37] text-[#041424] text-[10px] sm:text-xs font-bold px-3 py-1 uppercase tracking-widest z-20">
-                Featured Article
+            {loading ? (
+              <div className="bg-[#06121e] border border-gray-800 rounded-sm h-[400px] flex items-center justify-center">
+                <span className="material-symbols-outlined animate-spin text-[#D4AF37] text-4xl">sync</span>
               </div>
-              
-              <div className="w-full md:w-1/2 h-64 md:h-auto relative overflow-hidden shrink-0">
-                <img src={buildingImg} alt="Featured Article" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                <div className="absolute inset-0 bg-[#041424]/20 group-hover:bg-transparent transition-colors duration-500"></div>
-              </div>
-              
-              <div className="p-6 sm:p-8 md:w-1/2 flex flex-col justify-center">
-                <div className="flex items-center gap-2 text-gray-400 text-[10px] sm:text-xs mb-3 font-medium tracking-wider uppercase">
-                  <span className="material-symbols-outlined text-sm">calendar_month</span>
-                  May 10, 2024
+            ) : featuredArticle ? (
+              <article className="bg-[#06121e] border border-gray-800 rounded-sm overflow-hidden flex flex-col md:flex-row group hover:border-[#D4AF37]/50 transition-colors duration-500 shadow-xl relative">
+                <div className="absolute top-4 left-4 bg-[#D4AF37] text-[#041424] text-[10px] sm:text-xs font-bold px-3 py-1 uppercase tracking-widest z-20">
+                  Featured Article
                 </div>
-                <h3 className="text-xl sm:text-2xl text-white font-bold mb-4 leading-tight group-hover:text-[#D4AF37] transition-colors">
-                  The Future of Real Estate in India: Trends to Watch in 2024 and Beyond
-                </h3>
-                <p className="text-gray-400 text-xs sm:text-sm leading-relaxed mb-8">
-                  Explore the key trends shaping India's real estate market and how smart investments today can secure your tomorrow.
-                </p>
-                <Link to="#" className="inline-flex items-center justify-center gap-2 bg-[#D4AF37] text-[#041424] px-6 py-3 rounded-sm font-bold text-[10px] sm:text-xs uppercase tracking-widest hover:bg-white transition-colors w-fit">
-                  Read More <span className="material-symbols-outlined text-sm">arrow_forward</span>
-                </Link>
+                
+                <div className="w-full md:w-1/2 h-64 md:h-auto relative overflow-hidden shrink-0 bg-[#041424]">
+                  <img src={featuredArticle.image_url || buildingImg} alt="Featured Article" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <div className="absolute inset-0 bg-[#041424]/20 group-hover:bg-transparent transition-colors duration-500"></div>
+                </div>
+                
+                <div className="p-6 sm:p-8 md:w-1/2 flex flex-col justify-center">
+                  <div className="flex items-center gap-2 text-gray-400 text-[10px] sm:text-xs mb-3 font-medium tracking-wider uppercase">
+                    <span className="material-symbols-outlined text-sm">calendar_month</span>
+                    {new Date(featuredArticle.created_at).toLocaleDateString()}
+                  </div>
+                  <h3 className="text-xl sm:text-2xl text-white font-bold mb-4 leading-tight group-hover:text-[#D4AF37] transition-colors">
+                    {featuredArticle.title}
+                  </h3>
+                  <p className="text-gray-400 text-xs sm:text-sm leading-relaxed mb-8 line-clamp-3">
+                    {featuredArticle.content}
+                  </p>
+                  <Link to="#" className="inline-flex items-center justify-center gap-2 bg-[#D4AF37] text-[#041424] px-6 py-3 rounded-sm font-bold text-[10px] sm:text-xs uppercase tracking-widest hover:bg-white transition-colors w-fit">
+                    Read More <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                  </Link>
+                </div>
+              </article>
+            ) : (
+              <div className="bg-[#06121e] border border-gray-800 rounded-sm p-8 text-center text-gray-400">
+                <p>No blog posts available yet.</p>
               </div>
-            </article>
+            )}
 
             {/* All Articles Grid */}
-            <div>
-              <div className="border-b border-gray-800 pb-4 mb-6">
-                <h3 className="text-lg sm:text-xl font-bold text-white uppercase tracking-wider">All Articles</h3>
-              </div>
+            {!loading && gridArticles.length > 0 && (
+              <div>
+                <div className="border-b border-gray-800 pb-4 mb-6">
+                  <h3 className="text-lg sm:text-xl font-bold text-white uppercase tracking-wider">All Articles</h3>
+                </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
-                {allArticles.map((article, index) => (
-                  <article key={index} className="bg-[#06121e] border border-gray-800 rounded-sm overflow-hidden group hover:border-[#D4AF37]/50 transition-colors duration-500 flex flex-col shadow-lg">
-                    <div className="relative h-48 sm:h-56 overflow-hidden shrink-0">
-                      <img src={buildingImg} alt={article.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                      <div className="absolute inset-0 bg-[#041424]/20 group-hover:bg-transparent transition-colors duration-500"></div>
-                    </div>
-                    <div className="p-5 sm:p-6 flex flex-col flex-grow">
-                      <div className="flex items-center gap-2 text-[#D4AF37] text-[10px] sm:text-xs mb-3 font-medium tracking-wider uppercase">
-                        <span className="material-symbols-outlined text-sm">calendar_month</span>
-                        {article.date}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
+                  {gridArticles.map((article) => (
+                    <article key={article.id} className="bg-[#06121e] border border-gray-800 rounded-sm overflow-hidden group hover:border-[#D4AF37]/50 transition-colors duration-500 flex flex-col shadow-lg">
+                      <div className="relative h-48 sm:h-56 overflow-hidden shrink-0 bg-[#041424]">
+                        <img src={article.image_url || buildingImg} alt={article.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                        <div className="absolute inset-0 bg-[#041424]/20 group-hover:bg-transparent transition-colors duration-500"></div>
                       </div>
-                      <h4 className="text-base sm:text-lg font-bold text-white mb-3 leading-tight group-hover:text-[#D4AF37] transition-colors">
-                        {article.title}
-                      </h4>
-                      <p className="text-gray-400 text-xs leading-relaxed mb-6 flex-grow">
-                        {article.desc}
-                      </p>
-                      <Link to="#" className="text-[#D4AF37] text-[10px] sm:text-xs font-bold uppercase tracking-widest flex items-center gap-2 hover:text-white transition-colors mt-auto">
-                        Read More <span className="material-symbols-outlined text-sm">arrow_forward</span>
-                      </Link>
-                    </div>
-                  </article>
-                ))}
+                      <div className="p-5 sm:p-6 flex flex-col flex-grow">
+                        <div className="flex items-center gap-2 text-[#D4AF37] text-[10px] sm:text-xs mb-3 font-medium tracking-wider uppercase">
+                          <span className="material-symbols-outlined text-sm">calendar_month</span>
+                          {new Date(article.created_at).toLocaleDateString()}
+                        </div>
+                        <h4 className="text-base sm:text-lg font-bold text-white mb-3 leading-tight group-hover:text-[#D4AF37] transition-colors">
+                          {article.title}
+                        </h4>
+                        <p className="text-gray-400 text-xs leading-relaxed mb-6 flex-grow line-clamp-3">
+                          {article.content}
+                        </p>
+                        <Link to="#" className="text-[#D4AF37] text-[10px] sm:text-xs font-bold uppercase tracking-widest flex items-center gap-2 hover:text-white transition-colors mt-auto">
+                          Read More <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                        </Link>
+                      </div>
+                    </article>
+                  ))}
+                </div>
               </div>
-            </div>
-
+            )}
           </div>
 
           {/* Right Column (Sidebar) */}
@@ -167,10 +195,12 @@ const Blog = () => {
             <div className="bg-[#06121e] border border-gray-800 rounded-sm p-6 sm:p-8">
               <h4 className="text-white text-sm font-bold uppercase tracking-widest border-b border-gray-800 pb-4 mb-6">Latest Posts</h4>
               <div className="flex flex-col gap-6">
-                {latestPosts.map((post, index) => (
-                  <Link key={index} to="#" className="flex items-center gap-4 group">
-                    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-sm overflow-hidden shrink-0 border border-gray-700 group-hover:border-[#D4AF37] transition-colors">
-                      <img src={buildingImg} alt={post.title} className="w-full h-full object-cover" />
+                {loading ? (
+                  <div className="text-gray-400 text-sm">Loading...</div>
+                ) : latestPosts.length > 0 ? latestPosts.map((post) => (
+                  <Link key={post.id} to="#" className="flex items-center gap-4 group">
+                    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-sm overflow-hidden shrink-0 border border-gray-700 group-hover:border-[#D4AF37] transition-colors bg-[#041424]">
+                      <img src={post.image_url || buildingImg} alt={post.title} className="w-full h-full object-cover" />
                     </div>
                     <div className="flex flex-col justify-center">
                       <h6 className="text-white text-xs sm:text-sm font-medium leading-snug group-hover:text-[#D4AF37] transition-colors line-clamp-2 mb-2">
@@ -178,11 +208,13 @@ const Blog = () => {
                       </h6>
                       <div className="flex items-center gap-1 text-gray-500 text-[9px] sm:text-[10px] uppercase tracking-wider">
                         <span className="material-symbols-outlined text-[12px]">calendar_month</span>
-                        {post.date}
+                        {new Date(post.created_at).toLocaleDateString()}
                       </div>
                     </div>
                   </Link>
-                ))}
+                )) : (
+                  <div className="text-gray-500 text-sm">No recent posts.</div>
+                )}
               </div>
             </div>
 
@@ -212,7 +244,7 @@ const Blog = () => {
       </main>
 
       {/* Floating WhatsApp Button */}
-      <a href="https://wa.me/919916120011" target="_blank" rel="noreferrer" className="fixed bottom-6 right-6 w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform z-50">
+      <a href="https://wa.me/919916710011" target="_blank" rel="noreferrer" className="fixed bottom-6 right-6 w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform z-50">
         <span className="material-symbols-outlined text-white text-3xl">chat</span>
       </a>
 

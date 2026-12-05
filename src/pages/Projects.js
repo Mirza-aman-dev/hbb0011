@@ -1,22 +1,65 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import buildingImg from '../assets/building.png';
+import { supabase } from '../supabaseClient';
+import { useBrochure } from '../hooks/useBrochure';
+import SEO from '../components/SEO';
 
 const Projects = () => {
-  const ongoingProjects = [
-    { name: 'HBB SKYLINE', location: 'Bangalore, Karnataka', desc: 'Premium residential apartments with modern amenities and elegant living.', specs: '2, 3 & 4 BHK', type: 'Premium Apartments' },
-    { name: 'HBB HEIGHTS', location: 'Chennai, Tamil Nadu', desc: 'Luxury villas crafted for a superior lifestyle and comfort.', specs: '4 BHK', type: 'Luxury Villas' },
-    { name: 'HBB GRAND', location: 'Hyderabad, Telangana', desc: 'Exclusive gated community with spacious villas and green spaces.', specs: '4 & 5 BHK', type: 'Luxury Villas' },
-  ];
+  const [projects, setProjects] = useState([]);
+  const [blogs, setBlogs] = useState([]);
+  const [faqs, setFaqs] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [loadingBlogs, setLoadingBlogs] = useState(true);
+  const [loadingFaqs, setLoadingFaqs] = useState(true);
+  const [openFaqId, setOpenFaqId] = useState(null);
+  const brochureUrl = useBrochure();
 
-  const completedProjects = [
-    { name: 'HBB RESIDENCY', location: 'Kochi, Kerala', desc: 'Premium apartments delivered with quality and trust.', specs: '120+', type: 'Happy Families' },
-    { name: 'HBB COURTYARD', location: 'Kozhikode, Kerala', desc: 'Boutique apartments with contemporary design and comfort.', specs: '80+', type: 'Happy Families' },
-    { name: 'HBB NEST', location: 'Trivandrum, Kerala', desc: 'Modern living spaces delivered on time with excellence.', specs: '60+', type: 'Happy Families' },
-  ];
+  useEffect(() => {
+    fetchProjects();
+    fetchBlogs();
+    fetchFaqs();
+  }, []);
+
+  const fetchBlogs = async () => {
+    setLoadingBlogs(true);
+    const { data, error } = await supabase.from('blogs').select('*').order('created_at', { ascending: false }).limit(3);
+    if (!error) setBlogs(data || []);
+    setLoadingBlogs(false);
+  };
+
+  const fetchFaqs = async () => {
+    setLoadingFaqs(true);
+    const { data, error } = await supabase.from('faqs').select('*').order('created_at', { ascending: false });
+    if (!error) setFaqs(data || []);
+    setLoadingFaqs(false);
+  };
+
+  const toggleFaq = (id) => {
+    setOpenFaqId(prev => prev === id ? null : id);
+  };
+
+  const fetchProjects = async () => {
+    setLoading(true);
+    const { data, error } = await supabase.from('projects').select('*').order('created_at', { ascending: false });
+    if (error) {
+      console.error('Error fetching projects:', error);
+    } else {
+      setProjects(data || []);
+    }
+    setLoading(false);
+  };
+
+  const ongoingProjects = projects.filter(p => p.status === 'ONGOING');
+  const completedProjects = projects.filter(p => p.status === 'COMPLETED');
 
   return (
     <div className="bg-gray-50 min-h-screen w-full font-sans">
+      <SEO 
+        title="Exclusive Real Estate Projects & Properties | HBB0011 REALTY"
+        description="Browse our portfolio of ongoing and completed luxury real estate projects. Find your dream investment with HBB0011 REALTY."
+        keywords="luxury real estate projects, premium properties, real estate portfolio, HBB0011 REALTY properties"
+      />
       
       {/* 1. Hero Section */}
       <header className="relative w-full pt-28 pb-16 md:pt-32 md:pb-20 lg:min-h-[85vh] bg-[#041424] overflow-hidden flex items-center">
@@ -59,28 +102,28 @@ const Projects = () => {
             <div className="flex flex-col sm:flex-row items-center lg:justify-end gap-2 sm:gap-4 text-center sm:text-left">
               <span className="material-symbols-outlined text-[#D4AF37] text-3xl sm:text-4xl">domain</span>
               <div>
-                <h3 className="text-2xl sm:text-3xl font-bold text-white">100+</h3>
+                <h3 className="text-2xl sm:text-3xl font-bold text-white">1+</h3>
                 <p className="text-[9px] sm:text-[10px] text-gray-400 uppercase tracking-widest">Projects</p>
               </div>
             </div>
             <div className="flex flex-col sm:flex-row items-center lg:justify-end gap-2 sm:gap-4 text-center sm:text-left">
               <span className="material-symbols-outlined text-[#D4AF37] text-3xl sm:text-4xl">location_city</span>
               <div>
-                <h3 className="text-2xl sm:text-3xl font-bold text-white">25+</h3>
+                <h3 className="text-2xl sm:text-3xl font-bold text-white">1+</h3>
                 <p className="text-[9px] sm:text-[10px] text-gray-400 uppercase tracking-widest">Landmarks</p>
               </div>
             </div>
             <div className="flex flex-col sm:flex-row items-center lg:justify-end gap-2 sm:gap-4 text-center sm:text-left">
               <span className="material-symbols-outlined text-[#D4AF37] text-3xl sm:text-4xl">architecture</span>
               <div>
-                <h3 className="text-2xl sm:text-3xl font-bold text-white">2.5+</h3>
-                <p className="text-[9px] sm:text-[10px] text-gray-400 uppercase tracking-widest">Lakh Sq. Ft.<br className="hidden sm:block"/>Developed</p>
+                <h3 className="text-2xl sm:text-3xl font-bold text-white">80K+</h3>
+                <p className="text-[9px] sm:text-[10px] text-gray-400 uppercase tracking-widest">Sq. Ft.<br className="hidden sm:block"/>Developed</p>
               </div>
             </div>
             <div className="flex flex-col sm:flex-row items-center lg:justify-end gap-2 sm:gap-4 text-center sm:text-left">
               <span className="material-symbols-outlined text-[#D4AF37] text-3xl sm:text-4xl">public</span>
               <div>
-                <h3 className="text-2xl sm:text-3xl font-bold text-white">10+</h3>
+                <h3 className="text-2xl sm:text-3xl font-bold text-white">5+</h3>
                 <p className="text-[9px] sm:text-[10px] text-gray-400 uppercase tracking-widest">Cities</p>
               </div>
             </div>
@@ -131,7 +174,7 @@ const Projects = () => {
               <h2 className="text-2xl sm:text-3xl text-[#041424] font-bold mb-2">SIGNATURE TOWER</h2>
               <p className="text-gray-500 flex items-center gap-1 text-xs sm:text-sm mb-4 sm:mb-6 font-medium">
                 <span className="material-symbols-outlined text-gray-400 text-sm sm:text-base">location_on</span>
-                Kakkanad, Kochi, Kerala
+                Location To Be Announced
               </p>
               
               <p className="text-gray-600 text-sm leading-relaxed mb-6">
@@ -161,9 +204,15 @@ const Projects = () => {
                 <button className="bg-[#041424] text-white px-4 sm:px-5 py-3 sm:py-4 lg:py-3 rounded-sm font-bold text-[10px] sm:text-xs uppercase tracking-widest hover:bg-[#062038] transition-colors flex items-center justify-center gap-2 w-full sm:w-auto">
                   View Details <span className="material-symbols-outlined text-sm">arrow_forward</span>
                 </button>
-                <button className="border border-[#041424] text-[#041424] px-4 sm:px-5 py-3 sm:py-4 lg:py-3 rounded-sm font-bold text-[10px] sm:text-xs uppercase tracking-widest hover:bg-gray-100 transition-colors flex items-center justify-center gap-2 w-full sm:w-auto">
-                  Brochure <span className="material-symbols-outlined text-sm">download</span>
-                </button>
+                {brochureUrl ? (
+                  <a href={brochureUrl} target="_blank" rel="noopener noreferrer" className="border border-[#041424] text-[#041424] px-4 sm:px-5 py-3 sm:py-4 lg:py-3 rounded-sm font-bold text-[10px] sm:text-xs uppercase tracking-widest hover:bg-gray-100 transition-colors flex items-center justify-center gap-2 w-full sm:w-auto">
+                    Brochure <span className="material-symbols-outlined text-sm">download</span>
+                  </a>
+                ) : (
+                  <button className="border border-[#041424] text-[#041424] px-4 sm:px-5 py-3 sm:py-4 lg:py-3 rounded-sm font-bold text-[10px] sm:text-xs uppercase tracking-widest hover:bg-gray-100 transition-colors flex items-center justify-center gap-2 w-full sm:w-auto cursor-not-allowed opacity-50">
+                    Brochure <span className="material-symbols-outlined text-sm">download</span>
+                  </button>
+                )}
               </div>
             </div>
 
@@ -220,84 +269,94 @@ const Projects = () => {
         <section>
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 sm:mb-8 border-b border-gray-200 pb-4">
             <h3 className="text-lg sm:text-xl font-bold text-[#D4AF37] uppercase tracking-wider">ONGOING PROJECTS</h3>
-            <Link to="#" className="text-[#041424] text-xs sm:text-sm font-bold flex items-center gap-1 hover:text-[#D4AF37] transition-colors">
-              View All <span className="material-symbols-outlined text-sm sm:text-base">arrow_forward</span>
-            </Link>
           </div>
-          
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {ongoingProjects.map((project, index) => (
-              <div key={index} className="bg-white rounded-lg overflow-hidden shadow-lg border border-gray-100 group flex flex-col">
-                <div className="relative h-48 sm:h-56 md:h-64 overflow-hidden shrink-0">
-                  <img src={buildingImg} alt={project.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                  <div className="absolute top-3 sm:top-4 right-3 sm:right-4 bg-[#D4AF37] text-[#041424] text-[9px] sm:text-[10px] font-bold px-2 sm:px-3 py-1 uppercase tracking-wider rounded-sm shadow-md">
-                    ONGOING
+          {loading ? (
+            <p className="text-center text-gray-500 py-12">Loading ongoing projects...</p>
+          ) : ongoingProjects.length === 0 ? (
+            <div className="bg-white rounded-lg border border-gray-200 p-12 text-center shadow-sm">
+              <span className="material-symbols-outlined text-[#D4AF37] text-4xl mb-3">folder_off</span>
+              <h4 className="text-base sm:text-lg font-bold text-[#041424] uppercase tracking-widest mb-1">No Ongoing Projects Available Right Now</h4>
+              <p className="text-gray-500 text-xs sm:text-sm">Please check back soon for updates on our upcoming developments.</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {ongoingProjects.map(project => (
+                <div key={project.id} className="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 flex flex-col">
+                  <div className="h-48 w-full bg-gray-200 relative">
+                    <img src={project.image_url || buildingImg} alt={project.title} className="w-full h-full object-cover" />
+                    {project.location && (
+                      <div className="absolute top-4 left-4 bg-black/60 backdrop-blur text-white px-3 py-1 rounded text-xs font-bold uppercase tracking-wider flex items-center gap-1">
+                        <span className="material-symbols-outlined text-sm text-[#D4AF37]">location_on</span>
+                        {project.location}
+                      </div>
+                    )}
                   </div>
-                </div>
-                <div className="p-5 sm:p-6 flex flex-col flex-grow">
-                  <h4 className="text-base sm:text-lg font-bold text-[#041424] mb-1">{project.name}</h4>
-                  <p className="text-gray-500 flex items-center gap-1 text-[10px] sm:text-xs mb-3 sm:mb-4">
-                    <span className="material-symbols-outlined text-gray-400 text-xs sm:text-sm">location_on</span>
-                    {project.location}
-                  </p>
-                  <p className="text-gray-600 text-xs sm:text-sm leading-relaxed mb-4 sm:mb-6 line-clamp-2 flex-grow">
-                    {project.desc}
-                  </p>
-                  <div className="flex items-center justify-between pt-4 border-t border-gray-100 mt-auto">
-                    <div>
-                      <p className="text-[#041424] font-bold text-[10px] sm:text-xs">{project.specs}</p>
-                      <p className="text-gray-500 text-[9px] sm:text-[10px] uppercase">{project.type}</p>
+                  <div className="p-6 flex flex-col flex-1">
+                    <h4 className="text-xl font-bold text-[#041424] mb-2 uppercase tracking-wide">{project.title}</h4>
+                    {project.price && <p className="text-[#D4AF37] font-bold mb-3">{project.price}</p>}
+                    <p className="text-gray-600 text-sm mb-4 flex-1">{project.description}</p>
+                    <div className="flex flex-col gap-2 w-full mt-auto">
+                      <button className="border border-[#041424] text-[#041424] px-4 py-2 rounded-sm font-bold text-xs uppercase tracking-widest hover:bg-[#041424] hover:text-white transition-colors w-full">
+                        View Details
+                      </button>
+                      {brochureUrl && (
+                        <a href={brochureUrl} target="_blank" rel="noopener noreferrer" className="bg-[#041424] text-white px-4 py-2 rounded-sm font-bold text-xs uppercase tracking-widest hover:bg-[#D4AF37] hover:text-[#041424] transition-colors w-full flex justify-center items-center gap-2">
+                          Brochure <span className="material-symbols-outlined text-sm">download</span>
+                        </a>
+                      )}
                     </div>
-                    <Link to="#" className="text-[#041424] text-[10px] sm:text-xs font-bold flex items-center gap-1 hover:text-[#D4AF37] transition-colors uppercase tracking-widest">
-                      Details <span className="material-symbols-outlined text-xs sm:text-sm">arrow_forward</span>
-                    </Link>
                   </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </section>
 
         {/* 5. Completed Projects */}
         <section>
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 sm:mb-8 border-b border-gray-200 pb-4">
             <h3 className="text-lg sm:text-xl font-bold text-[#D4AF37] uppercase tracking-wider">COMPLETED PROJECTS</h3>
-            <Link to="#" className="text-[#041424] text-xs sm:text-sm font-bold flex items-center gap-1 hover:text-[#D4AF37] transition-colors">
-              View All <span className="material-symbols-outlined text-sm sm:text-base">arrow_forward</span>
-            </Link>
           </div>
-          
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {completedProjects.map((project, index) => (
-              <div key={index} className="bg-white rounded-lg overflow-hidden shadow-lg border border-gray-100 group flex flex-col">
-                <div className="relative h-48 sm:h-56 md:h-64 overflow-hidden shrink-0">
-                  <img src={buildingImg} alt={project.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                  <div className="absolute top-3 sm:top-4 right-3 sm:right-4 bg-[#041424] text-white text-[9px] sm:text-[10px] font-bold px-2 sm:px-3 py-1 uppercase tracking-wider rounded-sm shadow-md">
-                    COMPLETED
+          {loading ? (
+            <p className="text-center text-gray-500 py-12">Loading completed projects...</p>
+          ) : completedProjects.length === 0 ? (
+            <div className="bg-white rounded-lg border border-gray-200 p-12 text-center shadow-sm">
+              <span className="material-symbols-outlined text-[#D4AF37] text-4xl mb-3">folder_off</span>
+              <h4 className="text-base sm:text-lg font-bold text-[#041424] uppercase tracking-widest mb-1">No Completed Projects Available Right Now</h4>
+              <p className="text-gray-500 text-xs sm:text-sm">Please contact us for more information about our past deliveries.</p>
+            </div>
+          ) : (
+             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {completedProjects.map(project => (
+                <div key={project.id} className="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 flex flex-col">
+                  <div className="h-48 w-full bg-gray-200 relative">
+                    <img src={project.image_url || buildingImg} alt={project.title} className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" />
+                    {project.location && (
+                      <div className="absolute top-4 left-4 bg-black/60 backdrop-blur text-white px-3 py-1 rounded text-xs font-bold uppercase tracking-wider flex items-center gap-1">
+                        <span className="material-symbols-outlined text-sm text-[#D4AF37]">location_on</span>
+                        {project.location}
+                      </div>
+                    )}
                   </div>
-                </div>
-                <div className="p-5 sm:p-6 flex flex-col flex-grow">
-                  <h4 className="text-base sm:text-lg font-bold text-[#041424] mb-1">{project.name}</h4>
-                  <p className="text-gray-500 flex items-center gap-1 text-[10px] sm:text-xs mb-3 sm:mb-4">
-                    <span className="material-symbols-outlined text-gray-400 text-xs sm:text-sm">location_on</span>
-                    {project.location}
-                  </p>
-                  <p className="text-gray-600 text-xs sm:text-sm leading-relaxed mb-4 sm:mb-6 line-clamp-2 flex-grow">
-                    {project.desc}
-                  </p>
-                  <div className="flex items-center justify-between pt-4 border-t border-gray-100 mt-auto">
-                    <div>
-                      <p className="text-[#041424] font-bold text-[10px] sm:text-xs">{project.specs}</p>
-                      <p className="text-gray-500 text-[9px] sm:text-[10px] uppercase">{project.type}</p>
+                  <div className="p-6 flex flex-col flex-1">
+                    <h4 className="text-xl font-bold text-[#041424] mb-2 uppercase tracking-wide">{project.title}</h4>
+                    {project.price && <p className="text-gray-500 font-medium mb-3">{project.price}</p>}
+                    <p className="text-gray-600 text-sm mb-4 flex-1">{project.description}</p>
+                    <div className="flex flex-col gap-2 w-full mt-auto">
+                      <button className="border border-[#041424] text-[#041424] px-4 py-2 rounded-sm font-bold text-xs uppercase tracking-widest hover:bg-[#041424] hover:text-white transition-colors w-full">
+                        View Details
+                      </button>
+                      {brochureUrl && (
+                        <a href={brochureUrl} target="_blank" rel="noopener noreferrer" className="bg-[#041424] text-white px-4 py-2 rounded-sm font-bold text-xs uppercase tracking-widest hover:bg-[#D4AF37] hover:text-[#041424] transition-colors w-full flex justify-center items-center gap-2">
+                          Brochure <span className="material-symbols-outlined text-sm">download</span>
+                        </a>
+                      )}
                     </div>
-                    <Link to="#" className="text-[#041424] text-[10px] sm:text-xs font-bold flex items-center gap-1 hover:text-[#D4AF37] transition-colors uppercase tracking-widest">
-                      Details <span className="material-symbols-outlined text-xs sm:text-sm">arrow_forward</span>
-                    </Link>
                   </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </section>
 
       </main>
@@ -348,6 +407,82 @@ const Projects = () => {
             </div>
 
           </div>
+        </div>
+      </section>
+
+      {/* 6.5 Latest Blogs & News */}
+      <section className="bg-gray-50 pb-16 sm:pb-20 border-t border-gray-200 pt-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 sm:mb-8 border-b border-gray-200 pb-4">
+            <h3 className="text-lg sm:text-xl font-bold text-[#D4AF37] uppercase tracking-wider">LATEST UPDATES & NEWS</h3>
+            <Link to="/blog" className="text-[#041424] text-xs sm:text-sm font-bold flex items-center gap-1 hover:text-[#D4AF37] transition-colors">
+              View All News <span className="material-symbols-outlined text-sm sm:text-base">arrow_forward</span>
+            </Link>
+          </div>
+          
+          {loadingBlogs ? (
+            <p className="text-center text-gray-500 py-4">Loading news...</p>
+          ) : blogs.length === 0 ? (
+            <p className="text-center text-gray-500 py-4">No recent updates.</p>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+              {blogs.map(blog => (
+                <div key={blog.id} className="bg-white rounded-lg shadow-md overflow-hidden border border-gray-100 flex flex-col hover:shadow-xl transition-shadow group">
+                  <div className="h-48 w-full relative bg-gray-200 overflow-hidden">
+                    <img src={blog.image_url || buildingImg} alt={blog.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                  </div>
+                  <div className="p-6 flex flex-col flex-1">
+                    <div className="flex items-center gap-2 text-[#D4AF37] text-[10px] sm:text-xs mb-3 font-medium tracking-wider uppercase">
+                      <span className="material-symbols-outlined text-sm">calendar_month</span>
+                      {new Date(blog.created_at).toLocaleDateString()}
+                    </div>
+                    <h4 className="text-lg font-bold text-[#041424] mb-3 leading-tight group-hover:text-[#D4AF37] transition-colors line-clamp-2">{blog.title}</h4>
+                    <p className="text-gray-600 text-xs leading-relaxed mb-6 flex-grow line-clamp-3">{blog.content}</p>
+                    <Link to="/blog" className="text-[#D4AF37] text-[10px] sm:text-xs font-bold uppercase tracking-widest flex items-center gap-2 hover:text-[#041424] transition-colors mt-auto w-fit">
+                      Read More <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                    </Link>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* 6.6 FAQs */}
+      <section className="bg-white py-16 sm:py-20">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h3 className="text-xl sm:text-2xl font-bold text-[#041424] uppercase tracking-wider mb-2">Frequently Asked Questions</h3>
+            <div className="w-16 h-1 bg-[#D4AF37] mx-auto"></div>
+          </div>
+          
+          {loadingFaqs ? (
+            <p className="text-center text-gray-500 py-4">Loading FAQs...</p>
+          ) : faqs.length === 0 ? (
+            <p className="text-center text-gray-500 py-4">No FAQs available at the moment.</p>
+          ) : (
+            <div className="space-y-4">
+              {faqs.map((faq) => (
+                <div key={faq.id} className="border border-gray-200 rounded-lg overflow-hidden bg-white shadow-sm">
+                  <button
+                    onClick={() => toggleFaq(faq.id)}
+                    className="w-full flex items-center justify-between p-5 sm:p-6 text-left hover:bg-gray-50 transition-colors"
+                  >
+                    <span className="font-bold text-[#041424] pr-4">{faq.question}</span>
+                    <span className={`material-symbols-outlined text-[#D4AF37] transition-transform duration-300 shrink-0 ${openFaqId === faq.id ? 'rotate-180' : ''}`}>
+                      expand_more
+                    </span>
+                  </button>
+                  <div className={`overflow-hidden transition-all duration-300 ease-in-out ${openFaqId === faq.id ? 'max-h-[1000px] opacity-100' : 'max-h-0 opacity-0'}`}>
+                    <div className="p-5 sm:p-6 pt-0 text-gray-600 text-sm sm:text-base border-t border-gray-100 whitespace-pre-wrap">
+                      {faq.answer}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

@@ -1,18 +1,24 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import buildingImg from '../assets/building.png';
+import SEO from '../components/SEO';
 
 const Partner = () => {
   const opportunities = [
     { title: 'Land Owners', icon: 'map', desc: 'We offer joint development opportunities for landowners. Unlock the true value of your land with us.' },
     { title: 'Investors', icon: 'groups', desc: 'Partner with us to invest in high-potential real estate projects and earn promising returns.' },
     { title: 'Builders & Contractors', icon: 'engineering', desc: 'Collaborate with us on premium projects and deliver excellence together.' },
-    { title: 'Channel Partners & Brokers', icon: 'network_wired', desc: 'Grow your business with our premium projects and attractive partner benefits.' },
+    { title: 'Channel Partners & Brokers', icon: 'real_estate_agent', desc: 'Grow your business with our premium projects and attractive partner benefits.' },
     { title: 'Professional Partners', icon: 'badge', desc: 'We collaborate with architects, legal experts, financial advisors, and other professionals.' },
   ];
 
   return (
     <div className="bg-[#041424] min-h-screen w-full font-sans text-white">
+      <SEO 
+        title="Partner With Us | Channel Partners | HBB0011 REALTY"
+        description="Join the HBB0011 REALTY network as a channel partner or affiliate. Let's collaborate to redefine luxury real estate and architecture."
+        keywords="real estate partners, channel partner network, affiliate real estate, collaborate with HBB0011 REALTY"
+      />
       
       {/* 1. Hero Section (No Founder Image) */}
       <section className="relative w-full pt-32 pb-24 md:pt-40 md:pb-32 flex items-center overflow-hidden border-b border-gray-800">
@@ -145,11 +151,11 @@ const Partner = () => {
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4 w-full lg:w-auto">
-            <a href="tel:+919916120011" className="border border-white text-white px-6 py-4 rounded-sm font-bold text-[10px] uppercase tracking-widest hover:bg-white hover:text-[#041424] transition-colors flex items-center justify-center gap-2 w-full sm:w-auto">
-              <span className="material-symbols-outlined text-base">call</span> +91 99161 20011
+            <a href="tel:+919916710011" className="border border-white text-white px-6 py-4 rounded-sm font-bold text-[10px] uppercase tracking-widest hover:bg-white hover:text-[#041424] transition-colors flex items-center justify-center gap-2 w-full sm:w-auto">
+              <span className="material-symbols-outlined text-base">call</span> +91 99167 10011
             </a>
-            <a href="mailto:partner@hbb0011realty.com" className="border border-white text-white px-6 py-4 rounded-sm font-bold text-[10px] uppercase tracking-widest hover:bg-white hover:text-[#041424] transition-colors flex items-center justify-center gap-2 w-full sm:w-auto">
-              <span className="material-symbols-outlined text-base">mail</span> partner@hbb0011realty.com
+            <a href="mailto:info@hbb0011realty.com" className="border border-white text-white px-6 py-4 rounded-sm font-bold text-[10px] uppercase tracking-widest hover:bg-white hover:text-[#041424] transition-colors flex items-center justify-center gap-2 w-full sm:w-auto">
+              <span className="material-symbols-outlined text-base">mail</span> info@hbb0011realty.com
             </a>
           </div>
         </div>

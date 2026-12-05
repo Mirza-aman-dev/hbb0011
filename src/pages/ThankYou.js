@@ -27,7 +27,10 @@ const ThankYou = () => {
 <p>We look forward to helping you find the perfect property and build a brighter future together.</p>
 </div>
 <div className="pt-8">
-<div className="font-script text-4xl text-brand-gold mb-1">Habeeb Rahiman M</div>
+<div className="inline-block relative mb-2">
+  <span className="text-xl md:text-2xl font-sans font-bold text-transparent bg-clip-text bg-gradient-to-r from-brand-gold to-yellow-200 uppercase tracking-widest relative z-10">HABEEB RAHIMAN M</span>
+  <div className="absolute -bottom-1 left-0 w-1/3 h-[2px] bg-brand-gold"></div>
+</div>
 <div className="text-sm text-brand-gray tracking-wider uppercase">Founder &amp; CEO</div>
 </div>
 </div>

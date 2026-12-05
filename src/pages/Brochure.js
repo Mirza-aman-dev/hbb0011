@@ -1,10 +1,65 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { supabase } from '../supabaseClient';
+import { useBrochure } from '../hooks/useBrochure';
+import SEO from '../components/SEO';
 import buildingImg from '../assets/building.png';
 
 const Brochure = () => {
+  const brochureUrl = useBrochure();
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    city: '',
+    interest: '',
+    message: ''
+  });
+  const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
+
+  const handleInputChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    
+    try {
+      const { error } = await supabase.from('requests').insert([{
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        type: 'Brochure Download',
+        message: `City: ${formData.city}\nInterest: ${formData.interest}\n\nMessage: ${formData.message}`
+      }]);
+      
+      if (error) throw error;
+      setSuccess(true);
+      setFormData({ name: '', email: '', phone: '', city: '', interest: '', message: '' });
+      setTimeout(() => setSuccess(false), 5000);
+      
+      if (brochureUrl) {
+        window.open(brochureUrl, '_blank');
+      } else {
+        alert('Form submitted, but no brochure file is currently available for download.');
+      }
+    } catch (err) {
+      console.error('Error submitting brochure request:', err);
+      alert('Failed to submit form. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="bg-[#041424] min-h-screen w-full font-sans text-white">
+      <SEO 
+        title="Download Corporate Brochure | HBB0011 REALTY"
+        description="Download our comprehensive brochure to explore HBB0011 REALTY's exclusive projects, corporate architecture, and luxury offerings."
+        keywords="real estate brochure, property catalogue, luxury real estate portfolio"
+      />
       
       {/* 1. Hero Section (No Founder Image) */}
       <section className="relative w-full pt-32 pb-24 md:pt-40 md:pb-32 flex items-center overflow-hidden border-b border-gray-800">
@@ -42,29 +97,42 @@ const Brochure = () => {
             <h2 className="text-xl sm:text-2xl text-white font-bold mb-2 uppercase tracking-wide border-b border-gray-800 pb-4">Download Brochure</h2>
             <p className="text-gray-400 text-sm mb-10 mt-4">Fill in your details to download our company profile and project brochure.</p>
             
-            <form className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-6">
+              {success && (
+                <div className="bg-green-500/20 border border-green-500/50 text-green-400 p-4 rounded-sm text-sm">
+                  Your request has been sent! The brochure should start downloading shortly.
+                </div>
+              )}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <input type="text" placeholder="Full Name" className="w-full bg-[#041424] border border-gray-700 rounded-sm px-4 py-4 text-white text-sm focus:border-[#D4AF37] focus:outline-none transition-colors" />
-                <input type="email" placeholder="Email Address" className="w-full bg-[#041424] border border-gray-700 rounded-sm px-4 py-4 text-white text-sm focus:border-[#D4AF37] focus:outline-none transition-colors" />
-                <input type="tel" placeholder="Phone Number" className="w-full bg-[#041424] border border-gray-700 rounded-sm px-4 py-4 text-white text-sm focus:border-[#D4AF37] focus:outline-none transition-colors" />
-                <input type="text" placeholder="City" className="w-full bg-[#041424] border border-gray-700 rounded-sm px-4 py-4 text-white text-sm focus:border-[#D4AF37] focus:outline-none transition-colors" />
+                <input type="text" name="name" value={formData.name} onChange={handleInputChange} required placeholder="Full Name" className="w-full bg-[#041424] border border-gray-700 rounded-sm px-4 py-4 text-white text-sm focus:border-[#D4AF37] focus:outline-none transition-colors" />
+                <input type="email" name="email" value={formData.email} onChange={handleInputChange} required placeholder="Email Address" className="w-full bg-[#041424] border border-gray-700 rounded-sm px-4 py-4 text-white text-sm focus:border-[#D4AF37] focus:outline-none transition-colors" />
+                <input type="tel" name="phone" value={formData.phone} onChange={handleInputChange} required placeholder="Phone Number" className="w-full bg-[#041424] border border-gray-700 rounded-sm px-4 py-4 text-white text-sm focus:border-[#D4AF37] focus:outline-none transition-colors" />
+                <input type="text" name="city" value={formData.city} onChange={handleInputChange} placeholder="City" className="w-full bg-[#041424] border border-gray-700 rounded-sm px-4 py-4 text-white text-sm focus:border-[#D4AF37] focus:outline-none transition-colors" />
               </div>
               
-              <select className="w-full bg-[#041424] border border-gray-700 rounded-sm px-4 py-4 text-gray-400 text-sm focus:border-[#D4AF37] focus:outline-none transition-colors">
-                <option>I am interested in</option>
-                <option>Residential Projects</option>
-                <option>Commercial Projects</option>
+              <select name="interest" value={formData.interest} onChange={handleInputChange} required className="w-full bg-[#041424] border border-gray-700 rounded-sm px-4 py-4 text-gray-400 text-sm focus:border-[#D4AF37] focus:outline-none transition-colors">
+                <option value="">I am interested in</option>
+                <option value="Residential Projects">Residential Projects</option>
+                <option value="Commercial Projects">Commercial Projects</option>
               </select>
 
-              <textarea rows="3" placeholder="Message (Optional)" className="w-full bg-[#041424] border border-gray-700 rounded-sm px-4 py-4 text-white text-sm focus:border-[#D4AF37] focus:outline-none transition-colors resize-none"></textarea>
+              <textarea rows="3" name="message" value={formData.message} onChange={handleInputChange} placeholder="Message (Optional)" className="w-full bg-[#041424] border border-gray-700 rounded-sm px-4 py-4 text-white text-sm focus:border-[#D4AF37] focus:outline-none transition-colors resize-none"></textarea>
 
               <div className="flex items-start gap-3">
-                <input type="checkbox" id="terms" className="mt-1 accent-[#D4AF37]" />
+                <input type="checkbox" id="terms" required className="mt-1 accent-[#D4AF37]" />
                 <label htmlFor="terms" className="text-gray-400 text-xs">I agree to the <Link to="/privacy" className="text-[#D4AF37] hover:underline">Privacy Policy</Link> and <Link to="/terms" className="text-[#D4AF37] hover:underline">Terms & Conditions</Link>.</label>
               </div>
 
-              <button type="submit" className="w-full bg-[#D4AF37] text-[#041424] font-bold text-xs uppercase tracking-widest py-4 rounded-sm hover:bg-white transition-colors flex items-center justify-center gap-2 mt-4">
-                Download Brochure <span className="material-symbols-outlined text-base">download</span>
+              <button type="submit" disabled={loading} className={`w-full font-bold text-xs uppercase tracking-widest py-4 rounded-sm transition-colors flex items-center justify-center gap-2 mt-4 ${loading ? 'bg-gray-600 text-gray-400 cursor-not-allowed' : 'bg-[#D4AF37] text-[#041424] hover:bg-white'}`}>
+                {loading ? (
+                  <>
+                    <span className="material-symbols-outlined animate-spin text-base">sync</span> Processing...
+                  </>
+                ) : (
+                  <>
+                    Download Brochure <span className="material-symbols-outlined text-base">download</span>
+                  </>
+                )}
               </button>
             </form>
             
@@ -117,7 +185,7 @@ const Brochure = () => {
       </main>
 
       {/* Floating WhatsApp Button */}
-      <a href="https://wa.me/919916120011" target="_blank" rel="noreferrer" className="fixed bottom-6 right-6 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center text-white text-3xl shadow-lg hover:bg-green-600 transition-colors z-50">
+      <a href="https://wa.me/919916710011" target="_blank" rel="noreferrer" className="fixed bottom-6 right-6 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center text-white text-3xl shadow-lg hover:bg-green-600 transition-colors z-50">
         <span className="material-symbols-outlined">chat</span>
       </a>
 
